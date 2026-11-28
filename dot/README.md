@@ -39,13 +39,12 @@ dot doctor  → for each component: check    (exit 1 if a required one fails)
 | Component | Platform | What it does |
 |-----------|----------|--------------|
 | `xcode` | macOS | Command Line Tools |
-| `homebrew` | all | Homebrew (on Linux in `/home/linuxbrew`, installed with sudo); update runs `brew update` |
-| `packages` | all | `brew bundle` on packages/bundle (macOS) or packages/bundle.linux (Linux); update also runs `brew upgrade` (everything installed) and `brew cleanup` |
+| `homebrew` | macOS | Homebrew; update runs `brew update` |
+| `packages` | all | macOS: `brew bundle` on packages/bundle; update also runs `brew upgrade` (everything installed) and `brew cleanup`. Linux: `apt-get install` of packages/apt |
 | `github` | macOS | `gh auth login`, SSH to GitHub, origin switched to SSH |
 | `git_identity` | all | name and email in `home/.gitconfig.local`; on a VM first boot writes it (optional) |
 | `links` | all | `dot link`: stow and Claude Code skill links; Linux skips the Mac-only `ignored_paths` |
-| `shell` | Linux | zsh from Homebrew as the login shell (`sudo chsh`) (optional) |
-| `mise` | all | Node and global npm CLIs (pi, vercel, ...) from `home/.config/mise/config.toml`; update runs `mise upgrade` and `pi update --extensions` (optional) |
+| `mise` | all | (on Linux installed from mise.run, with its shims on PATH in `~/.profile`) Node and global npm CLIs (pi, vercel, ...) from `home/.config/mise/config.toml`; update runs `mise upgrade` and `pi update --extensions` (optional) |
 | `ssh` | macOS | adds `Include ~/.ssh/config.d/*` to the top of `~/.ssh/config` (optional) |
 | `macos` | macOS | Dock, trackpad and Wi-Fi DNS settings; Caps Lock as Control via a `hidutil` launch agent (optional) |
 | `skills` | macOS | update runs `dot skills update`; changed skill files are yours to review and commit (optional) |
@@ -94,7 +93,7 @@ dot package add anomalyco/tap/hex cask # a tapped cask: also adds the tap, and t
 dot package remove jq                  # remove from packages/bundle, then ask before uninstalling
 dot package list                       # every entry, ✓ installed / ✗ missing
 dot package check                      # brew bundle check --verbose
-dot package add jq --linux             # edit packages/bundle.linux, the VMs' list; installs nothing on the Mac
+dot package add btop --linux           # edit packages/apt, the VMs' list; installs nothing on the Mac
 ```
 
 New entries go before the first entry of their kind whose name sorts after

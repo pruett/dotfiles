@@ -1,0 +1,14 @@
+# Ubuntu packages for exe.dev VMs (the Mac's list is packages/bundle). One per
+# line; `dot package add|remove <name> --linux` edits it. Kept to what agents
+# working headless need. The exeuntu image already has git, gh, jq, ripgrep,
+# neovim, claude and codex; mise comes from its own installer (dot's mise
+# component). Ubuntu renames: fd-find installs `fdfind`.
+build-essential
+curl
+fd-find
+git
+jq
+ripgrep
+stow
+tree
+unzip

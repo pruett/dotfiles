@@ -37,10 +37,10 @@ up, updates and checks the machine. `dot help` lists every command.
   changes with `shellcheck` from `dot/` (it reads `dot/.shellcheckrc`).
 - exe.dev VMs (Ubuntu, user `exedev`) are created in the private `iac` repo
   (`~/Projects/iac/infra/exe-dev`); their first boot runs
-  `dot init --headless`, and they run `dot sync` every 10 minutes. On Linux,
-  Homebrew installs the slim `packages/bundle.linux` (edit it with
-  `dot package add|remove <name> --linux`), `links` skips the Mac-only
-  paths in `ignored_paths`, and `shell` makes zsh the login shell. A component
-  that only makes sense on the Mac is `darwin`. Commit to `main`; VMs pull it
-  from there.
+  `dot init --headless`, and they run `dot sync` every 10 minutes. They are
+  for agents working headless, so they get a slim setup: `packages/apt` (edit
+  with `dot package add|remove <name> --linux`), mise from its own installer,
+  and every link except the Mac-only paths in `ignored_paths`. They stay on
+  bash. A component that only makes sense on the Mac is `darwin`. Commit to
+  `main`; VMs pull it from there.
 - Finish with `dot doctor`: every ✗ or ⚠ line names the command that fixes it.
