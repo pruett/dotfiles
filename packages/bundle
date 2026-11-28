@@ -67,6 +67,8 @@ brew "zsh-vi-mode"
 brew "hashicorp/tap/terraform", trusted: true
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
+# 1Password command-line tool (op); signs in through the 1Password app
+cask "1password-cli"
 # Application uninstaller
 cask "appcleaner"
 # Utility that prevents the system from going to sleep
