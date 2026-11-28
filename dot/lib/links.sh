@@ -53,9 +53,10 @@ set_stow_args() {
   fi
 }
 
-# Move aside real files that would block stow (e.g. a default ~/.zshrc). The first
-# two sed patterns cover the conflict messages of stow >= 2.4 and older releases;
-# the third covers a symlink stow didn't make (exe.dev's ~/.claude/CLAUDE.md).
+# Move aside real files that would block stow (e.g. a default ~/.zshrc). The sed
+# patterns cover the conflict messages of stow >= 2.4, of older releases such
+# as Ubuntu 24.04's 2.3.1 ("neither a link nor a directory"), and a symlink
+# stow didn't make (exe.dev's ~/.claude/CLAUDE.md).
 backup_conflicts() {
   local package="$1" conflict path
   set_stow_args "$package"
@@ -70,6 +71,7 @@ backup_conflicts() {
              | sed -n \
                  -e 's/.*over existing target \(.*\) since neither a link nor a directory.*/\1/p' \
                  -e 's/.*existing target is neither a directory nor owned by stow: //p' \
+                 -e 's/.*existing target is neither a link nor a directory: //p' \
                  -e 's/.*existing target is not owned by stow: //p' \
              || true)
 }
@@ -275,8 +277,12 @@ link_linux_extras() {
 link_all() {
   local package dir entry rc=0
   for package in $(packages); do
-    stow_package "$package"
-    info "Stowed $package"
+    if stow_package "$package"; then
+      info "Stowed $package"
+    else
+      warn "Could not stow $package (see above)"
+      rc=1
+    fi
   done
   # A refused folder doesn't stop the rest; link exits 1 at the end instead.
   for dir in "${folded_dirs[@]}"; do
