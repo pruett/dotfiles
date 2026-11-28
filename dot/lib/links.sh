@@ -264,15 +264,30 @@ claude_skill_changes() {
   return 0
 }
 
-# shellcheck disable=SC2016  # written literally; expands in ~/.profile
-board_profile_line='[ -r "$HOME/.config/board.sh" ] && . "$HOME/.config/board.sh"  # board client (dot)'
+# shellcheck disable=SC2016  # written literally; expands in ~/.bashrc
+env_bashrc_line='[ -r "$HOME/.config/env/load.sh" ] && . "$HOME/.config/env/load.sh"  # machine env (dot)'
+# shellcheck disable=SC2016
+old_board_line='[ -r "$HOME/.config/board.sh" ] && . "$HOME/.config/board.sh"  # board client (dot)'
+
+# Drop a line from a file, if it is there.
+drop_line() {
+  grep -qxF "$1" "$2" 2>/dev/null || return 0
+  grep -vxF "$1" "$2" >"$2.tmp" && mv "$2.tmp" "$2"
+}
 
 # Linux only (exe.dev VMs): remove the skills-sync link from before dot took
-# over, and source the board settings from ~/.profile (bash is the login shell).
+# over, and load the machine environment in bash (the login shell there). The
+# line goes at the top of ~/.bashrc, above its early return for non-interactive
+# shells, so terminal panes, `ssh box cmd` and login shells (~/.profile sources
+# ~/.bashrc) all get it.
 link_linux_extras() {
   [[ -L "$target/.local/bin/skills-sync" ]] && rm "$target/.local/bin/skills-sync"
-  grep -qxF "$board_profile_line" "$target/.profile" 2>/dev/null ||
-    printf '\n%s\n' "$board_profile_line" >>"$target/.profile"
+  drop_line "$old_board_line" "$target/.bashrc"
+  drop_line "$old_board_line" "$target/.profile"
+  if [[ -f "$target/.bashrc" ]] && ! grep -qxF "$env_bashrc_line" "$target/.bashrc"; then
+    { printf '%s\n' "$env_bashrc_line"; cat "$target/.bashrc"; } >"$target/.bashrc.tmp" &&
+      mv "$target/.bashrc.tmp" "$target/.bashrc"
+  fi
   return 0
 }
 

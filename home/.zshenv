@@ -27,5 +27,5 @@ else
 fi
 export VISUAL="$EDITOR"
 
-# Board: BOARD_URL, and BOARD_TOKEN when this machine has one.
-[[ -r "$XDG_CONFIG_HOME/board.sh" ]] && source "$XDG_CONFIG_HOME/board.sh"
+# Machine environment (BOARD_URL, BOARD_TOKEN, ...): see ~/.config/env/env.tpl.
+[[ -r "$XDG_CONFIG_HOME/env/load.sh" ]] && source "$XDG_CONFIG_HOME/env/load.sh"

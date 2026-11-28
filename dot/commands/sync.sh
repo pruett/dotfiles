@@ -25,10 +25,16 @@ sync_repo() {
   fi
 }
 
-sync_boxes() {
+# The exe.dev boxes this Mac knows, as ssh destinations (<name>.exe.xyz). The
+# iac repo's deploy adds each box to herdr-core.
+exe_boxes() {
   command -v hc >/dev/null || fail "--boxes needs hc (herdr-core) on this Mac."
+  hc machine ls --json | grep -o '"target":"[^"]*\.exe\.xyz"' | cut -d'"' -f4
+}
+
+sync_boxes() {
   local box found=false
-  for box in $(hc machine ls --json | grep -o '"target":"[^"]*\.exe\.xyz"' | cut -d'"' -f4); do
+  for box in $(exe_boxes); do
     found=true
     info "Syncing ${box}..."
     # shellcheck disable=SC2088 # ~ expands on the box
