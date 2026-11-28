@@ -1,6 +1,5 @@
 tap "anomalyco/tap"
 tap "hashicorp/tap"
-tap "oven-sh/bun"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -65,8 +64,6 @@ brew "zsh-syntax-highlighting"
 brew "zsh-vi-mode"
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
-# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
-brew "oven-sh/bun/bun", trusted: true
 # 1Password command-line tool (op); signs in through the 1Password app
 cask "1password-cli"
 # Application uninstaller
