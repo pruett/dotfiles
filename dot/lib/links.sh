@@ -264,12 +264,8 @@ claude_skill_changes() {
   return 0
 }
 
-# Linux only (exe.dev VMs): the link that `home/.agents/README.md` relies on
-# (skills reach their docs through ~/.claude/docs), and the clean-up of a
-# skills-sync link from before dot took over.
+# Linux only (exe.dev VMs): remove the skills-sync link from before dot took over.
 link_linux_extras() {
-  mkdir -p "$target/.claude"
-  [[ -e "$target/.claude/docs" || -L "$target/.claude/docs" ]] || ln -s ../.agents/docs "$target/.claude/docs"
   [[ -L "$target/.local/bin/skills-sync" ]] && rm "$target/.local/bin/skills-sync"
   return 0
 }
