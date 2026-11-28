@@ -264,9 +264,15 @@ claude_skill_changes() {
   return 0
 }
 
-# Linux only (exe.dev VMs): remove the skills-sync link from before dot took over.
+# shellcheck disable=SC2016  # written literally; expands in ~/.profile
+board_profile_line='[ -r "$HOME/.config/board.sh" ] && . "$HOME/.config/board.sh"  # board client (dot)'
+
+# Linux only (exe.dev VMs): remove the skills-sync link from before dot took
+# over, and source the board settings from ~/.profile (bash is the login shell).
 link_linux_extras() {
   [[ -L "$target/.local/bin/skills-sync" ]] && rm "$target/.local/bin/skills-sync"
+  grep -qxF "$board_profile_line" "$target/.profile" 2>/dev/null ||
+    printf '\n%s\n' "$board_profile_line" >>"$target/.profile"
   return 0
 }
 

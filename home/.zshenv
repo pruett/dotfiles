@@ -26,3 +26,6 @@ else
   export EDITOR="nvim"
 fi
 export VISUAL="$EDITOR"
+
+# Board: BOARD_URL, and BOARD_TOKEN when this machine has one.
+[[ -r "$XDG_CONFIG_HOME/board.sh" ]] && source "$XDG_CONFIG_HOME/board.sh"
