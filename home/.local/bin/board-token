@@ -1,0 +1,32 @@
+#!/bin/sh
+# Refill ~/.config/board/env (BOARD_TOKEN=..., mode 600) from 1Password, where
+# the board's token lives: "Board token" in the Personal vault of my.1password.com.
+# ~/.config/board.sh exports it in every new shell; the file is a cache, so new
+# shells don't ask 1Password (and Touch ID) each time.
+#
+# Usage: board-token pull   then open a new shell, or: . ~/.config/board.sh
+#
+# Rotating the token: change it in 1Password, run `board-token pull`, then
+# `printf %s "$BOARD_TOKEN" | bunx wrangler secret put BOARD_TOKEN` in the
+# board repo's hosts/cloudflare, and `bun run deploy --yes` in iac's
+# infra/exe-dev to copy it to the VMs.
+set -eu
+ref="op://Personal/Board token/credential"
+account="my.1password.com"
+
+case "${1:-}" in
+  pull)
+    dir="${XDG_CONFIG_HOME:-$HOME/.config}/board"
+    token="$(op read --no-newline --account "$account" "$ref")"
+    [ -n "$token" ] || { echo "board-token: $ref is empty" >&2; exit 1; }
+    umask 077
+    mkdir -p "$dir"
+    printf 'BOARD_TOKEN=%s\n' "$token" >"$dir/env.tmp"
+    mv "$dir/env.tmp" "$dir/env"
+    echo "board-token: wrote $dir/env from 1Password"
+    ;;
+  *)
+    echo "usage: board-token pull   (writes ~/.config/board/env from 1Password)" >&2
+    exit 2
+    ;;
+esac
