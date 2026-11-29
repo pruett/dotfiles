@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Antigravity CLI with the settings in ~/.config/agy/settings.json (yolo mode:
+# toolPermission always-proceed, the --dangerously-skip-permissions equivalent).
+# agy rewrites ~/.gemini/antigravity-cli/settings.json and replaces a symlink
+# there with a real file, so ours go in through --settings, which is never saved.
+# That file keeps only agy's own state (trusted folders, choices made in /config).
+#
+# The real agy: Homebrew's on the Mac (cask "antigravity-cli"), or
+# ~/.local/share/agy/agy on Linux (dot's agy component).
+self="$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")"
+real=""
+IFS=: read -ra dirs <<<"$PATH"
+for d in "${dirs[@]}"; do
+  [[ -x "$d/agy" && "$(cd "$d" 2>/dev/null && pwd -P)/agy" != "$self" ]] || continue
+  [[ "$(readlink -f "$d/agy" 2>/dev/null)" == "$(readlink -f "$self")" ]] && continue
+  real="$d/agy"
+  break
+done
+[[ -z "$real" && -x "$HOME/.local/share/agy/agy" ]] && real="$HOME/.local/share/agy/agy"
+if [[ -z "$real" ]]; then
+  echo "agy: Antigravity CLI not installed (Mac: brew install --cask antigravity-cli; Linux: dot init --only agy)" >&2
+  exit 127
+fi
+exec "$real" --settings "$HOME/.config/agy/settings.json" "$@"

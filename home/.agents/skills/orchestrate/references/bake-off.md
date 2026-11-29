@@ -10,7 +10,7 @@ Every candidate gets the same brief, so the brief is the contract.
 
 1. State the artifact each candidate produces.
 2. Write the rubric: 3-6 concrete criteria for success on *this* task. It is your tool in Phase D. Candidates see only the task.
-3. Pick the runners from [`models.md`](models.md): three by default, each from a different vendor or family (for example Opus 5.5, GPT-6.1 Sol and Fable 5.1). Add runners for more design directions, and repeat one model when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners from [`models.md`](models.md): three by default, each from a different vendor or family (for example Opus 5.5, GPT-6.1 Sol and Gemini 4 Neon). Add runners for more design directions, and repeat one model when the work is generation-bound rather than judgment-sensitive.
 4. Give each candidate its own output location: a worktree from `wt new <repo>/<slug>-<n>` where possible, otherwise `/tmp/bake-off-<slug>/candidate-<n>/` (**principle-separate-before-serializing-shared-state**).
 
 ## Phase B: Fan out

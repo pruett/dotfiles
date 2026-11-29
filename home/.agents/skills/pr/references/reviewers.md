@@ -4,7 +4,7 @@ Review sends one filled prompt to fresh-context, read-only reviewers. Two model 
 
 ## With Herdr (`HERDR_ENV=1`)
 
-Two reviewers: `rev-claude` (Opus 5.5) and `rev-codex` (GPT-6 Luna, read-only sandbox). Save the filled prompt to `<scratchpad>/review-prompt.md`, then for each:
+Three reviewers: `rev-claude` (Opus 5.5), `rev-codex` (GPT-6 Luna, read-only sandbox) and `rev-agy` (Gemini 4 Neon, plan mode, which leaves the checkout untouched). Save the filled prompt to `<scratchpad>/review-prompt.md`, then for each:
 
 ```bash
 env_flags=()
@@ -21,8 +21,9 @@ herdr agent prompt <id> "$(cat <scratchpad>/review-prompt.md)"
 |---|---|---|
 | `rev-claude` | `claude` | `--model claude-opus-5-5` |
 | `rev-codex` | `codex` | `-m gpt-6-luna -s read-only` |
+| `rev-agy` | `agy` | `--model gemini-4-neon-high --mode plan` |
 
-Never echo `env_flags`; it can hold secrets. Start both before waiting on either. Collect each with `herdr agent wait <id> --timeout 1800000`, then `herdr agent read <id> --source recent-unwrapped --lines 400`. If `agent start` returns `agent_not_ready`, read the pane: answer a trust-this-folder prompt with `herdr agent send-keys`, then `herdr agent wait <id>` before prompting.
+Never echo `env_flags`; it can hold secrets. Start all three before waiting on any. Collect each with `herdr agent wait <id> --timeout 1800000`, then `herdr agent read <id> --source recent-unwrapped --lines 400`. If `agent start` returns `agent_not_ready`, read the pane: answer a trust-this-folder prompt with `herdr agent send-keys`, then `herdr agent wait <id>` before prompting.
 
 ## Without Herdr
 

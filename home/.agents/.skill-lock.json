@@ -612,11 +612,11 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cursor/plugins.git",
       "ref": "main",
-      "commit": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "skillPath": "harness/pstack/claude-code/skills/statechart/SKILL.md",
-      "skillFolderHash": "d3d60f78916e8c17a598c39738e45ab419603f06",
+      "skillFolderHash": "77c6ef9ac36e8ae5dc922bc538973cec92ccf901",
       "installedAt": "2026-11-22T17:10:09.203Z",
-      "updatedAt": "2026-11-22T17:10:09.203Z"
+      "updatedAt": "2026-11-29T16:56:34.701Z"
     },
     "tdd": {
       "source": "cursor/plugins",

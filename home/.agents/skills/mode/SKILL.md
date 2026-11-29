@@ -78,7 +78,7 @@ Read the leaf skill in full for any principle you apply: `~/.agents/skills/princ
 ## Subagents
 
 - Brief each subagent with file pointers, not pasted context. Run independent ones in parallel.
-- Default to the session's model. Set reasoning effort for the job: high or above for the hardest code, one step lower for judgment, lower again for routine edits. Work that needs another vendor's model (Codex, Devin), or its own terminal, goes through **orchestrate** (`~/.agents/skills/orchestrate/SKILL.md`), whose `references/models.md` is the model table.
+- Default to the session's model. Set reasoning effort for the job: high or above for the hardest code, one step lower for judgment, lower again for routine edits. Work that needs another vendor's model (Codex, Devin, Antigravity `agy`), or its own terminal, goes through **orchestrate** (`~/.agents/skills/orchestrate/SKILL.md`), whose `references/models.md` is the model table.
 - A second opinion is the same brief on another vendor's model, through **orchestrate**.
 - You own every subagent's work. Review the diff and write your own summary.
 - **Fresh subagents by default.** Give a fix round, follow-up, or retry to a fresh subagent with the original brief, every later directive, and the prior report and branch. Resume one only when the work needs state that lives in it: its checkout, its uncommitted changes, or a process it still runs.
@@ -89,6 +89,7 @@ Playbooks that read past chats read only this workspace's history:
 
 - Claude Code: `~/.claude/projects/<slug>/*.jsonl`, where `<slug>` is the workspace path with each `/` and `.` changed to `-`. The newest file is the current session.
 - Codex: `~/.codex/sessions/`, filtered to sessions whose working directory is this workspace.
+- Antigravity (`agy`): `agy conversations list`; data under `~/.gemini/antigravity-cli/`.
 
 ## Writing the reply
 
