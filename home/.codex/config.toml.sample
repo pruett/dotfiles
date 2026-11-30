@@ -1,3 +1,8 @@
+# Seed only: `dot link` copies this to ~/.codex/config.toml when a machine has
+# none. After that the copy is the machine's own: Codex writes trusted
+# projects, plugin paths and hook hashes into it, all under that machine's
+# home. Shared settings worth keeping everywhere go here too.
+
 model = "gpt-6-astra"
 model_reasoning_effort = "high"
 
@@ -8,8 +13,6 @@ sandbox_mode = "danger-full-access"
 web_search = "live"
 service_tier = "priority"
 
-notify = ["/Users/pruett/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-
 [features]
 hooks = true
 
@@ -18,76 +21,6 @@ followUpQueueMode = "steer"
 conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = false
 migratedFollowUpQueueToSteer = false
-
-[marketplaces.openai-bundled]
-source_type = "local"
-source = "/Users/pruett/.codex/.tmp/bundled-marketplaces/openai-bundled"
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = "/Users/pruett/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
-
-[plugins."codex-app-tools@openai-bundled"]
-enabled = true
-
-[plugins."browser@openai-bundled"]
-enabled = true
-
-[plugins."chrome@openai-bundled"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = true
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = true
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."computer-use@openai-bundled"]
-enabled = true
-
-[mcp_servers.node_repl]
-args = []
-command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
-startup_timeout_sec = 120
-
-[mcp_servers.node_repl.env]
-NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/pruett/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-CODEX_HOME = "/Users/pruett/.codex"
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1106.51428"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/pruett/.codex/plugins/cache/openai-bundled/browser/26.1106.51428/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
-SKY_CUA_SERVICE_PATH = "/Users/pruett/.codex/computer-use/Codex Computer Use.app"
-CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
-
-[mcp_servers.computer-use]
-command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
-args = ["mcp"]
-cwd = "."
-enabled = false
 
 [mcp_servers.suppco_admin]
 url = "https://api.supp.co/admin/mcp"
@@ -111,67 +44,3 @@ url = "https://mcp.figma.com/mcp"
 
 [mcp_servers.vercel]
 url = "https://mcp.vercel.com"
-
-[projects."/Users/kevinpruett/work/suppco"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/suppco/backend"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/suppco/web"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/Documents/Codex/2026-09-23/re"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/.dotfiles"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/suppco/ai-tools"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/functionhealth/frontend-mono"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/functionhealth/member-app-middleware"]
-trust_level = "trusted"
-
-# Codex has no glob for trust: list each repo under ~/Projects (worktrees inherit).
-[projects."/Users/pruett/Projects"]
-trust_level = "trusted"
-
-[projects."/Users/pruett/Projects/commissioner"]
-trust_level = "trusted"
-
-[projects."/Users/pruett/Projects/flight"]
-trust_level = "trusted"
-
-[projects."/Users/pruett/Projects/halloween-2026"]
-trust_level = "trusted"
-
-[projects."/Users/pruett/Projects/wpm"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/work/dashboard"]
-trust_level = "trusted"
-
-[projects."/Users/pruett/Projects/board"]
-trust_level = "trusted"
-
-[projects."/Users/kevinpruett/Projects/personal/board"]
-trust_level = "trusted"
-
-[tui]
-screen_reader_detection_done = true
-
-[tui.model_availability_nux]
-gpt-6-astra = 4
-"gpt-6.1-sol" = 4
-
-[hooks.state]
-
-[hooks.state."/Users/kevinpruett/.codex/hooks.json:session_start:0:0"]
-trusted_hash = "sha256:c10e09fdd5545e28d607411473718ccf96c05fa3162534fb26d29dc5798dd37b"
-
-[hooks.state."/Users/kevinpruett/.codex/hooks.json:session_start:1:0"]
-trusted_hash = "sha256:3da181f6a6d78fa2e4446bb51881bea0b4d69562eb909961fa616df84970d643"

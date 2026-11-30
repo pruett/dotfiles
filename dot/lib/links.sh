@@ -18,12 +18,24 @@ ignored_paths=(
   .gitconfig.local.sample
 )
 
+# Machine files: each machine keeps its own copy in ~, because the values differ
+# per machine (repo paths, usernames, app-written state). The repo tracks only a
+# seed, home/<path>.sample; `dot link` copies it to ~/<path> when that is
+# missing and never touches the copy after that. Edit the copy in ~, not the
+# repo. Neither the file nor its seed is linked.
+machine_files=(
+  .codex/config.toml
+  .config/wt/config
+)
+for path in "${machine_files[@]}"; do
+  ignored_paths+=("$path" "$path.sample")
+done
+unset path
+
 # Also never linked on Linux (exe.dev VMs): files that only work on this Mac.
-# .codex/config.toml has /Users/... and /Applications paths; gpg-agent.conf
-# points at pinentry-mac.
+# gpg-agent.conf points at pinentry-mac.
 if [[ "$(uname -s)" != Darwin ]]; then
   ignored_paths+=(
-    .codex/config.toml
     .gnupg
   )
 fi
@@ -132,6 +144,41 @@ link_folded_dir() {
   mkdir -p "$(dirname "$link")"
   ln -s "$expected" "$link"
   info "Linked $link -> $expected"
+}
+
+# Give each machine file a real copy in ~. A link into the repo (from before
+# the file became per machine) becomes a copy of what it points at, so nothing
+# is lost; a missing file, or a link the repo no longer backs, gets the seed.
+seed_machine_files() {
+  local path dest seed
+  for path in "${machine_files[@]}"; do
+    dest="$target/$path"
+    seed="$managed_home/$path.sample"
+    if [[ -L "$dest" && "$(readlink "$dest")" == *"${repo_root##*/}/"* ]]; then
+      if [[ -f "$dest" ]]; then
+        cp "$dest" "$dest.tmp" && rm "$dest" && mv "$dest.tmp" "$dest" || return 1
+        info "Made $dest this machine's own copy (edit it there)"
+        continue
+      fi
+      rm "$dest"
+    fi
+    [[ -e "$dest" || -L "$dest" || ! -f "$seed" ]] && continue
+    mkdir -p "$(dirname "$dest")"
+    cp "$seed" "$dest" || return 1
+    info "Seeded $dest from home/$path.sample; edit it for this machine"
+  done
+}
+
+# Machine files that are missing in ~ or still links into the repo.
+machine_file_changes() {
+  local path dest
+  for path in "${machine_files[@]}"; do
+    dest="$target/$path"
+    if [[ -L "$dest" || ! -e "$dest" ]] && [[ -f "$managed_home/$path.sample" ]]; then
+      printf '%s\n' "$dest"
+    fi
+  done
+  return 0
 }
 
 # Links in ~ for ignored_paths, left over from before they were ignored.
@@ -293,6 +340,9 @@ link_linux_extras() {
 
 link_all() {
   local package dir entry rc=0
+  # Before stow and the stale-link cleanup, which would drop a machine file's
+  # old link into the repo.
+  seed_machine_files || rc=1
   for package in $(packages); do
     if stow_package "$package"; then
       info "Stowed $package"
@@ -346,6 +396,11 @@ link_status() {
     clean=false
     printf 'Links to ignored paths:\n%s\n' "$out"
   fi
+  out="$(machine_file_changes)"
+  if [[ -n "$out" ]]; then
+    clean=false
+    printf 'Machine files to seed or copy (home/<path>.sample):\n%s\n' "$out"
+  fi
   out="$(claude_skill_changes)"
   if [[ -n "$out" ]]; then
     clean=false
@@ -353,6 +408,7 @@ link_status() {
   fi
   info "Linked as whole directories: ${folded_dirs[*]/#/~/}"
   info "Never linked: ${ignored_paths[*]}"
+  info "Machine files (own copy per machine): ${machine_files[*]/#/~/}"
   if [[ "$clean" == true ]]; then
     info "All packages linked."
   else

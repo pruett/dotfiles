@@ -11,6 +11,14 @@ description: "Make, find, remove and prune git worktrees with the `wt` CLI. Use 
 
 `wt info --all` prints, for every repo `wt` manages: the main checkout, the `wt new` command, the worktree path and branch, and the `setup` and `note` lines that say how to boot and test it there. `wt info <repo>` prints one. Each block comes from that repo's section of the config, `~/.config/wt/config`: a fact about booting a repo's worktree belongs there as a `note`, not in this file.
 
+## The config belongs to this machine
+
+`~/.config/wt/config` is a real file on each machine, not a link into the dotfiles repo: repos sit in different folders on each machine, so each section header is a path that must exist here. `dot link` seeds a missing one from `~/.dotfiles/home/.config/wt/config.sample`; after that, edits stay on this machine and are not committed.
+
+- Add a repo: append a `[<main checkout path>]` section, written with `~`, as `wt help config` describes, after the user agrees. Then run `wt info <repo>` to check it.
+- A repo moved: change its section header to the new path. A section whose folder doesn't exist on this machine does nothing; delete it.
+- Change `config.sample` only for a rule every machine should start with, and only when the user asks.
+
 ## Learn the current CLI
 
 `wt help` and `wt <verb> --help` are the contract: the layout, the allowed repos (`wt help config`), every verb and flag. Read the help of each verb before you first use it. stdout is data only (a path, or `ls` rows); progress goes to stderr. Exit 2 means bad usage or a precondition, exit 1 means a step failed, and every non-zero exit prints a `fix:` line. Run that line, unless it discards work (`--force`, `prune --yes`): those need the user's go-ahead.

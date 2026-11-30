@@ -1,4 +1,7 @@
 # wt: which repos get managed worktrees, and the exact rules for each.
+# Seed only: `dot link` copies this to ~/.config/wt/config when a machine has
+# none, and each machine edits its own copy (repos sit in different places on
+# each). Changes there are not committed. Keep only sections whose repo exists.
 # Format and placeholders: `wt help config`. Inspect one repo: `wt info <repo>`.
 
 branch_prefix = kevinpruett/

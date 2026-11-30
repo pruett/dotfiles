@@ -227,4 +227,4 @@ This style is inspired by Dan Hollick's *Making Software*, not a copy of it.
 
 ## Evidence
 
-Every measured value above cites a file under `/Users/kevinpruett/work/.fleet/projects/ai-obs-explainer-video/evidence/style/`; `NOTES.md` there lists the measurements, the timing track and the site captures.
+Every measured value above cites a file under `~/work/.fleet/projects/ai-obs-explainer-video/evidence/style/` (on the Mac that made the video; it is not in the dotfiles); `NOTES.md` there lists the measurements, the timing track and the site captures.

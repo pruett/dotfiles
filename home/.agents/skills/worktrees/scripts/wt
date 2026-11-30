@@ -24,8 +24,9 @@
 # script so `wt new` and `wt cd` can change the shell's directory.
 set -uo pipefail
 
-# Config: $WT_CONFIG, else ~/.config/wt/config (linked from the dotfiles repo,
-# home/.config/wt/config, by `dot link`).
+# Config: $WT_CONFIG, else ~/.config/wt/config. Each machine has its own copy
+# (repos sit in different places); `dot link` seeds a missing one from the
+# dotfiles repo's home/.config/wt/config.sample.
 WT_CONFIG=${WT_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/wt/config}
 WT_DIR=.worktrees
 # Before 2026-11-25 the default was <workspace>/worktrees; worktrees made there keep working.
@@ -49,7 +50,7 @@ CFG_KEYS="dir include env setup teardown note"
 # MAINS: the allowed main checkouts, one per line, in file order.
 # CFG:   one line per entry, in file order: <main checkout> TAB <key> TAB <value>
 load_config() {
-  [ -f "$WT_CONFIG" ] || die 2 "no config at $(tilde "$WT_CONFIG")" "wt help config"
+  [ -f "$WT_CONFIG" ] || die 2 "no config at $(tilde "$WT_CONFIG")" "dot link"
   local parsed bad
   parsed=$(awk -v home="$HOME" '
     function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
