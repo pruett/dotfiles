@@ -1,9 +1,22 @@
-# My overrides for OmniWM's bar. shell/default/ is rewritten by OmniWM on
-# every update, so changes go here instead.
 profile = "default"
 
+[profiles]
+
 [profiles.default]
-trailing = ["media"]
+center = ["media"]
+leading = ["workspaces"]
+trailing = []
+
+[profiles.default.widgets]
+
+[profiles.default.widgets.workspaces]
+compact = false
+indicator = "pills"
+occupiedBackground = false
 
 [profiles.default.workspaceBar]
+backgroundOpacity = 0.0
+fullWidth = false
+height = 28.0
 position = "belowMenuBar"
+windowLevel = "status"

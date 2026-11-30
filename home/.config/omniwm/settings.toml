@@ -212,7 +212,7 @@ weather = true
 showAppNames = false
 showIcon = true
 showWorkspaceName = true
-useWorkspaceId = false
+useWorkspaceId = true
 
 [statusMenu]
 hiddenControls = []
