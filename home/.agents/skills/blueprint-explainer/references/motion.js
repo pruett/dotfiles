@@ -8,7 +8,7 @@
     : t && typeof t.length === "number" && !(t instanceof Element) ? Array.from(t)
     : [t];
 
-  /* Measured from the reference explode/collapse (evidence/style/frames/ease_fit.txt):
+  /* Explode/collapse curve:
      slow 0.1 s lift-off, fast middle, long settle. Same curve both directions. */
   BP.ease = {
     explode: (t) => Math.pow(1 - Math.pow(1 - t, 3.1), 1.8),
