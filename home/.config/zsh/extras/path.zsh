@@ -5,7 +5,7 @@
 #
 # Resulting order (first wins):
 #   1. ~/.local/bin         user scripts (dotfiles home/.local/bin)
-#   2. language toolchains  cargo, go, bun
+#   2. language toolchains  cargo, go (mise puts node, bun, pnpm ahead later)
 #   3. Homebrew             /opt/homebrew (macOS) or /home/linuxbrew/.linuxbrew (Linux)
 #   4. system               whatever login handed us
 #
@@ -29,7 +29,6 @@ path=(
     $HOME/.local/bin
     $HOME/.cargo/bin
     $HOME/go/bin
-    $HOME/.config/cache/.bun/bin
     $HOME/google-cloud-sdk/bin
     $path
 )

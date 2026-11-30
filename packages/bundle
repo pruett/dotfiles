@@ -36,8 +36,6 @@ brew "mosh"
 brew "neovim"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
-# Fast, disk space efficient package manager
-brew "pnpm"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Cross-shell prompt for astronauts
