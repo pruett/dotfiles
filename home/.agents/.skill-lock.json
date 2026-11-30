@@ -15,10 +15,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "db8ef024fb9a7b2022d57289359ae96cff0d8483",
+      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
       "installedAt": "2026-08-26T18:59:49.341Z",
-      "updatedAt": "2026-11-25T16:18:04.572Z",
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+      "updatedAt": "2026-11-30T16:45:48.852Z",
+      "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -644,11 +644,11 @@
       "source": "vercel/board",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel/board.git",
-      "commit": "dc4578b414522c66729b2caeecd550df3d6c4809",
+      "commit": "3d6de6408a5482a33e155c699c15b9539063f937",
       "skillPath": "skills/board/SKILL.md",
-      "skillFolderHash": "bcfe72e2c437e1bf08a495dbec4c9422b4aee5c4",
+      "skillFolderHash": "b6ce420286d6c7382f621449b18bd26ba5ba3b49",
       "installedAt": "2026-11-25T21:26:49.038Z",
-      "updatedAt": "2026-11-25T21:26:49.038Z"
+      "updatedAt": "2026-11-30T16:45:48.948Z"
     }
   },
   "dismissed": {}

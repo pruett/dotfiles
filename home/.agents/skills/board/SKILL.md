@@ -197,7 +197,8 @@ vercel board tasks complete "<id>" "fixed in a1b2c3, tests pass"
   "fix" }]` waits for another task of the plan, `"needs": ["812"]` (or
   `{ "id": "812" }`) for a task that's already there. A long plan goes in several
   writes, each task after the ones it waits for. If it stops midway, run it
-  again with the same key: it makes only what's missing.
+  again with the same key: it makes only what's missing. `--no-sync` keeps
+  every task of it on the board, except one with a `"noSync"` of its own.
 - **Change what a task waits for** with `vercel board tasks needs "<id>"
   "<id>"...`, which replaces what it waited for, or `--none` to wait for
   nothing.
