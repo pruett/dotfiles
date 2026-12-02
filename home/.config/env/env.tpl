@@ -9,6 +9,3 @@
 # One machine needs a different value: put it in ~/.config/env/env.local
 # (not in git), which loads after this.
 
-# Board: the deployed board (hosts/cloudflare in the board repo) and its token.
-BOARD_URL=https://board.pruett.workers.dev/api/board
-BOARD_TOKEN={{ op://Personal/Board token/credential }}
