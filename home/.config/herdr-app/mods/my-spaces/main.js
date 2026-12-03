@@ -1,7 +1,8 @@
-// my-spaces: Herdr's `spaces` (mod.clone, 0.1.14) plus the fleet as a tree.
-// The space running the Captain (fleet.role=captain) is a root; a lead's space (fleet.role=lead)
-// nests under it; spaces whose agents are a project's workers (fleet.project=<p>) nest
-// under that project's lead. Labels come from `fleet` when it starts each agent.
+// my-spaces: Herdr's `spaces` (mod.clone, 0.1.14) plus the fleet and agent-board as trees.
+// The space running the Captain (fleet.role=captain) or the orchestrator (agent-board.role=orchestrator)
+// is a root; a lead's space nests under it; spaces whose agents are a project's workers nest under
+// that project's lead. A line follows each tree. Labels come from `fleet`, and from agent-board's
+// Herdr host, when they start each agent.
 //
 // Workspace spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
@@ -33,26 +34,37 @@ function place(s, ps) {
 const rowHeight = ({ tree }) => (tree ? 28 : 30);
 const NEST = 16; // px of indent per fleet level
 
-// Each fleet space's parent space id: HQ for a lead's space, the lead's space
-// for a project's workers. A space is placed by its most senior terminal. `hq`: the Captain's space.
+// The org trees this list draws: fleet (labels from `fleet`) and agent-board (labels from its
+// Herdr host). Each has a root role (HQ), a lead role and worker roles.
+const ORGS = [
+  { key: "fleet", role: "fleet.role", project: "fleet.project", root: "captain", lead: "lead" },
+  { key: "agent-board", role: "agent-board.role", project: "agent-board.project", root: "orchestrator", lead: "lead" },
+];
+
+// Each org space's parent space id: HQ for a lead's space, the lead's space for a project's
+// workers. A space is placed by its most senior terminal. `roots`: each org's HQ space, in ORGS order.
 function cosParents(sp) {
   const ids = new Set(sp.map((w) => w.id));
-  const rank = { captain: 0, lead: 1, worker: 2 };
-  const best = {}; // space id -> { role, project }
-  for (const k of terminals()) {
-    const l = k.labels ?? {}, space = l["herdr.space"], r = l["fleet.role"], role = r === "captain" || r === "lead" ? r : r && "worker";
-    if (k.state !== "live" || !ids.has(space) || !(role in rank)) continue;
-    if (!best[space] || rank[role] < rank[best[space].role]) best[space] = { role, project: l["fleet.project"] };
+  const rank = { root: 0, lead: 1, worker: 2 };
+  const parent = {}, roots = [];
+  for (const org of ORGS) {
+    const best = {}; // space id -> { role, project }
+    for (const k of terminals()) {
+      const l = k.labels ?? {}, space = l["herdr.space"], r = l[org.role];
+      const role = r === org.root ? "root" : r === org.lead ? "lead" : r && "worker";
+      if (k.state !== "live" || !ids.has(space) || !(role in rank)) continue;
+      if (!best[space] || rank[role] < rank[best[space].role]) best[space] = { role, project: l[org.project] };
+    }
+    const hq = Object.keys(best).find((id) => best[id].role === "root");
+    const leadOf = {};
+    for (const [id, b] of Object.entries(best)) if (b.role === "lead" && b.project) leadOf[b.project] ??= id;
+    for (const [id, b] of Object.entries(best)) {
+      if (b.role === "lead" && hq && id !== hq) parent[id] ??= hq;
+      if (b.role === "worker" && leadOf[b.project] && leadOf[b.project] !== id) parent[id] ??= leadOf[b.project];
+    }
+    if (hq) roots.push({ id: hq, org: org.key });
   }
-  const hq = Object.keys(best).find((id) => best[id].role === "captain");
-  const leadOf = {};
-  for (const [id, b] of Object.entries(best)) if (b.role === "lead" && b.project) leadOf[b.project] ??= id;
-  const parent = {};
-  for (const [id, b] of Object.entries(best)) {
-    if (b.role === "lead" && hq) parent[id] = hq;
-    if (b.role === "worker" && leadOf[b.project]) parent[id] = leadOf[b.project];
-  }
-  return { parent, hq };
+  return { parent, roots };
 }
 const RAIL_CELL = 32;
 const railCell = (el) => h_flex().flex_none().justify_center().child(el);
@@ -326,12 +338,12 @@ export default class Spaces extends View {
     return out.filter(r => this.shown.has(r.w.id));
   }
 
-  // Reorders `out` in place so each fleet space follows its parent, deeper by
-  // one level, with HQ's tree first and its rows marked `org` (a line follows them).
-  // A space moves with its worktree rows (the tree rows right after it).
+  // Reorders `out` in place so each org space follows its parent, deeper by one level, with each
+  // org's tree first (fleet, then agent-board) and its rows marked `org` with the org's key (a line
+  // follows each tree). A space moves with its worktree rows (the tree rows right after it).
   nestCos(out, sp) {
-    const { parent, hq } = cosParents(sp);
-    if (!hq && !Object.keys(parent).length) return;
+    const { parent, roots } = cosParents(sp);
+    if (!roots.length && !Object.keys(parent).length) return;
     const blocks = [];
     for (const r of out) {
       if (r.tree && blocks.length) blocks[blocks.length - 1].push(r);
@@ -347,8 +359,10 @@ export default class Spaces extends View {
       for (const r of b) result.push({ ...r, depth, org });
       for (const k of kids(b[0].w.id)) emit(k, depth + 1, org);
     };
-    const root = blocks.find((b) => b[0].w.id === hq);
-    if (root) emit(root, 0, true);
+    for (const { id, org } of roots) {
+      const root = blocks.find((b) => b[0].w.id === id);
+      if (root) emit(root, 0, org);
+    }
     for (const b of blocks) if (!listed.has(parent[b[0].w.id])) emit(b, 0, false);
     out.splice(0, out.length, ...result);
   }
@@ -357,9 +371,9 @@ export default class Spaces extends View {
   grouped(t, collapsed) {
     const rows = this.ordered();
     const one = (r) => (collapsed ? this.compact(r, t) : this.row(r, t));
-    // A line between the fleet and the other spaces.
+    // A line after each org's tree (fleet, agent-board), between it and what follows.
     const line = (id) => div().id(`org-line-${id}`).flex_none().h(1).my(5).mx(collapsed ? 6 : 8).bg(t.border);
-    const draw = (r, i, list) => [one(r), ...(r.org && list[i + 1] && !list[i + 1].org ? [line(r.w.id)] : [])];
+    const draw = (r, i, list) => [one(r), ...(r.org && list[i + 1] && list[i + 1].org !== r.org ? [line(r.w.id)] : [])];
     const remote = [...new Set([...rows.map(r => r.w.machine).filter(Boolean), ...this.machines.map(m => m.name), ...Object.keys(this.reconnecting)])].sort();
     const loading = m => {
       const layout = machines().find(k => k.name === m)?.layout;
