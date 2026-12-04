@@ -1,4 +1,4 @@
-<!-- Copied by `dot skills` from https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/harness/pstack/claude-code/docs/harness/claude-code.md, with the `pstack:` prefix dropped. pstack skills link here as ../../docs/harness/claude-code.md; ~/.claude/docs links to this folder so that path resolves. -->
+<!-- Copied by `dot skills` from https://github.com/cursor/plugins/blob/eae858f3b0c8f6feb1cc2b37095d13133261fc58/harness/pstack/claude-code/docs/harness/claude-code.md, with the `pstack:` prefix dropped. pstack skills link here as ../../docs/harness/claude-code.md; ~/.claude/docs links to this folder so that path resolves. -->
 
 # pstack in Claude Code
 
