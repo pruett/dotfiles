@@ -13,6 +13,8 @@ Verified while running fan-outs (2026-10-06 → 10-30). Read the sections for th
 
 ## Codex
 
+- A repo Codex has not trusted starts at "Trust this folder?", and an orchestrator may not answer it. Trust is per main checkout (a worktree resolves to its repo's root), and `-c projects...trust_level` does not skip the prompt; only an entry in `~/.codex/config.toml` does. Before the first Codex launch in a repo, add one if it is missing:
+  `root=$(cd "$(git -C "$cwd" rev-parse --path-format=absolute --git-common-dir)/.." && pwd -P); grep -qF "[projects.\"$root\"]" ~/.codex/config.toml || printf '\n[projects."%s"]\ntrust_level = "trusted"\n' "$root" >> ~/.codex/config.toml`
 - `-s read-only` cannot write anywhere; `-s workspace-write` only writes under the tab's cwd. A research agent that saves a deliverable needs cwd = where the file goes. `codex resume <session-id> -s workspace-write` recovers a finished read-only session; kill the old process first.
 - MCP calls (e.g. figma `use_figma`) need `--ask-for-approval on-request`; the default "never" rejects them with "MCP tool call requires approval".
 
