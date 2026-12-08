@@ -27,6 +27,14 @@ command = ["codex"]
 modelFlag = "--model"
 printArgs = ["exec"]
 
+# Devin (plain `devin` uses its SuppCo login). An interactive session needs `--` before the prompt;
+# a headless one passes it to -p, and skips the workspace-trust prompt it cannot show.
+[harnesses.devin]
+command = ["devin", "--permission-mode", "smart"]
+modelFlag = "--model"
+promptArgs = ["--"]
+printArgs = ["--respect-workspace-trust", "false", "-p"]
+
 # Short names for models, each tied to the harness that runs it; `id` is what modelFlag passes.
 [models.fable]
 harness = "claude"
@@ -46,6 +54,14 @@ id = "claude-haiku-5-5"
 
 [models.codex]
 harness = "codex"
+
+# Devin's own default model; `devin models` lists the others.
+[models.devin]
+harness = "devin"
+
+[models.swe]
+harness = "devin"
+id = "swe-2-1"
 
 # Per role: model (a name from [models]) or harness, args, env, and its prompt. The prompt here
 # wins over the board's role description; `promptFile = "prompts/lead.md"` reads it from a file
