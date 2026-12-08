@@ -27,10 +27,12 @@ command = ["codex"]
 modelFlag = "--model"
 printArgs = ["exec"]
 
-# Devin (plain `devin` uses its SuppCo login). An interactive session needs `--` before the prompt;
-# a headless one passes it to -p, and skips the workspace-trust prompt it cannot show.
+# Devin (plain `devin` uses its SuppCo login), on Fusion: the family name lets Devin pick the
+# variant; `devin models` lists them to pin one. An interactive session needs `--` before the
+# prompt; a headless one passes it to -p, and skips the workspace-trust prompt it cannot show.
 [harnesses.devin]
 command = ["devin", "--permission-mode", "smart"]
+model = "fusion"
 modelFlag = "--model"
 promptArgs = ["--"]
 printArgs = ["--respect-workspace-trust", "false", "-p"]
@@ -39,6 +41,7 @@ printArgs = ["--respect-workspace-trust", "false", "-p"]
 # needs a board it can reach (not localhost) and the agent-board CLI and token there.
 [harnesses.devin-cloud]
 command = ["devin", "--cloud", "--permission-mode", "smart"]
+model = "fusion"
 modelFlag = "--model"
 promptArgs = ["--"]
 printArgs = ["-p"]
@@ -62,24 +65,6 @@ id = "claude-haiku-5-5"
 
 [models.codex]
 harness = "codex"
-
-# Devin runs Fusion: the family name lets Devin pick the variant; `devin models` lists them
-# (e.g. fusion-claude-opus-5-5-high-sidekick-swe-2-1-medium) to pin one.
-[models.devin]
-harness = "devin"
-id = "fusion"
-
-[models.fusion]
-harness = "devin"
-id = "fusion"
-
-[models.fusion-cloud]
-harness = "devin-cloud"
-id = "fusion"
-
-[models.swe]
-harness = "devin"
-id = "swe-2-1"
 
 # Per role: model (a name from [models]) or harness, args, env, and its prompt. The prompt here
 # wins over the board's role description; `promptFile = "prompts/lead.md"` reads it from a file
