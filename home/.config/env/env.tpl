@@ -12,6 +12,8 @@
 
 # agent-board: the board token, read by ~/.config/agent-board/config.toml as "$AGENT_BOARD_TOKEN".
 AGENT_BOARD_TOKEN={{ op://Personal/agent-board/token }}
+# agent-board: the Neon Postgres URL the board server uses, read by config.toml as "$AGENT_BOARD_DATABASE_URL".
+AGENT_BOARD_DATABASE_URL={{ op://Personal/agent-board/database_url }}
 
 # agent-board: TypeSafe (Jev) key, read by config.toml as "$TYPESAFE_API_KEY".
 TYPESAFE_API_KEY={{ op://Personal/typesafe api key/api_key }}
