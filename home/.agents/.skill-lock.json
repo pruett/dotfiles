@@ -35,14 +35,14 @@
       "updatedAt": "2026-11-22T17:10:09.200Z"
     },
     "board": {
-      "commit": "3d6de6408a5482a33e155c699c15b9539063f937",
+      "commit": "b619a3bf9e12dbe7b2f357bf87257f6695e64e78",
       "installedAt": "2026-11-25T21:26:49.038Z",
-      "skillFolderHash": "b6ce420286d6c7382f621449b18bd26ba5ba3b49",
+      "skillFolderHash": "9d951bdabd656cba0fb2b12fa2e9d763fb95d93c",
       "skillPath": "skills/board/SKILL.md",
       "source": "vercel/board",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel/board.git",
-      "updatedAt": "2026-11-30T16:45:48.948Z"
+      "updatedAt": "2026-12-08T19:07:56.867Z"
     },
     "bro": {
       "installedAt": "2026-10-21T18:09:09.354Z",
