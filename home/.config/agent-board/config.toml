@@ -55,9 +55,15 @@ id = "claude-haiku-5-5"
 [models.codex]
 harness = "codex"
 
-# Devin's own default model; `devin models` lists the others.
+# Devin runs Fusion: the family name lets Devin pick the variant; `devin models` lists them
+# (e.g. fusion-claude-opus-5-5-high-sidekick-swe-2-1-medium) to pin one.
 [models.devin]
 harness = "devin"
+id = "fusion"
+
+[models.fusion]
+harness = "devin"
+id = "fusion"
 
 [models.swe]
 harness = "devin"
