@@ -9,3 +9,6 @@
 # One machine needs a different value: put it in ~/.config/env/env.local
 # (not in git), which loads after this.
 
+
+# agent-board: the board token, read by ~/.config/agent-board/config.toml as "$AGENT_BOARD_TOKEN".
+AGENT_BOARD_TOKEN={{ op://Personal/agent-board/token }}
