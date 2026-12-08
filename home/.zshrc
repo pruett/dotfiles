@@ -134,3 +134,12 @@ fi
 # Starship Prompt
 # --------
 eval "$(starship init zsh)"
+# Safe-chain Zsh initialization script (absent on exe.dev VMs)
+[[ -r "$HOME/.safe-chain/scripts/init-posix.sh" ]] && source "$HOME/.safe-chain/scripts/init-posix.sh"
+
+# BEGIN FH SAFECHAIN PATH
+# Prepend SafeChain setup-ci shims so bun/npm/yarn/pnpm resolve through
+# wrappers even when ~/.bun/bin (or Homebrew) appears earlier in PATH.
+# Absolute-path invokes (e.g. ~/.bun/bin/bun) still bypass — avoid those.
+export PATH="${HOME}/.safe-chain/shims:${HOME}/.safe-chain/bin:${PATH}"
+# END FH SAFECHAIN PATH
