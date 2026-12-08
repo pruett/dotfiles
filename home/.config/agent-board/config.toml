@@ -35,6 +35,14 @@ modelFlag = "--model"
 promptArgs = ["--"]
 printArgs = ["--respect-workspace-trust", "false", "-p"]
 
+# Devin in a Devin Cloud session instead of on this machine. The session runs in Devin's VM, so it
+# needs a board it can reach (not localhost) and the agent-board CLI and token there.
+[harnesses.devin-cloud]
+command = ["devin", "--cloud", "--permission-mode", "smart"]
+modelFlag = "--model"
+promptArgs = ["--"]
+printArgs = ["-p"]
+
 # Short names for models, each tied to the harness that runs it; `id` is what modelFlag passes.
 [models.fable]
 harness = "claude"
@@ -63,6 +71,10 @@ id = "fusion"
 
 [models.fusion]
 harness = "devin"
+id = "fusion"
+
+[models.fusion-cloud]
+harness = "devin-cloud"
 id = "fusion"
 
 [models.swe]
