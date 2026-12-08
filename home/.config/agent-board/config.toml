@@ -7,6 +7,8 @@
 # are replaced. A key left out takes the built-in value.
 
 url = "http://localhost:8788/api/board"
+# Temporary until the agent-board #8409 cutover: keeps live sessions adoptable; remove then.
+machine = "mac-1"
 maxSessions = 4
 defaultRoot = "/Users/kevinpruett/agent-board/work"
 token = "$AGENT_BOARD_TOKEN"
