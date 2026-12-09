@@ -27,8 +27,6 @@ Links and sync:
   status               Show what 'link' would change (exits 1 if anything is out of date)
   sync [--boxes]       Pull, push this machine's commits, then link; --boxes then
                        runs 'dot sync' on every exe.dev box (hc machine ls)
-  env [--boxes]        Fill in home/.config/env/env.tpl from 1Password into
-                       ~/.config/env/env; --boxes also copies it to every box
 
 Skills:
   skills [list]        List agent skills with short descriptions

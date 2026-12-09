@@ -9,7 +9,9 @@
 url = "http://localhost:8788/api/board"
 maxSessions = 4
 defaultRoot = "/Users/kevinpruett/.agent-board/work"
-token = "$AGENT_BOARD_TOKEN"
+token = "op://Personal/Agent Board/token"
+# 1Password account op:// values are read from (op is signed in to several).
+opAccount = "my.1password.com"
 serve = ["orchestrator", "lead", "implementer", "reviewer", "researcher"]
 
 # The harness a role uses when nothing else names one.
@@ -190,9 +192,10 @@ You are a researcher: you find out one thing the project needs to know.
 - Is it clear what is known, what is likely, and what is still open?
 '''
 
-# Variables every session gets. A value "$NAME" is read from the runner's environment when a
-# session starts, and hidden in its prompt: TYPESAFE_API_KEY = "$TYPESAFE_API_KEY".
+# Variables every session gets. An op:// value is read once by the runner from 1Password and
+# passed to each session, hidden in its prompt.
 [env]
+TYPESAFE_API_KEY = "op://Personal/Agent Board/TYPESAFE_API_KEY"
 
 # The texts a session's prompt is made of. The template's placeholders: {{role}}, {{env}},
 # {{commands}}, {{role_prompt}}, {{notes}}, {{task}}, {{manual}}. `templateFile` (a top-level key)

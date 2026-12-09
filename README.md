@@ -42,7 +42,6 @@ $ dot package add <name> [cask]      # install and add to packages/bundle; also 
 $ dot status   # what's out of date: unlinked files, folded dirs, dangling links
 $ dot link     # stow every package, link folded dirs and Claude Code skills, remove dangling links
 $ dot sync     # pull, push this machine's commits, link (--boxes: also every exe.dev box)
-$ dot env      # fill in home/.config/env/env.tpl from 1Password into ~/.config/env/env, which every shell loads (--boxes: also copy it to every exe.dev box)
 $ dot skills   # list skills; `dot skills add|update` (see home/.agents/README.md)
 $ dot edit     # open this repo in $EDITOR (bare `dot` in zsh also cds here)
 ```

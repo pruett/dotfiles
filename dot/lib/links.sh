@@ -311,8 +311,8 @@ claude_skill_changes() {
   return 0
 }
 
-# shellcheck disable=SC2016  # written literally; expands in ~/.bashrc
-env_bashrc_line='[ -r "$HOME/.config/env/load.sh" ] && . "$HOME/.config/env/load.sh"  # machine env (dot)'
+# shellcheck disable=SC2016  # written literally; matched in ~/.bashrc
+old_env_line='[ -r "$HOME/.config/env/load.sh" ] && . "$HOME/.config/env/load.sh"  # machine env (dot)'
 # shellcheck disable=SC2016
 old_board_line='[ -r "$HOME/.config/board.sh" ] && . "$HOME/.config/board.sh"  # board client (dot)'
 
@@ -323,18 +323,14 @@ drop_line() {
 }
 
 # Linux only (exe.dev VMs): remove the skills-sync link from before dot took
-# over, and load the machine environment in bash (the login shell there). The
-# line goes at the top of ~/.bashrc, above its early return for non-interactive
-# shells, so terminal panes, `ssh box cmd` and login shells (~/.profile sources
-# ~/.bashrc) all get it.
+# over, and the lines that once loaded the board client and the machine
+# environment (~/.config/env, gone: agent-board keeps its settings in its own
+# config.toml).
 link_linux_extras() {
   [[ -L "$target/.local/bin/skills-sync" ]] && rm "$target/.local/bin/skills-sync"
   drop_line "$old_board_line" "$target/.bashrc"
   drop_line "$old_board_line" "$target/.profile"
-  if [[ -f "$target/.bashrc" ]] && ! grep -qxF "$env_bashrc_line" "$target/.bashrc"; then
-    { printf '%s\n' "$env_bashrc_line"; cat "$target/.bashrc"; } >"$target/.bashrc.tmp" &&
-      mv "$target/.bashrc.tmp" "$target/.bashrc"
-  fi
+  drop_line "$old_env_line" "$target/.bashrc"
   return 0
 }
 
