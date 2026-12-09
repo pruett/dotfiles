@@ -17,7 +17,7 @@ serve = ["orchestrator", "lead", "implementer", "reviewer", "researcher"]
 # The harness a role uses when nothing else names one.
 defaultHarness = "claude"
 
-# The board: agent-board board serve on the local brew Postgres (postgresql@17); `agent-board up`
+# The board: `agent-board up` starts agent-board board serve, which
 # serves it. The database is Neon (Launch plan, SuppCo org); its direct URL is in 1Password.
 [board]
 databaseUrl = "op://Personal/Agent Board/DATABASE_URL"
