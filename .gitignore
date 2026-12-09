@@ -7,6 +7,7 @@ home/.gitconfig.local
 deno/.deno/bin/*
 home/.config/zsh/local/*
 !home/.config/zsh/local/README.md
+!home/.config/zsh/local/example.zsh.sample
 
 home/.config/cloudflared/token.local
 

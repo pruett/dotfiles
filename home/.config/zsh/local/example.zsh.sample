@@ -1,0 +1,12 @@
+# Example machine-only config. Copy it to a name ending in .zsh to use it:
+#   cp ~/.config/zsh/local/example.zsh.sample ~/.config/zsh/local/secrets.zsh
+# Only *.zsh files load, so this .sample never does. Nothing here is committed.
+
+# Secrets: API keys this machine needs.
+# export TYPESAFE_API_KEY="..."
+
+# A tool that should run only on this machine, loaded only when it's installed.
+# [[ -r "$HOME/.some-tool/init.sh" ]] && source "$HOME/.some-tool/init.sh"
+
+# PATH additions for this machine (these files load last, so prepends win).
+# export PATH="$HOME/.some-tool/bin:$PATH"
