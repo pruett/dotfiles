@@ -9,6 +9,7 @@ pnpm = "latest"
 "npm:portless" = "latest"
 "npm:vercel" = "latest"
 ruby = "3.4"
+sentry-cli = "latest"
 
 [settings]
 # Keep the shims dir off PATH. With this on, `mise activate` prepends
