@@ -16,6 +16,7 @@ up, updates and checks the machine. `dot help` lists every command.
 | A CLI that belongs to a skill | `home/.agents/skills/<name>/scripts/<cli>`, with a relative symlink to it in `home/.local/bin/` |
 | Claude Code settings, hooks, global instructions | `home/.claude/` (`CLAUDE.md` there is the global one, for every project) |
 | Shell | `home/.zshenv`, `home/.zshrc`, `home/.config/zsh/` (`extras/` sourced, `functions/` autoloaded) |
+| Shell setup or secrets for one machine only (API keys, a company's installer lines) | `~/.config/zsh/local/<name>.zsh`, gitignored and sourced last; never `home/.zshrc` |
 | Git | `home/.gitconfig`; identity and signing keys in the gitignored `home/.gitconfig.local` |
 | Linking rules (folded or ignored paths) | `folded_dirs` and `ignored_paths` in `dot/lib/links.sh` |
 | A config whose values differ per machine (wt, Codex) | Listed in `machine_files` in `dot/lib/links.sh`: the repo keeps a seed, `home/<path>.sample`, that `dot link` copies to `~/<path>` when it is missing; each machine edits its own `~/<path>`, which is never linked or committed |

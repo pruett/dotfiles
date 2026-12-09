@@ -124,22 +124,13 @@ if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-clou
 GPG_TTY=$(tty); export GPG_TTY
 
 # --------
-# Local Config (optionally load gitignored config)
-# --------
-if [[ -f $XDG_CONFIG_HOME/zsh/extras/.zshrc.local.zsh ]]; then
-    source "$XDG_CONFIG_HOME/zsh/extras/.zshrc.local.zsh"
-fi
-
-# --------
 # Starship Prompt
 # --------
 eval "$(starship init zsh)"
-# Safe-chain Zsh initialization script (absent on exe.dev VMs)
-[[ -r "$HOME/.safe-chain/scripts/init-posix.sh" ]] && source "$HOME/.safe-chain/scripts/init-posix.sh"
 
-# BEGIN FH SAFECHAIN PATH
-# Prepend SafeChain setup-ci shims so bun/npm/yarn/pnpm resolve through
-# wrappers even when ~/.bun/bin (or Homebrew) appears earlier in PATH.
-# Absolute-path invokes (e.g. ~/.bun/bin/bun) still bypass — avoid those.
-export PATH="${HOME}/.safe-chain/shims:${HOME}/.safe-chain/bin:${PATH}"
-# END FH SAFECHAIN PATH
+# --------
+# Machine-only config: every ~/.config/zsh/local/*.zsh (gitignored), last so
+# it can override anything above. See that directory's README.md.
+# --------
+for _f in "$XDG_CONFIG_HOME"/zsh/local/*.zsh(N); do source "$_f"; done
+unset _f

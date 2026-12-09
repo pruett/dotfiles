@@ -5,7 +5,8 @@ packages/bundle.lock.json
 lazy-lock.json
 home/.gitconfig.local
 deno/.deno/bin/*
-home/.config/zsh/extras/.zshrc.local.zsh
+home/.config/zsh/local/*
+!home/.config/zsh/local/README.md
 
 home/.config/cloudflared/token.local
 
