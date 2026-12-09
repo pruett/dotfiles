@@ -117,14 +117,14 @@
       "updatedAt": "2026-11-21T16:23:49.857Z"
     },
     "grilling": {
-      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-08-26T19:03:54.049Z",
-      "skillFolderHash": "cc8ff87b358cf0330007c7538574bc274154869a",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
       "skillPath": "skills/productivity/grilling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-06T13:16:45.777Z"
+      "updatedAt": "2026-12-09T16:48:20.408Z"
     },
     "how": {
       "commit": "792440e8a560a4a3f63748cdee70491ecd412982",
