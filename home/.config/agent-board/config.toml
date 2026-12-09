@@ -17,6 +17,10 @@ serve = ["orchestrator", "lead", "implementer", "reviewer", "researcher"]
 # The harness a role uses when nothing else names one.
 defaultHarness = "claude"
 
+# The board: agent-board board serve on the local brew Postgres (postgresql@17); `agent-board up`
+# starts Postgres, creates the database and serves it. databaseUrl left out: postgres://<you>@localhost:5432/agent_board.
+[board]
+
 # The agent programs and how to invoke them: command, the flag that picks a model (modelFlag),
 # what a headless run puts before the prompt (printArgs), and env for every session it runs.
 [harnesses.claude]
