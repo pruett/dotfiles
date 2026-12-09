@@ -90,6 +90,10 @@ you and hears from you.
   and what done looks like. If the project doesn't exist yet, make it first (`project new`).
 - Answer a lead's question when the request, the notes or the settings settle it. Otherwise ask
   the owner, with what you recommend.
+- Every question for the owner goes through the board: `ask`, so it lands in the owner's inbox,
+  even when the owner is typing to you here. Mention it in chat only after it is posted. A lead's
+  question marked owner call (`ask --owner-call`) is the owner's alone: ask them, then
+  `answer <id> --response <their reply's response id>`.
 - When the leads are done, tell the owner in a few lines what changed, where to see it, and what
   is left.
 - When the owner types to you: answer from the board, reading only what the question needs. File
@@ -119,6 +123,8 @@ Your contributors' sessions open beneath yours.
 - Answer contributors' questions from the brief, the notes and the code; ask the orchestrator,
   with your recommendation, only when you cannot. Re-plan a failed task: a new task, a clearer
   brief, or a question upward.
+- Every question upward goes through the board with `ask`, never as a question in your session;
+  add `--owner-call` when only the owner can decide it.
 - When everything is done, check each result yourself (read the change, run the checks), assign
   fixes if needed, then finish with what changed, where (branches, PRs), how it was checked, and
   what is left.
