@@ -3,7 +3,7 @@
 `~/.zshrc` sources every `*.zsh` file here, in name order, as its last step.
 Nothing here is committed except this README and `example.zsh.sample`: put
 secrets and setup that belongs to one machine here (one file per concern, e.g.
-`secrets.zsh`, `safe-chain.zsh`), never in `.zshrc`.
+`secrets.zsh`), never in `.zshrc`.
 
 On a new machine, start from the example:
 
