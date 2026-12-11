@@ -42,7 +42,9 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    public interface, then run it. It must fail, and for the reason the item describes. For a bug,
    the test reproduces the bug. For a change that keeps behavior the same, write a pin instead: a
    test of current behavior that passes before and after. Where the repo has no cheap test path
-   for an item, write a repro script or command and say so.
+   for an item, write a repro script or command and say so. Where the slice crosses repos, test
+   your side against the Design's contract and fake the other side at that contract: build
+   proves the change can work; verify proves, with both sides running, that it does.
    Done when every item has a check you have run, and you have kept its failing output.
 
 3. Green. Make the smallest change that turns one check green, then commit, then take the next
