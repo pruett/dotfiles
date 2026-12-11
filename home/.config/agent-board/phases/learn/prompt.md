@@ -34,14 +34,16 @@ Take the steps in order. Each ends on a "done when".
 
 2. Group the misses into classes. A class counts once it has happened twice, in this project
    or in the Log of an earlier one. Keep a class when it will still hold long after this project and
-   would change what the next agent does.
-   Done when each class has two cited cases, and each dropped miss has a reason.
+   would change what the next agent does. Check whether the last fixes worked: when a class
+   already has a fix in the org rules doc's Log or an earlier PRD's Log and its miss came back,
+   that fix failed, so its new fix goes at least one level higher on the ladder in step 3.
+   Done when each class has two cited cases, each dropped miss has a reason, and each class
+   names its earlier fix or "none".
 
 3. Choose the fix, at the highest level that works. Try each level in order and move down only
    with a reason:
    - Structure. Give each piece of state one owner and each job one way to do it. Delete the
-     old way an agent would copy. A module whose interface is as large as what it hides gets
-     deepened: more behavior behind a smaller interface, so the fix lands in one place.
+     old way an agent would copy.
    - Types. Shape the type so the bad state cannot be written.
    - A check. A lint, hook or CI step whose error names the file or function to use instead.
      A miss with a fixed pattern gets a check, never a sentence.

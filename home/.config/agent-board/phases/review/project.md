@@ -42,8 +42,11 @@ merge. A PR that needs a change to its code is not yours to fix: `ask` with what
 4. Close the loop. Move the ticket to done with a summary comment. Remove the worktrees
    (`agent-board worktree remove <task>`) and branches this project made, and leave any that
    another session is in. Run `agent-board report --project {{project}}` and post its output as
-   the closing report; the report comes from that command and never from your memory.
-   Done when the report shows no open PR, no worktree left and no failed task.
+   the closing report; the report comes from that command and never from your memory. Under it,
+   list each PR's "Not live until" line from its body, since no phase confirms the change is
+   running.
+   Done when the report shows no open PR, no worktree left and no failed task, and every PR's
+   "Not live until" is listed.
 
 ## Skills
 

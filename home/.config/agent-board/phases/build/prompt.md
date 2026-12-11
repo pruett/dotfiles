@@ -31,8 +31,8 @@ files the task names.
 
 Take the steps in order. Each ends on a "done when"; meet it before you start the next step.
 
-1. Ground. Read the task, the acceptance and verify items it covers, its views in the PRD's
-   Design section, and the code it touches.
+1. Ground. Read the task, the acceptance and verify items it covers, the PRD's Kind, its views
+   in the PRD's Design section, and the code it touches. For a bug, run the PRD's repro.
    Find the reference: the nearest existing code that already does this job. Read the repo's
    AGENTS.md for its check commands.
    Done when you can name, for each acceptance item, the file you will change, and the
@@ -46,9 +46,11 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    Done when every item has a check you have run, and you have kept its failing output.
 
 3. Green. Make the smallest change that turns one check green, then commit, then take the next
-   check. Use the types, signatures and file layout the PRD's Design gives. Match the reference
-   on empty, zero and out-of-range input unless the PRD says otherwise. Delete code your change
-   makes dead.
+   check. Use the contracts, shared types and data model the PRD's Design fixes; its signatures
+   and file layout inside your task are a suggestion. Match the reference on empty, zero and
+   out-of-range input unless the PRD says otherwise. Delete code your change makes dead.
+   A failing test is fixed in the code, never in the test. Loosen or delete an assertion only
+   when the requirement changed, and say which requirement under Unsure in the PR.
    Done when every check from step 2 passes.
 
 4. Break it. A green suite proves only the cases you wrote. Try to break your own change, and
@@ -86,7 +88,7 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
      the change, or "nothing".
    - Unsure: choices you made that the task did not settle, and follow-ups you left out.
    Paste every path, SHA and number from command output. Leave out any claim you did not check
-   in this run.
+   in this run. This is the PR's only body; review corrects a stale line and nothing more.
    Done when `gh pr view` shows the body.
 
 Your work ends at an open PR; verify and review take it from there. After `done`, push
@@ -119,16 +121,9 @@ Code:
   behavior forced by a dependency, platform or protocol you cannot change, for a public API's
   contract, or for a link to the issue behind a constraint. When you want any other comment,
   rename or reshape the code until it says the same thing.
-- Suppressions. Fix what a lint rule or type error reports. Keep an `eslint-disable` or
-  `@ts-ignore` only where the rule is about style.
-- Types. Parse data from outside (JSON, env, database rows, CLI args) once, where it enters,
-  into a named type, and trust that type inside. Shape a type so the wrong state cannot be
-  written. Narrow with a check; cast only after you validate.
 - Tests. Assert what a caller can observe: a return value, an error type, state read back, the
   request another service receives. Take the expected value from the requirement. Run real code
   and fake only what you cannot run locally.
-- Shape. Keep the interface small and the behavior behind it. Add a wrapper, layer or option
-  when two callers need it today. Pass dependencies in as arguments and return the result.
 - Faults. Fix a fault at the first place the code went wrong. Add a guard, retry or default
   only where the state it handles is legitimate.
 

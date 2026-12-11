@@ -17,6 +17,10 @@ Phases, in order:
 {{pr}} at commit {{head_sha}}. You are in {{workspace}}, checked out at that commit. Another
 agent wrote this change; you read and run it, and leave the code as it is.
 
+You verify the slice, not only this row. When the task's slice has rows in other repos, run
+their PRs at their heads beside this one. An item that needs a row with no PR yet is
+unreachable, naming that row.
+
 ## The PRD
 
 <prd>
@@ -29,7 +33,8 @@ Take the steps in order. Each ends on a "done when".
 
 1. List the items. Take the PRD's verify plan, the acceptance items this task covers, and any
    Unknown the PRD leaves to verify. Write each as one thing a user can observe. Prove these
-   items as the PRD states them now, and nothing more.
+   items as the PRD states them now, and nothing more. When this is returned work, list every
+   item again, not only the ones that failed: a fix round can break what passed before.
    Done when each item names where to look (a screen, a command, an endpoint) and the state
    that proves it.
 

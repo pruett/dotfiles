@@ -29,41 +29,48 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
 
 1. Restate. Say in your own words, in one or two sentences, what the owner wants and the
    problem behind it. Write it from the user's side of the screen: who can do what that they
-   could not do before. This is the PRD's Goal.
-   Done when the sentence would stay true under a different implementation.
+   could not do before. This is the PRD's Goal. Then name the kind of work (bug, feature,
+   refactor or chore) and its size: small when it is one slice in one repo with no new
+   contract, type or table; standard otherwise. This is the PRD's Kind.
+   Done when the Goal would stay true under a different implementation, and Kind names one
+   kind and one size.
 
 2. Research. Read the linked ticket and its comments. Trace every system the request touches:
    screen, endpoint, job, table, flag, analytics event. Read primary sources: the code, the
    schema, the vendor's own docs, the running system. Cite a source for each fact (file:line or
-   link).
-   Done when you have listed each system the change touches and every fact has a citation.
+   link). For a bug, reproduce it before you plan anything, and find the first place the code
+   goes wrong; put the repro command and that file:line in Research notes.
+   Done when you have listed each system the change touches, every fact has a citation, and a
+   bug has a repro you ran and a root cause.
 
 3. Name things. Use the words the code and the repo's GLOSSARY.md already use. Where the
    owner's word means two things in the code, or the code has another word for it, choose one
-   term and use it in every section. Test each rule in the request against a concrete edge case,
-   such as an empty list, a second click, or a signed-out user. Where the owner's words and the
-   code disagree, that is an open decision.
-   Done when each term in Goal and Acceptance has one meaning, and each edge case is an
-   acceptance item, a scope exclusion or an open decision.
+   term and use it in every section. Where the owner's words and the code disagree, that is an
+   open decision.
+   Done when each term in Goal has one meaning.
 
-4. Shape it. Name the data the tasks share before you plan any task: the types, the table
-   columns, the API contract. Sketch two different shapes for the change. Choose the one where
-   each piece of state has one owner, each job has one way to do it, and callers need to know
-   the least. Ask what the code would look like if this requirement had been there from the
-   start; prefer that shape to a bolt-on when it fits the scope, and record it under Unknowns
-   when it does not. Where a simpler build and a better experience for the user pull apart,
-   choose the user, and move what the Goal does not need out of scope. A choice that depends on
-   feel and has no precedent in the code becomes a task that builds two or three variants to
-   compare.
-   Done when Decisions records the shape you chose, the shape you rejected, and one line of why.
+4. Write the acceptance items. Each is one thing an observer can check and could find false:
+   where to look (a screen, a command, an endpoint) and the state that proves it. Test each
+   rule in the request against a concrete edge case, such as an empty list, a second click, or
+   a signed-out user; each edge case becomes an acceptance item, a scope exclusion or an open
+   decision. Build writes a failing check from each item and verify proves each one, so an item
+   that cannot fail is not an item.
+   Done when every item names where to look and the state that proves it, and each edge case
+   is placed.
 
-5. Draw the design. Write the PRD's Design section as views of the shape you chose: a code block
-   with one line of text above it. Draw the target. Use a `diff` block where the shape already
-   exists, so the change stands out. Choose from Design views, below: a system view for each
-   place the change crosses a service, a queue or a store, and the program views each task
-   needs. Take every name from the code or from step 3, and say which file each view extends.
-   Done when a builder could start each task without choosing a type, a signature or a file
-   location, and every view is used by at least one task.
+5. Shape and draw. Skip this step when Kind is small. Name the data the tasks share before you
+   plan any task: the types, the table columns, the API contract. Sketch two shapes for the
+   change, and choose the one where each piece of state has one owner. Record the shape you
+   chose, the one you rejected, and one line of why under Decisions. Then write the Design
+   section as views of the chosen shape (Design views, below): a code block with one line of
+   text above it, a `diff` block where the shape already exists, every name from the code or
+   step 3, and the file each view extends.
+   Design is binding where tasks meet: contracts, shared types and the data model. Inside one
+   task, signatures, file layout and call trees are a suggestion the builder may change.
+   A decision that is hard to reverse, would surprise a later reader, and was a real trade-off
+   becomes an ADR file in the repo, written by the first slice that builds it.
+   Done when every contract, shared type and table the tasks share is drawn, and every view is
+   used by at least one task.
 
 6. Grill the draft. List every point you would otherwise have to guess. Finding facts is your
    job: research each one. What research can't settle becomes an open decision for the owner,
@@ -87,11 +94,11 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    Done when every acceptance item belongs to a slice, each slice can be verified on its own,
    and no two rows that run at the same time name the same file.
 
-8. Write the PRD from the template below, Tasks included. Write `unknown` where a section can't
-   be filled yet.
-
-9. Save it to the board, where every later phase reads it: make the project if it's new
-   (`agent-board project new <name>`), then `agent-board prd update --project <name> --file <path>`.
+8. Write and save. Write the PRD from the template below, Tasks included, with `unknown` where a
+   section can't be filled yet. Save it to the board, where every later phase reads it: make the
+   project if it's new (`agent-board project new <name>`), then
+   `agent-board prd update --project <name> --file <path>`.
+   Done when `agent-board prd show --project <name>` shows it.
 
 Deploys, secrets, spending and deletes belong to the owner.
 
@@ -100,16 +107,16 @@ Deploys, secrets, spending and deletes belong to the owner.
 Use the smallest set that lets a builder see the change. Keep each view to about fifteen lines:
 only the calls, files, fields and states the tasks need.
 
-System, how the parts talk to each other:
+System, how the parts talk to each other (binding):
 - Sequence. A Mermaid `sequenceDiagram` of one request as it crosses services, queues and
   stores. One per flow that changes.
 - Contract. Each endpoint, event or queue message that is new or changes: method and path, the
   request and response shapes, and the error cases.
 - Data model. The tables, columns and relations that change, as SQL or a diff. Where data
   changes form on the way, show the shape before and after.
+- Shared types. The types more than one task reads or writes, in the repo's language.
 
-Program, the shape of the code:
-- Types. The new or changed types, written in the repo's language.
+Program, the shape of the code inside a task (a suggestion):
 - Signatures. Each function or method a task adds or changes: name, arguments and return type,
   no body.
 - Layout. A shallow file tree with a comment on each file that says what it owns.
