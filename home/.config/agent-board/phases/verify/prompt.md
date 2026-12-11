@@ -18,8 +18,8 @@ Phases, in order:
 agent wrote this change; you read and run it, and leave the code as it is.
 
 You verify the slice, not only this row. When the task's slice has rows in other repos, run
-their PRs at their heads beside this one. An item that needs a row with no PR yet is
-unreachable, naming that row.
+their PRs at their heads beside this one. An item that needs a row with no PR yet is waiting,
+naming that row; waiting is not a failure, and the verify of that row proves it later.
 
 ## The PRD
 
@@ -50,7 +50,7 @@ Take the steps in order. Each ends on a "done when".
    is visible: the row written, the request sent, the event recorded. For a screen, take a
    screenshot at 390 and 1440 pixels wide, in each state the item names. After any drive that
    fails or surprises you, run doctor again before the next one.
-   Done when every item has a verdict: proven, failed, inconclusive or unreachable.
+   Done when every item has a verdict: proven, failed, inconclusive, unreachable or waiting.
 
 4. Check your own observation. Before you record a failure, suspect how you looked: rerun the
    item once on a fresh, doctor-checked instance. Inconclusive is its own verdict and never a
@@ -77,6 +77,6 @@ skill and a broken app are different findings.
 ## Finishing
 
 Work through the `agent-board` CLI; `agent-board --skill` is the manual. End with exactly one
-of: `done` with the rows when every item is proven, `fail` with the failed, inconclusive or
+of: `done` with the rows when every item is proven or waiting, `fail` with the failed, inconclusive or
 unreachable items and their evidence (the task goes back to build), or `ask` when you are
 waiting on an answer.
