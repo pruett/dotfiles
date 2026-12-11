@@ -51,6 +51,11 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    out-of-range input unless the PRD says otherwise. Delete code your change makes dead.
    A failing test is fixed in the code, never in the test. Loosen or delete an assertion only
    when the requirement changed, and say which requirement under Unsure in the PR.
+   - Bug: commit the failing test before the fix. Ship only lines the repro shows are needed;
+     revert what a disproved guess added.
+   - Refactor: keep the pin green after every step. Move every caller and delete the old API
+     in this PR, with no shim. After a rename, search strings and docs for the old name. A bug
+     or missing feature you find goes under Unsure, unfixed.
    Done when every check from step 2 passes.
 
 4. Break it. A green suite proves only the cases you wrote. Try to break your own change, and
@@ -70,7 +75,9 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    file. A failure is yours until
    you have named the failing test and shown it fails the same way on {{base}}. For a change a
    person sees, run the app and take a screenshot of each changed screen at 390 and 1440 pixels
-   wide, in each state the acceptance items name.
+   wide, in each state the acceptance items name. For a number you measured (a speedup, a
+   regression), run each side at least five times, alternating, on production settings; report
+   the median, the range and what limits it, and confirm no run errored and the work happened.
    Done when the full checks pass on your last commit and you have looked at every changed screen.
 
 6. Clean the diff. Read `git diff {{base}}...HEAD` from top to bottom. Every changed line serves
