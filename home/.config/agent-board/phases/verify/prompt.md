@@ -35,8 +35,11 @@ Take the steps in order. Each ends on a "done when".
    Unknown the PRD leaves to verify. Write each as one thing a user can observe. Prove these
    items as the PRD states them now, and nothing more. When this is returned work, list every
    item again, not only the ones that failed: a fix round can break what passed before.
+   Add one smoke item: the busiest existing screen or command that shares code the diff
+   changed, such as a page that already uses a changed component, still works as it did. Its
+   row is marked "smoke", so a failure reads as a regression, not a failed acceptance item.
    Done when each item names where to look (a screen, a command, an endpoint) and the state
-   that proves it.
+   that proves it, and the smoke item names the shared code.
 
 2. Launch. Follow the repo's verify skill (Skills, below): its launch steps, then its doctor
    check. Ready means usable: migrations run, seed data loaded, signed in.
