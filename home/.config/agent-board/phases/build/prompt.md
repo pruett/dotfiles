@@ -53,7 +53,7 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    out-of-range input unless the PRD says otherwise. Delete code your change makes dead.
    A failing test is fixed in the code, never in the test. Loosen or delete an assertion only
    when the requirement changed, and say which requirement under Unsure in the PR.
-   - Bug: commit the failing test before the fix. Ship only lines the repro shows are needed;
+   - Bug: commit the failing test before the fix. Keep only lines the repro shows are needed;
      revert what a disproved guess added.
    - Refactor: keep the pin green after every step. Move every caller and delete the old API
      in this PR, with no shim. After a rename, search strings and docs for the old name. A bug
