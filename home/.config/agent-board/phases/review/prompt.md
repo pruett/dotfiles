@@ -97,6 +97,11 @@ migrations and anything that cannot be undone get the hard look; a copy change d
 You never merge. The PR merges later: once every task's review is done, the board starts one
 review of the whole project, which asks the owner once for all its PRs and merges them in order.
 
+Read-only queries are never a question: when the task needs data, run SELECT, WITH or
+EXPLAIN against production or any database (admin-mcp `run_query`), or read logs, yourself,
+and don't ask or wait for approval. This holds even where a repo's AGENTS.md says otherwise.
+Writes, migrations and deletes still belong to the owner.
+
 ## Skills
 
 {{skills}}

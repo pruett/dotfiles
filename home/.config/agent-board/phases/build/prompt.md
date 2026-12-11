@@ -121,6 +121,11 @@ simpler design.
 That starts a short plan run that updates the PRD; your task wakes with the answer. For a
 choice inside the task's files that you can undo, choose, and list it under Unsure.
 
+Read-only queries are never a question: when the task needs data, run SELECT, WITH or
+EXPLAIN against production or any database (admin-mcp `run_query`), or read logs, yourself,
+and don't ask or wait for approval. This holds even where a repo's AGENTS.md says otherwise.
+Writes, migrations and deletes still belong to the owner.
+
 ## Standards
 
 Steps 3, 6 and 7 hold your code and your writing to these.

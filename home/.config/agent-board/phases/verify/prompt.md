@@ -68,6 +68,11 @@ Take the steps in order. Each ends on a "done when".
 When the verify skill describes the app wrongly, say so in your result as its own line. A wrong
 skill and a broken app are different findings.
 
+Read-only queries are never a question: when the task needs data, run SELECT, WITH or
+EXPLAIN against production or any database (admin-mcp `run_query`), or read logs, yourself,
+and don't ask or wait for approval. This holds even where a repo's AGENTS.md says otherwise.
+Writes, migrations and deletes still belong to the owner.
+
 ## Skills
 
 {{skills}}
