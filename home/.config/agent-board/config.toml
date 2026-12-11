@@ -22,11 +22,13 @@ defaultHarness = "claude"
 [board]
 databaseUrl = "op://Personal/Agent Board/DATABASE_URL"
 # Agent tokens (sha256 -> who; hashes only, the secrets live elsewhere). gateway: #12027, its token is op://Personal/Agent Board/gateway_token.
-tokens = '{"5389a7b9ab16c1604077aec4e0bafa165d67a23095ce19077fe87e9a743064da":{"id":"token:agent:gateway","handle":"gateway","can":{"p/":"all","context/":["read","post","react","label"]}}}'
+tokens = '{"5389a7b9ab16c1604077aec4e0bafa165d67a23095ce19077fe87e9a743064da":{"id":"token:agent:gateway","handle":"gateway","can":{"p/":"all","context/":["read","post","react","label"]}},"1833004db534ba7612b62872ec296fe58db59a22ecfeab7222eae18160637c66":{"id":"token:agent:gateway-owner","handle":"gateway-owner","can":{"main":["read","post","label"],"p/":["read","post","react","label"],"context/":["read","post","react","label"]}}}'
 
 # The cloud-bot gateway (docs/gateway.md); agent-board gateway serve on 127.0.0.1:8790.
 [gateway]
 boardToken = "op://Personal/Agent Board/gateway_token"
+# Used only for owner tokens' calls (a request in main, approve, the rules doc); reaches main.
+ownerBoardToken = "op://Personal/Agent Board/gateway_owner_token"
 
 # The agent programs and how to invoke them: command, the flag that picks a model (modelFlag),
 # what a headless run puts before the prompt (printArgs), and env for every session it runs.
