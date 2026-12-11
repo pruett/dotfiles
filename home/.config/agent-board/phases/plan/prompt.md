@@ -39,9 +39,14 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    screen, endpoint, job, table, flag, analytics event. Read primary sources: the code, the
    schema, the vendor's own docs, the running system. Cite a source for each fact (file:line or
    link). For a bug, reproduce it before you plan anything, and find the first place the code
-   goes wrong; put the repro command and that file:line in Research notes.
+   goes wrong; put the repro command and that file:line in Research notes. Rest the repro
+   on complete records: read every field your claim depends on, never a cut-off preview
+   (query just those fields, or page until nothing is cut). When what you see has no
+   explanation in the code, re-read the data before you write an Unknown or plan a task
+   to find the cause. Read-only production queries (SELECT, WITH, EXPLAIN) need no
+   approval: run them now, never leave them to a later phase.
    Done when you have listed each system the change touches, every fact has a citation, and a
-   bug has a repro you ran and a root cause.
+   bug has a repro you ran and a root cause that rests on records you read in full.
 
 3. Name things. Use the words the code and the repo's GLOSSARY.md already use. Where the
    owner's word means two things in the code, or the code has another word for it, choose one
