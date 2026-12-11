@@ -1,0 +1,1152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-board config.toml",
+  "type": "object",
+  "properties": {
+    "configVersion": {
+      "type": "integer",
+      "maximum": 9007199254740991,
+      "exclusiveMinimum": 0
+    },
+    "url": {
+      "type": "string"
+    },
+    "machine": {
+      "type": "string"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 16
+    },
+    "opAccount": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serve": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "orchestrator",
+          "lead",
+          "implementer",
+          "reviewer",
+          "researcher"
+        ]
+      }
+    },
+    "maxSessions": {
+      "type": "integer",
+      "maximum": 9007199254740991,
+      "exclusiveMinimum": 0
+    },
+    "defaultRoot": {
+      "type": "string"
+    },
+    "commands": {
+      "type": "object",
+      "properties": {
+        "orchestrator": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "lead": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "implementer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "reviewer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "researcher": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "lease": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "sessionLimit": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "checkEvery": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "strict": {
+      "type": "boolean"
+    },
+    "headless": {
+      "type": "object",
+      "properties": {
+        "printFlag": {
+          "type": "string"
+        },
+        "logDir": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "board": {
+      "type": "object",
+      "properties": {
+        "databaseUrl": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The Postgres connection string, \"$NAME\" to read it from the environment, or \"op://vault/item/field\" to read it from 1Password. Never printed. Default: the local brew Postgres, postgres://<you>@localhost:5432/agent_board, which agent-board up starts and creates."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "The port to listen on; default the url's port."
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The address to listen on; default 127.0.0.1 whatever the url, so the board is reachable only from this machine. Set it to listen wider: a Tailscale address, or 0.0.0.0 for every interface."
+        },
+        "files": {
+          "type": "string",
+          "description": "Where attachments are kept; default ~/.local/state/agent-board/files."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Who the top-level token signs in as, like \"token:user:<name>\"; default \"token:user:pruett\"."
+        },
+        "ownerHandle": {
+          "type": "string",
+          "description": "The owner's handle; default \"pruett\"."
+        },
+        "tokens": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional extra tokens, one per agent: a JSON object of a token's sha256 hex -> {\"id\": \"token:agent:<name>\", \"handle\": \"<name>\", \"can\"?: {...}}, \"$NAME\" to read it from the environment, or \"op://vault/item/field\". Without it every role uses the top-level token."
+        }
+      },
+      "additionalProperties": true,
+      "description": "This machine serves the board: `agent-board board serve` on Postgres, at the top-level url. One database is one board."
+    },
+    "gateway": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "The port to listen on; default 8790."
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The address to listen on; default 127.0.0.1, so only a tunnel publishes the gateway."
+        },
+        "boardUrl": {
+          "type": "string"
+        },
+        "boardToken": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The gateway's own agent token for the board, \"op://vault/item/field\" or \"$NAME\": one of [board] tokens, whose can reaches p/ and context/ but not main (never the owner's token). Never printed."
+        },
+        "ownerBoardToken": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A second agent token for the board, used only for owner tokens' calls (a request in main, the org rules doc): one of [board] tokens whose can reaches main (post) and context/. Without it the gateway refuses owner tokens. Never printed."
+        },
+        "ratePerMinute": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Calls a bot token may make per minute; default 60."
+        },
+        "rateBurst": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Calls a bot token may make at once before the per-minute rate applies; default 20."
+        },
+        "postingPerMinute": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Posting calls (done, fail, ask, assign, answer, cancel, remember) a bot token may make per minute; default 10."
+        }
+      },
+      "additionalProperties": true,
+      "description": "This machine serves the gateway for cloud bots: `agent-board gateway serve`, POST /v1/<verb> with a bot token, in front of the private board."
+    },
+    "remote": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The bot token (`agent-board token new`), \"op://vault/item/field\" or \"$NAME\"; its role and project are the bot's. Never printed."
+        }
+      },
+      "required": [
+        "url",
+        "token"
+      ],
+      "additionalProperties": true,
+      "description": "Remote mode: talk to the gateway for cloud bots instead of the board; the bot's role and project come from its token."
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "defaultHarness": {
+      "type": "string",
+      "description": "The harness a role uses when nothing else names one; default `claude`."
+    },
+    "templateFile": {
+      "type": "string",
+      "description": "The prompt template (see `buildPrompt`), a file relative to the agents file."
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Variables every session gets."
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The template every prompt is rendered from; templateFile wins over it. Placeholders: {{role}}, {{env}}, {{commands}}, {{role_prompt}}, {{notes}}, {{task}}, {{manual}}."
+        },
+        "idle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "What the idle orchestrator (agent-board up) is told in place of a task."
+        },
+        "commands": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "A text: a string, or an array of lines joined with newlines."
+          },
+          "description": "One line per verb, keyed by the verb: how to call it and what it does."
+        },
+        "reading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The line for the reading commands, after the verbs."
+        },
+        "finishing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "How a task ends; {{finishing_verbs}} lists the role's finishing verbs."
+        },
+        "standing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "For a role that waits: how a standing session takes its tasks."
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The notes section's heading."
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "heading": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The task section's heading; {{task_id}}."
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "Who sent the task and where; {{from}}, {{for}}, {{channel}}, {{project}} (task.project filled, or nothing), {{kind}}."
+            },
+            "project": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "How the task's project shows in the from line; {{project}}."
+            },
+            "brief": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The brief's heading."
+            },
+            "thread": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The thread's heading."
+            },
+            "assigned": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The heading over the tasks assigned from this one."
+            },
+            "tag": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "For a role that waits: which task to name with --task; {{task_id}}."
+            }
+          },
+          "additionalProperties": true,
+          "description": "The task section's pieces."
+        },
+        "roles": {
+          "type": "object",
+          "properties": {
+            "orchestrator": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The orchestrator's role prompt."
+            },
+            "lead": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The lead's role prompt."
+            },
+            "implementer": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The implementer's role prompt."
+            },
+            "reviewer": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The reviewer's role prompt."
+            },
+            "researcher": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The researcher's role prompt."
+            }
+          },
+          "additionalProperties": true,
+          "description": "The role prompts; the board's role description and roles.<role>.prompt or promptFile win over them."
+        }
+      },
+      "additionalProperties": true,
+      "description": "The texts every prompt is made of: template, idle, commands, reading, finishing, standing, notes, task, roles."
+    },
+    "harnesses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "The program and its fixed flags, without model or prompt, e.g. [\"claude\", \"--permission-mode\", \"auto\"]."
+          },
+          "model": {
+            "type": "string",
+            "description": "The model id a session gets when its role, the board and its model name give none, e.g. \"fusion\" for devin."
+          },
+          "modelFlag": {
+            "type": "string",
+            "description": "The flag before a model id; default `--model`. Empty: this harness takes no model."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments every session of this harness gets, after the command and model flag, before the role's args (claude: --settings with the hook that denies AskUserQuestion). A role's command replaces them with the harness's command."
+          },
+          "printArgs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The arguments a headless run puts before the prompt (claude: [\"-p\"], codex: [\"exec\"]); the host's default when absent."
+          },
+          "promptArgs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The arguments an interactive run puts right before the prompt (devin: [\"--\"]); none when absent."
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Variables every session of this harness gets."
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "reach": {
+            "type": "string",
+            "enum": [
+              "local",
+              "push",
+              "pull"
+            ],
+            "description": "local: a runner on this machine starts it; push: a cloud host starts the vendor session; pull: the bot claims through the gateway."
+          },
+          "skills": {
+            "type": "string",
+            "enum": [
+              "cli",
+              "mcp",
+              "inline"
+            ],
+            "description": "How it gets skills: cli (agent-board skill show), mcp (the get_skill tool) or inline (in its prompt)."
+          },
+          "about": {
+            "type": "string",
+            "description": "A few words on what it is, shown beside its name in the plan prompt."
+          },
+          "harness": {
+            "type": "string",
+            "description": "For reach = local: the harness (a key of harnesses) a session of a task routed to this agent runs, over its role's."
+          },
+          "model": {
+            "type": "string",
+            "description": "For reach = local: the model (a key of models, or a raw id for the harness) a session of a task routed to this agent gets, over its role's."
+          }
+        },
+        "required": [
+          "reach",
+          "skills"
+        ],
+        "additionalProperties": true
+      },
+      "description": "The agents a route may name: reach and skills."
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "description": "The default agent per kind of task: <phase> = \"<agent>\", or <phase>.<area> = \"<agent>\" (build.web). No route: open for any bot to claim."
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "harness": {
+            "type": "string",
+            "description": "The harness, a key of `harnesses`."
+          },
+          "id": {
+            "type": "string",
+            "description": "The id passed with the harness's model flag; none: the harness's own default model."
+          }
+        },
+        "required": [
+          "harness"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "orchestrator": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "A key of `models`, or a raw model id for the role's harness. Wins over the board's `<role>.model`."
+            },
+            "harness": {
+              "type": "string",
+              "description": "The harness when `model` does not name one; default `defaultHarness`."
+            },
+            "command": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Replaces the harness's command, and its args, for this role."
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Added after the command (and model flag)."
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Variables for this role's sessions; win over the harness's and the file's."
+            },
+            "promptFile": {
+              "type": "string",
+              "description": "The role prompt, a Markdown file (relative to the agents file); wins over the board's role description."
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The role prompt, inline; wins over the board's role description. promptFile wins over it."
+            },
+            "phase": {
+              "type": "string",
+              "description": "The phase (a folder under phases/) whose prompt.md this role's sessions get as their whole head, in place of prompt.template."
+            }
+          },
+          "additionalProperties": true
+        },
+        "lead": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "A key of `models`, or a raw model id for the role's harness. Wins over the board's `<role>.model`."
+            },
+            "harness": {
+              "type": "string",
+              "description": "The harness when `model` does not name one; default `defaultHarness`."
+            },
+            "command": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Replaces the harness's command, and its args, for this role."
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Added after the command (and model flag)."
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Variables for this role's sessions; win over the harness's and the file's."
+            },
+            "promptFile": {
+              "type": "string",
+              "description": "The role prompt, a Markdown file (relative to the agents file); wins over the board's role description."
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The role prompt, inline; wins over the board's role description. promptFile wins over it."
+            },
+            "phase": {
+              "type": "string",
+              "description": "The phase (a folder under phases/) whose prompt.md this role's sessions get as their whole head, in place of prompt.template."
+            }
+          },
+          "additionalProperties": true
+        },
+        "implementer": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "A key of `models`, or a raw model id for the role's harness. Wins over the board's `<role>.model`."
+            },
+            "harness": {
+              "type": "string",
+              "description": "The harness when `model` does not name one; default `defaultHarness`."
+            },
+            "command": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Replaces the harness's command, and its args, for this role."
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Added after the command (and model flag)."
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Variables for this role's sessions; win over the harness's and the file's."
+            },
+            "promptFile": {
+              "type": "string",
+              "description": "The role prompt, a Markdown file (relative to the agents file); wins over the board's role description."
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The role prompt, inline; wins over the board's role description. promptFile wins over it."
+            },
+            "phase": {
+              "type": "string",
+              "description": "The phase (a folder under phases/) whose prompt.md this role's sessions get as their whole head, in place of prompt.template."
+            }
+          },
+          "additionalProperties": true
+        },
+        "reviewer": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "A key of `models`, or a raw model id for the role's harness. Wins over the board's `<role>.model`."
+            },
+            "harness": {
+              "type": "string",
+              "description": "The harness when `model` does not name one; default `defaultHarness`."
+            },
+            "command": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Replaces the harness's command, and its args, for this role."
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Added after the command (and model flag)."
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Variables for this role's sessions; win over the harness's and the file's."
+            },
+            "promptFile": {
+              "type": "string",
+              "description": "The role prompt, a Markdown file (relative to the agents file); wins over the board's role description."
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The role prompt, inline; wins over the board's role description. promptFile wins over it."
+            },
+            "phase": {
+              "type": "string",
+              "description": "The phase (a folder under phases/) whose prompt.md this role's sessions get as their whole head, in place of prompt.template."
+            }
+          },
+          "additionalProperties": true
+        },
+        "researcher": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "A key of `models`, or a raw model id for the role's harness. Wins over the board's `<role>.model`."
+            },
+            "harness": {
+              "type": "string",
+              "description": "The harness when `model` does not name one; default `defaultHarness`."
+            },
+            "command": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "Replaces the harness's command, and its args, for this role."
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Added after the command (and model flag)."
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Variables for this role's sessions; win over the harness's and the file's."
+            },
+            "promptFile": {
+              "type": "string",
+              "description": "The role prompt, a Markdown file (relative to the agents file); wins over the board's role description."
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "The role prompt, inline; wins over the board's role description. promptFile wins over it."
+            },
+            "phase": {
+              "type": "string",
+              "description": "The phase (a folder under phases/) whose prompt.md this role's sessions get as their whole head, in place of prompt.template."
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "pipeline": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "additionalProperties": true,
+      "description": "The phases' default order."
+    },
+    "phases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "takes": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "time_box": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "takes",
+          "output",
+          "time_box"
+        ],
+        "additionalProperties": true,
+        "description": "A phase: the record it takes, what it puts out, and how long a session may run. Its prompt is phases/<name>/prompt.md."
+      },
+      "description": "One table per phase; its prompt is phases/<name>/prompt.md beside this file."
+    },
+    "intents": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        },
+        "work": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        },
+        "change": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        },
+        "rule": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        },
+        "close": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        },
+        "unclear": {
+          "type": "object",
+          "properties": {
+            "meaning": {
+              "type": "string"
+            },
+            "goes_to": {
+              "type": "string"
+            },
+            "do": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "meaning",
+            "goes_to",
+            "do"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "question",
+        "work",
+        "change",
+        "rule",
+        "close",
+        "unclear"
+      ],
+      "additionalProperties": true,
+      "description": "The six intents: meaning, goes_to, do."
+    }
+  },
+  "required": [
+    "url",
+    "machine",
+    "token",
+    "serve",
+    "maxSessions",
+    "defaultRoot"
+  ],
+  "additionalProperties": true
+}

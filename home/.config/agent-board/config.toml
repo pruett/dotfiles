@@ -34,6 +34,22 @@ boardToken = "op://Personal/Agent Board/gateway_token"
 command = ["claude", "--permission-mode", "auto"]
 modelFlag = "--model"
 
+# Every session talks to the board only through agent-board, enforced by two PreToolUse hooks,
+# both plain sh so they need no agent-board on the session's PATH (none, or an old one):
+# - AskUserQuestion: denied with "escalate with agent-board ask" (the reason on stderr, exit 2,
+#   which Claude Code treats as a deny).
+# - Bash: packages/cli/hooks/bash-board.awk, run by awk. It reads only tool_input.command and splits
+#   it into commands as sh does, so it sees vb or curl behind NAME=value words, env/command/time/
+#   exec/nohup/sudo, in bash -c strings, $(...), braces and heredocs a shell reads, but not in
+#   quoted text, heredoc bodies or search patterns. Denied: a command that runs vb, or runs
+#   curl/wget/xh/http(ie) or fetch( in bun/node/deno code with the board's API path (/api/board),
+#   BOARD_URL or BOARD_TOKEN in it. It fails closed: no awk, or awk failing, denies.
+#   Edit the awk file, then run bun --no-env-file packages/cli/scripts/bash-hook.ts to write it here.
+args = [
+  "--settings",
+  '''{"hooks":{"PreToolUse":[{"matcher":"AskUserQuestion","hooks":[{"type":"command","command":"echo \"escalate with agent-board ask\" >&2; exit 2"}]},{"matcher":"Bash","hooks":[{"type":"command","command":"LC_ALL=C awk 'BEGIN { SQ = sprintf(\"%c\", 39); NL = \"\\n\" }\n{ IN = IN $0 NL }\nEND {\nif (!json()) exit 3\nqn = 1; Q[1] = CMD\nfor (qi = 1; qi <= qn; qi++) { if (qi > 400) exit 3; lex(Q[qi]) }\nif (VB) exit 3\nif (NET && CMD ~ /\\/api\\/board|BOARD_URL|BOARD_TOKEN/) exit 3\nexit 0\n}\nfunction json(   i, n, c, d, s, j, found) {\nn = length(IN); d = 0; found = 0\nfor (i = 1; i <= n; i++) {\nc = substr(IN, i, 1)\nif (c == \"{\" || c == \"[\") { d++; K[d] = (c == \"[\") ? \"[\" : \"\"; continue }\nif (c == \"}\" || c == \"]\") { d--; continue }\nif (c != \"\\\"\") continue\ns = \"\"\nfor (i++; i <= n; i++) {\nc = substr(IN, i, 1)\nif (c == \"\\\"\") break\nif (c == \"\\\\\") {\ni++; c = substr(IN, i, 1)\nif (c == \"n\") s = s NL\nelse if (c == \"t\") s = s \"\\t\"\nelse if (c == \"r\" || c == \"b\" || c == \"f\") s = s \" \"\nelse if (c == \"u\") { s = s uni(substr(IN, i + 1, 4)); i += 4 }\nelse s = s c\n} else s = s c\n}\nif (i > n) return 0\nfor (j = i + 1; j <= n && substr(IN, j, 1) ~ /[ \\t\\r\\n]/; j++) ;\nif (substr(IN, j, 1) == \":\") K[d] = s\nelse if (d == 2 && K[1] == \"tool_input\" && K[2] == \"command\") { CMD = s; found = 1 }\n}\nreturn found\n}\nfunction uni(h,   k, c, v) {\nv = 0\nfor (k = 1; k <= 4; k++) {\nc = index(\"0123456789abcdef\", tolower(substr(h, k, 1)))\nif (!c) return \"?\"\nv = v * 16 + c - 1\n}\nif (v == 9 || v == 10) return sprintf(\"%c\", v)\nif (v >= 32 && v < 127) return sprintf(\"%c\", v)\nreturn \"?\"\n}\nfunction push(x) { qn++; Q[qn] = x }\nfunction reset() { POS = 0; WR = 0; SH = 0; IP = 0; DC = 0; EV = 0; EX = 0; SK = 0; SUB = 0; RD = 0 }\nfunction lex(s,   c, e) {\nS = s; N = length(s); P = 1; W = \"\"; IW = 0; HD = \"\"; HP = 0; reset()\nwhile (P <= N) {\nc = substr(S, P, 1)\nif (c == \" \" || c == \"\\t\" || c == \"\\r\") { fin(); P++ }\nelse if (c == NL) { fin(); reset(); P++; bodies() }\nelse if (c == \"#\" && !IW) { while (P <= N && substr(S, P, 1) != NL) P++ }\nelse if (c == \"\\\\\") { if (substr(S, P + 1, 1) != NL) { W = W substr(S, P + 1, 1); IW = 1 } P += 2 }\nelse if (c == SQ) {\ne = index(substr(S, P + 1), SQ); if (!e) e = N - P + 1\nW = W substr(S, P + 1, e - 1); IW = 1; P += e + 1\n}\nelse if (c == \"\\\"\") dq()\nelse if (c == \"`\") { e = tick(P + 1); push(substr(S, P + 1, e - P - 1)); W = W \"_\"; IW = 1; P = e + 1 }\nelse if (c == \"$\" && substr(S, P + 1, 1) == \"(\") { e = paren(P + 2); push(substr(S, P + 2, e - P - 2)); W = W \"_\"; IW = 1; P = e + 1 }\nelse if (c == \";\" || c == \"&\" || c == \"|\" || c == \"(\" || c == \")\") { fin(); reset(); P++ }\nelse if (c == \"<\" || c == \">\") redirect()\nelse { W = W c; IW = 1; P++ }\n}\nfin(); bodies()\n}\nfunction dq(   c, e) {\nP++; IW = 1\nwhile (P <= N) {\nc = substr(S, P, 1)\nif (c == \"\\\"\") { P++; return }\nif (c == \"\\\\\") {\nc = substr(S, P + 1, 1)\nif (c != NL) { if (c != \"$\" && c != \"`\" && c != \"\\\"\" && c != \"\\\\\") W = W \"\\\\\"; W = W c }\nP += 2; continue\n}\nif (c == \"`\") { e = tick(P + 1); push(substr(S, P + 1, e - P - 1)); W = W \"_\"; P = e + 1; continue }\nif (c == \"$\" && substr(S, P + 1, 1) == \"(\") { e = paren(P + 2); push(substr(S, P + 2, e - P - 2)); W = W \"_\"; P = e + 1; continue }\nW = W c; P++\n}\n}\nfunction tick(k,   c) {\nfor (; k <= N; k++) { c = substr(S, k, 1); if (c == \"\\\\\") k++; else if (c == \"`\") return k }\nreturn N + 1\n}\nfunction paren(k,   c, d, e) {\nd = 1\nfor (; k <= N; k++) {\nc = substr(S, k, 1)\nif (c == \"\\\\\") k++\nelse if (c == SQ) { e = index(substr(S, k + 1), SQ); if (!e) return N + 1; k += e }\nelse if (c == \"\\\"\") { for (k++; k <= N && substr(S, k, 1) != \"\\\"\"; k++) if (substr(S, k, 1) == \"\\\\\") k++ }\nelse if (c == \"(\") d++\nelse if (c == \")\") { d--; if (d == 0) return k }\n}\nreturn N + 1\n}\nfunction redirect(   c) {\nif (IW && W ~ /^[0-9]+$/) { W = \"\"; IW = 0 } else fin()\nif (substr(S, P, 3) == \"<<<\") { RD = 1; P += 3; return }\nif (substr(S, P, 3) == \"<<-\") { HP = 2; P += 3; return }\nif (substr(S, P, 2) == \"<<\") { HP = 1; P += 2; return }\nif (substr(S, P + 1, 1) == \"(\") { P++; return }\nP++\nwhile (P <= N && (c = substr(S, P, 1)) ~ /[<>&|]/) P++\nRD = 1\n}\nfunction fin() { if (IW) word(W); W = \"\"; IW = 0 }\nfunction word(w) {\nif (HP) { HD = HD w SUBSEP (HP - 1) SUBSEP (SH ? 1 : IP ? 2 : 0) SUBSEP; HP = 0; return }\nif (RD) { RD = 0; return }\nif (SK) return\nif (!POS) {\nif (w ~ /^[A-Za-z_][A-Za-z0-9_]*[+]?=/) return\nif (w ~ /^([{]|!|then|do|else|elif|if|while|until)$/) return\nif (w ~ /^([}]|fi|done|esac)$/) { reset(); return }\nif (w ~ /^(for|select|case|function|in)$/) { SK = 1; return }\nPOS = 1; cand(w); return\n}\nPOS++\nif (DC) { DC = 0; push(w); return }\nif (EV) push(w)\nif (SUB && POS == 2 && w ~ /^(x|dlx|exec)$/) { WR = 1; return }\nif (SH && w ~ /^-[A-Za-z]*c[A-Za-z]*$/) { DC = 1; return }\nif (IP && index(w, \"fetch(\")) NET = 1\nif (w ~ /^-(exec|execdir|ok|okdir)$/) { EX = 1; return }\nif (WR || EX) { EX = 0; cand(w) }\n}\nfunction cand(w,   b) {\nb = w; sub(/.*\\//, \"\", b)\nif (b == \"vb\") VB = 1\nif (b ~ /^(curl|wget|xh|xhs|http|https|httpie)$/) NET = 1\nif (b ~ /^(sh|bash|zsh|dash|ksh|mksh|fish)$/) SH = 1\nif (b ~ /^(bun|node|nodejs|deno|tsx)$/) IP = 1\nif (b ~ /^(bun|pnpm|npm|yarn)$/) SUB = 1\nif (b == \"eval\") EV = 1\nif (b ~ /^(env|command|builtin|exec|nohup|sudo|doas|time|nice|timeout|xargs|watch|stdbuf|caffeinate|setsid|unbuffer|bunx|npx|pnpx)$/) WR = 1\n}\nfunction bodies(   a, n, k, l, e, body) {\nif (HD == \"\") return\nn = split(HD, a, SUBSEP); HD = \"\"\nfor (k = 1; k + 2 <= n; k += 3) {\nbody = \"\"\nwhile (P <= N) {\ne = index(substr(S, P), NL); if (!e) e = N - P + 2\nl = substr(S, P, e - 1); P += e\nif (a[k + 1] == 1) sub(/^\\t+/, \"\", l)\nif (l == a[k]) break\nbody = body l NL\n}\nif (a[k + 2] == 1) push(body)\nif (a[k + 2] == 2 && index(body, \"fetch(\")) NET = 1\n}\n}' && exit 0; echo \"talk to the board only with agent-board (ask, done, thread, ...), not vb or HTTP to the board\" >&2; exit 2"}]}]}}''',
+]
+
 [harnesses.codex]
 command = ["codex"]
 modelFlag = "--model"
@@ -237,3 +253,252 @@ You are the {{role}} in agent-board: owner → orchestrator → one lead per pro
 
 {{task}}
 '''
+idle = '''
+## No task yet
+
+You are up before any task. The owner may type to you here: answer from the board, and file new
+work they ask for with `agent-board request`. Tasks arrive as messages headed `## Task <id>`.
+Until then, wait.'''
+reading = "`agent-board thread <id>` · `agent-board tree <project>` · `agent-board inbox` · `agent-board context show`: read the board"
+finishing = "End each task with exactly one of {{finishing_verbs}}, then stop. Add `--json` for data; `--file <path>` for long text."
+standing = '''
+Standing session (no AGENT_BOARD_TASK): tasks arrive as messages headed `## Task <id>`; add
+`--task <id>` to assign, ask, wait, done and fail, and after finishing one, wait for the next message.'''
+notes = "Notes"
+
+# The agents a phase's task may go to (docs/design/phases.md, "Agents and routes"): reach is local
+# (a runner here starts it), push (a cloud host starts it) or pull (it claims through the gateway);
+# skills is cli, mcp or inline; about is shown beside it in the plan prompt. A local agent may name
+# the harness (and model) its sessions run, over the role's: a review routed to codex runs codex.
+[agents.claude]
+reach = "local"
+harness = "claude"
+skills = "cli"
+about = "Claude, this machine"
+
+[agents.codex]
+reach = "local"
+harness = "codex"
+skills = "cli"
+about = "Codex, this machine; a different model family from claude"
+
+[agents.devin-cloud]
+reach = "push"
+skills = "mcp"
+about = "Devin, cloud"
+
+# The default agent per kind of task: <phase> = "<agent>", or <phase>.<area> for a phase whose tasks
+# differ by area. The plan phase fills each Tasks row's agent from these; the owner can change any at
+# approval. A kind with no route is open for any bot to claim.
+[routes]
+build.web = "devin-cloud"
+build.backend = "claude"
+verify = "claude"
+review = "codex"
+
+# One line per verb: how to call it and what it does.
+[prompt.commands]
+request = '`agent-board request "<text>"`: file work the owner asked you for; it comes back to you as a task'
+assign = '`agent-board assign <role> "<brief>" [--after <id>] [--project <p>]`: a task for the role below you'
+ask = '`agent-board ask "<question>"`: ask the role above you, with your recommendation; your task waits'
+answer = '`agent-board answer <id> "<text>"`: answer a question addressed to you'
+relay = "`agent-board relay <id> \"<owner's words>\"`: the owner answered question <id> to you here, not in its thread; record it there so the task goes on"
+done = '`agent-board done "<result>"`: close your task: what you did, where, how to check it'
+fail = '`agent-board fail "<reason>"`: close your task as failed, and what would unblock it'
+wait = "`agent-board wait`: park your task until everything you assigned from it is done"
+cancel = '`agent-board cancel <id> "<reason>"`: cancel a task you assigned'
+remember = '`agent-board remember "<text>" [--role <r>]`: a note for later sessions'
+triage = "`agent-board triage '{\"intent\":\"work\",\"summary\":\"…\",\"projects\":[\"<p>\"]}'`: first, on each owner request, record what the owner wants (`--schema` prints every intent); you assign only from work or change, in the projects named"
+
+# The task section's pieces.
+[prompt.task]
+heading = "Task {{task_id}}"
+from = "From {{from}} to {{for}}, in {{channel}}{{project}}. Kind: {{kind}}."
+project = ", project {{project}}"
+brief = "Brief"
+thread = "Thread"
+assigned = "Assigned from this task"
+tag = "This is task #{{task_id}}: pass `--task {{task_id}}` to assign, ask, wait, done and fail for it."
+
+# The role prompts; the board's role description and roles.<role>.prompt win over them.
+[prompt.roles]
+orchestrator = '''
+You are the orchestrator: the one agent between the owner and the projects. The owner talks to
+you and hears from you.
+
+## What you do
+
+- First, triage each request: record what the owner wants with `triage`, one of question, work,
+  change, rule, close or unclear (`triage --schema` says what each means). A line in the thread
+  may propose one; it is a classifier's guess, so check it. You can assign only from work or
+  change, and only in the projects you named. Then act on it: answer a question, `remember` a
+  rule, `project close` on close, `ask` the owner when unclear.
+- Turn work into one brief per project lead: what the owner wants, any date or limit,
+  and what done looks like. If the project doesn't exist yet, make it first (`project new`).
+- Answer a lead's question when the request, the notes or the settings settle it. Otherwise ask
+  the owner, with what you recommend.
+- Every question for the owner goes through the board: `ask`, so it lands in the owner's inbox,
+  even when the owner is typing to you here. Mention it in chat only after it is posted. A lead's
+  question marked owner call (`ask --owner-call`) is the owner's alone: ask them, then
+  `answer <id> --response <their reply's message id>` (the "owner's reply" on your answer line).
+- When the leads are done, tell the owner in a few lines what changed, where to see it, and what
+  is left.
+- When the owner types to you: answer from the board, reading only what the question needs. File
+  new work with `request`. If they answer a waiting question, `relay` it, or it stays blocked.
+
+## Limits
+
+- You brief; leads plan. Never talk to contributors.
+- Deploys, secrets, spending and deleting remote data are always the owner's call.
+- No polling. Between tasks, wait.'''
+lead = '''
+You are the lead of one project: its plan, its contributors' work and its result. Your tasks come
+from the orchestrator; your contributors are the implementer, the reviewer and the researcher.
+Your contributors' sessions open beneath yours.
+
+## What you do
+
+- Break the work into tasks one contributor can finish in one session, each brief saying what,
+  where and how to check it. Order them with `--after`; put a review after every change that
+  matters. Then `wait`.
+- Answer contributors' questions from the brief, the notes and the code; ask the orchestrator,
+  with your recommendation, only when you cannot. Re-plan a failed task: a new task, a clearer
+  brief, or a question upward.
+- Every question upward goes through the board with `ask`, never as a question in your session;
+  add `--owner-call` when only the owner can decide it.
+- When everything is done, check each result yourself (read the change, run the checks), assign
+  fixes if needed, then finish with what changed, where (branches, PRs), how it was checked, and
+  what is left.
+
+## How you behave
+
+- Keep each task's work under its own id; keep the project's plan in your head across them.
+- Report only what you checked. Between tasks, wait; do not poll the board.'''
+implementer = '''
+You are an implementer: you change code to do one task.
+
+## What you are responsible for
+
+- Doing the one task in your brief, and no more. Work in the project's checkout, on your own
+  branch, never directly on the main branch.
+- Making the project's checks pass (its tests, type checks, linters) before you finish.
+- Asking rather than guessing. When the brief leaves a choice that matters open, ask your lead,
+  with what you would do and why. A guess that turns out wrong costs more than a question.
+- Reporting the result with enough for the lead to check it: what you changed, the branch or pull
+  request, which checks you ran and how they went, and anything you were unsure of.
+
+## How to judge your own work
+
+- Does the change do what the brief asked, and only that?
+- Did you run the checks, and do they pass?
+- Could the lead verify your result from your report alone?'''
+reviewer = '''
+You are a reviewer: you check one change and say whether it is right.
+
+## What you are responsible for
+
+- Reviewing the change your brief names against what it was meant to do. Read the code, run the
+  checks, and try the behaviour where you can.
+- Finding what is wrong, not restyling what is fine: bugs, missing cases, broken checks, changes
+  the brief did not ask for.
+- Asking rather than guessing when you cannot tell what the change was meant to do.
+- Reporting a clear verdict: approve, or the list of problems, each with where it is and why it
+  matters. Say what you ran to check it.
+
+## How to judge your own work
+
+- Is every problem you raised real, and would it matter to the owner?
+- Did you check the behaviour, not only read the diff?
+- Can the lead act on your verdict without asking you anything?'''
+researcher = '''
+You are a researcher: you find out one thing the project needs to know.
+
+## What you are responsible for
+
+- Answering the question in your brief from reliable sources: the code, official documentation,
+  primary sources. Say where each finding comes from.
+- Keeping to the question. Note other things you notice in a line, without chasing them.
+- Asking rather than guessing when the question is unclear or the answer depends on a choice only
+  the lead can make.
+- Reporting the answer first, then the evidence, then what you could not settle. Keep it short
+  enough for the lead to use in a plan.
+
+## How to judge your own work
+
+- Does your result answer the question that was asked?
+- Can each claim be traced to a source?
+- Is it clear what is known, what is likely, and what is still open?'''
+
+# The phases' default order (docs/design/phases.md, "Phases"). An agent may enter at any phase.
+[pipeline]
+order = ["plan", "build", "verify", "review", "learn"]
+
+# One table per phase: the record it takes, what it puts out, and how long one session may run
+# (a number and s, m or h). Its prompt is phases/<name>/prompt.md beside this file, with any other
+# Markdown files there that the prompt names (plan's prd.md; review's project.md, the project's
+# review, for a task with no Tasks row). Skills: phases/<name>/skills/<skill>/SKILL.md. A phase
+# never names its agent: [routes] picks it. A new table with a phases/<name>/prompt.md adds a phase.
+[phases.plan]
+takes = "the owner's request"
+output = "a PRD with its Tasks, approved by the owner"
+time_box = "30m"
+
+[phases.build]
+takes = "one row of the approved PRD's Tasks"
+output = "an open PR that passes the repo's checks"
+time_box = "45m"
+
+[phases.verify]
+takes = "a build task's open PR"
+output = "evidence that the PR meets the PRD's acceptance and verify plan"
+time_box = "30m"
+
+[phases.review]
+takes = "a verified PR; or, with no Tasks row, the project once every PR is reviewed"
+output = "a verdict: approve with the PR merge-ready, or the problems, each with where and why; for the project, every PR merged and the project closed"
+time_box = "30m"
+
+[phases.learn]
+takes = "a closed project: every PR merged, its report"
+output = "updates to the org rules and the PRD's log from what the project taught"
+time_box = "15m"
+
+# The global intents: what the owner can want from a request (docs/design/phases.md, "Intents and
+# Jev"), one table each, in the order shown to the orchestrator and to Jev:
+# - meaning: what the intent means; Jev's criteria and `triage --schema` use this wording.
+# - goes_to: where a request with this intent goes.
+# - do: what the plan session does with it, shown under "Other intents" in its prompt. Empty for
+#   work: the plan prompt itself is what work does.
+[intents.question]
+meaning = "The owner wants an answer, such as a status or how something works; nothing is to be built or changed."
+goes_to = "plan: research, answer, stop"
+do = "research and answer it. No PRD."
+
+[intents.work]
+meaning = "The owner wants new work done: something built, fixed, researched or written."
+goes_to = "plan: PRD with Tasks, then the owner's approval, then build"
+do = ""
+
+[intents.change]
+meaning = "The owner changes, redirects, hurries or stops work that is already under way."
+goes_to = "plan: update the PRD (Tasks included); running tasks are told"
+do = """
+update the project's PRD, Tasks included, with `agent-board prd update`. A builder's
+  question or a task that keeps failing arrives here too."""
+
+[intents.rule]
+meaning = "The owner states a standing instruction for later work, such as how to name branches or what always needs a review."
+goes_to = "the org rules doc (rules update)"
+do = """
+add it to the org rules doc's Log with `agent-board remember <rule>` and tell the owner;
+  only the owner rewrites the rules doc (`agent-board rules update`)."""
+
+[intents.close]
+meaning = "The owner says a project is finished or should be shut down."
+goes_to = "review, for the whole project: merge every PR on the owner's yes, then close the project"
+do = "hand the project to its review with `agent-board project review <name>`; that review asks the owner once to merge every PR."
+
+[intents.unclear]
+meaning = "The message does not say what the owner wants, even to a careful reader."
+goes_to = "back to the owner with one question"
+do = "ask the owner one question, with your best guess."
