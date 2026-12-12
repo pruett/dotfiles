@@ -6,7 +6,7 @@ all, merge them on the user's yes, and close the loop.
 
 ## Inputs
 
-- The PRD: `~/.prd/<slug>/prd.md`.
+- The PRD: `~/.agent-board/prd/<slug>/prd.md`.
 - The PRs: one per row of the PRD's Tasks, named in the PRD's Log.
 
 ## Closing

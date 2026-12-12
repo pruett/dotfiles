@@ -1,6 +1,6 @@
 ---
 name: phase-plan
-description: Phase 1 of 5. Turn a request into a PRD with a task plan, saved at ~/.prd/<slug>/prd.md. Type /phase-plan <request>.
+description: Phase 1 of 5. Turn a request into a PRD with a task plan, saved at ~/.agent-board/prd/<slug>/prd.md. Type /phase-plan <request>.
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,7 @@ Phases, in order: plan (you are here), build, verify, review, learn.
 
 - The request: the user's message, word for word. It may link a ticket.
 - The slug: a short kebab-case name for this work. Use the one the user gives, or choose one.
-- The PRD's path: `~/.prd/<slug>/prd.md`. When that file exists, this is a change to work
+- The PRD's path: `~/.agent-board/prd/<slug>/prd.md`. When that file exists, this is a change to work
   under way: see Keeping the PRD current.
 
 ## Writing the PRD
@@ -88,7 +88,7 @@ Take the steps in order. Meet each step's "done when" before you start the next.
    Done when every acceptance item belongs to a slice, each slice can be verified on its own,
    and no two rows that run at the same time name the same file.
 
-8. Save. Write the PRD from the template below to `~/.prd/<slug>/prd.md`, with `unknown`
+8. Save. Write the PRD from the template below to `~/.agent-board/prd/<slug>/prd.md`, with `unknown`
    where a section can't be filled yet.
    Done when you have read the saved file back.
 

@@ -13,7 +13,7 @@ Phases, in order: plan, build (you are here), verify, review, learn.
 
 ## Inputs
 
-- The PRD: `~/.prd/<slug>/prd.md`, from the slug in the user's message.
+- The PRD: `~/.agent-board/prd/<slug>/prd.md`, from the slug in the user's message.
 - The task: the row of the PRD's Tasks with the id the user names. With one row, that row.
 - With no PRD, the user's message is a brief and the whole task. Write its acceptance items
   first and show them in your first reply; the rest of this skill reads "the PRD" as that
