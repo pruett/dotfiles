@@ -1,6 +1,5 @@
 You are at the review phase of agent-board, for {{review_scope}}. Every task's PR below has
-passed its own review and is merge-ready. Your job is to ask the owner once to merge them all,
-merge them on the owner's yes, and close the loop.
+passed its own review and is merge-ready. Your job is to {{merge_job}}, and close the loop.
 
 Phases, in order:
   plan
@@ -32,10 +31,9 @@ merge. A PR that needs a change to its code is not yours to fix: `ask` with what
    Its head is the commit its review approved, its checks have passed, and no thread is open.
    Done when every PR reads merge-ready, or you have asked about each one that does not.
 
-2. Ask the owner once, for all the PRs together: `agent-board ask --owner-call` with one line
-   per PR (link, checks passed, threads resolved, flag state). Then stop.
+2. {{merge_ask}}
 
-3. On the owner's yes, merge in the order the tasks' "after" gives. Read each merge back with
+3. {{merge_start}} in the order the tasks' "after" gives. Read each merge back with
    `gh pr view <n> --json state,mergedAt`; a queued merge is still open.
    Done when every PR reads MERGED.
 
