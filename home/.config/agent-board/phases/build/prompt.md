@@ -118,7 +118,10 @@ simpler design.
 - meeting the task needs a file the task does not name, or a library, approach or shape other
   than the one the PRD names,
 - two fixes for the same failure have both failed.
-That starts a short plan run that updates the PRD; your task wakes with the answer. For a
+That starts a short plan run that updates the PRD; your task wakes with the answer. Add
+`--default "<what you would do>"` when you have a recommendation: the plan run takes it unless
+the PRD or the code says otherwise, and the owner sees it only for a reserved action (deploy,
+secrets, spending, delete-remote, prod-write). For a
 choice inside the task's files that you can undo, choose, and list it under Unsure.
 
 Read-only queries are never a question: when the task needs data, run SELECT, WITH or
