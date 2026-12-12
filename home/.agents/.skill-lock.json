@@ -1,6 +1,15 @@
 {
   "dismissed": {},
   "skills": {
+    "api-design": {
+      "installedAt": "2026-12-12T02:11:39.531Z",
+      "skillFolderHash": "8c9f820842554c399262b2b8f5201703535a18c4c2bb90833e4557a7d4ea064d",
+      "skillPath": "SKILL.md",
+      "source": "https://skills.kitlangton.com/skills/api-design/SKILL.md",
+      "sourceType": "download",
+      "sourceUrl": "https://skills.kitlangton.com/skills/api-design/SKILL.md",
+      "updatedAt": "2026-12-12T02:11:39.531Z"
+    },
     "architect": {
       "commit": "792440e8a560a4a3f63748cdee70491ecd412982",
       "installedAt": "2026-10-21T18:09:09.352Z",
@@ -95,6 +104,15 @@
       "sourceUrl": "https://github.com/cursor/plugins.git",
       "updatedAt": "2026-10-21T18:09:09.354Z"
     },
+    "decisions": {
+      "installedAt": "2026-12-12T02:12:05.298Z",
+      "skillFolderHash": "587106646bd7e9f691de55140572ce85e4f93df06ab9e907e0b03bb691dc255c",
+      "skillPath": "SKILL.md",
+      "source": "https://skills.kitlangton.com/skills/decisions/SKILL.md",
+      "sourceType": "download",
+      "sourceUrl": "https://skills.kitlangton.com/skills/decisions/SKILL.md",
+      "updatedAt": "2026-12-12T02:12:05.298Z"
+    },
     "domain-modeling": {
       "commit": "5da0a4333732cf4228a9a8cdb3559d0032ae96ef",
       "installedAt": "2026-08-26T18:59:49.341Z",
@@ -104,6 +122,15 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-04T16:45:40.331Z"
+    },
+    "effect": {
+      "installedAt": "2026-12-12T02:12:46.418Z",
+      "skillFolderHash": "df14ae3734cd88f339b792c6ec73d193420bf4bdb8efcf02a8a2a9dea97951f0",
+      "skillPath": "SKILL.md",
+      "source": "https://skills.kitlangton.com/skills/effect/SKILL.md",
+      "sourceType": "download",
+      "sourceUrl": "https://skills.kitlangton.com/skills/effect/SKILL.md",
+      "updatedAt": "2026-12-12T02:12:46.418Z"
     },
     "figure-it-out": {
       "commit": "792440e8a560a4a3f63748cdee70491ecd412982",
@@ -115,6 +142,15 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cursor/plugins.git",
       "updatedAt": "2026-11-21T16:23:49.857Z"
+    },
+    "first-principles": {
+      "installedAt": "2026-12-12T02:11:56.423Z",
+      "skillFolderHash": "516b901dbda6ecb17500cb25bd8468d38566a112dad50b1f581d013d5231262e",
+      "skillPath": "SKILL.md",
+      "source": "https://skills.kitlangton.com/skills/first-principles/SKILL.md",
+      "sourceType": "download",
+      "sourceUrl": "https://skills.kitlangton.com/skills/first-principles/SKILL.md",
+      "updatedAt": "2026-12-12T02:11:56.423Z"
     },
     "grilling": {
       "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
@@ -220,6 +256,15 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cursor/plugins.git",
       "updatedAt": "2026-11-21T16:23:50.135Z"
+    },
+    "pr-brief": {
+      "installedAt": "2026-12-12T02:12:22.879Z",
+      "skillFolderHash": "96e7cfe9472f924059e31468ba6115f43cc1e6a6581cad9219d62a255fd1a5d1",
+      "skillPath": "SKILL.md",
+      "source": "https://skills.kitlangton.com/skills/pr-brief/SKILL.md",
+      "sourceType": "download",
+      "sourceUrl": "https://skills.kitlangton.com/skills/pr-brief/SKILL.md",
+      "updatedAt": "2026-12-12T02:12:22.879Z"
     },
     "principle-attack-the-premise": {
       "commit": "792440e8a560a4a3f63748cdee70491ecd412982",
