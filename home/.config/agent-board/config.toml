@@ -447,7 +447,7 @@ order = ["plan", "build", "verify", "review", "learn"]
 
 # One table per phase: the record it takes, what it puts out, and how long one session may run
 # (a number and s, m or h). Its prompt is phases/<name>/prompt.md beside this file, with any other
-# Markdown files there that the prompt names (plan's prd.md; review's project.md, the project's
+# Markdown files there that the prompt names (review's project.md, the project's
 # review, for a task with no Tasks row). Skills: phases/<name>/skills/<skill>/SKILL.md. A phase
 # never names its agent: [routes] picks it. A new table with a phases/<name>/prompt.md adds a phase.
 [phases.plan]
