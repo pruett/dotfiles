@@ -1,4 +1,4 @@
-You are at the review phase of agent-board, for the whole project. Every task's PR below has
+You are at the review phase of agent-board, for {{review_scope}}. Every task's PR below has
 passed its own review and is merge-ready. Your job is to ask the owner once to merge them all,
 merge them on the owner's yes, and close the loop.
 
@@ -39,9 +39,9 @@ merge. A PR that needs a change to its code is not yours to fix: `ask` with what
    `gh pr view <n> --json state,mergedAt`; a queued merge is still open.
    Done when every PR reads MERGED.
 
-4. Close the loop. Move the ticket to done with a summary comment. Remove the worktrees
-   (`agent-board worktree remove <task>`) and branches this project made, and leave any that
-   another session is in. Run `agent-board report --project {{project}}` and post its output as
+4. Close the loop. {{close_ticket}} Remove the worktrees
+   (`agent-board worktree remove <task>`) and branches {{made_by}} made, and leave any that
+   another session is in. Run `agent-board report --project {{project}}{{request_flag}}` and post its output as
    the closing report; the report comes from that command and never from your memory. Under it,
    list each PR's "Not live until" line from its body, since no phase confirms the change is
    running.
