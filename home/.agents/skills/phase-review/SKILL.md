@@ -16,12 +16,12 @@ read [closing.md](closing.md) and follow it in place of the rest of this file.
 
 ## Inputs
 
-- The PRD: `~/.phases/<slug>/prd.md`, from the slug in the user's message. With only a PR, the
+- The PRD: `~/.prd/<slug>/prd.md`, from the slug in the user's message. With only a PR, the
   PR body's Why names the slug and the task.
 - The task: the row of the PRD's Tasks with the id the user names.
 - The PR: the one the PRD's Log names for this task, or the one the user gives. Check out its
   head SHA, in a worktree when the checkout has other work in it.
-- Verify's proof: `~/.phases/<slug>/proof/<task id>.md`, or the PR comment headed "Verify's
+- Verify's proof: `~/.prd/<slug>/proof/<task id>.md`, or the PR comment headed "Verify's
   proof". With neither, every requirement reads "no evidence".
 
 You run code and comment; the builder makes the fixes. A review is strongest from a different

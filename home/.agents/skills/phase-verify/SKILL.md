@@ -13,7 +13,7 @@ Phases, in order: plan, build, verify (you are here), review, learn.
 
 ## Inputs
 
-- The PRD: `~/.phases/<slug>/prd.md`, from the slug in the user's message. With only a PR, the
+- The PRD: `~/.prd/<slug>/prd.md`, from the slug in the user's message. With only a PR, the
   PR body's Why names the slug and the task; with no PRD at all, the PR body's Acceptance rows
   are the items.
 - The task: the row of the PRD's Tasks with the id the user names.
@@ -62,7 +62,7 @@ Take the steps in order. Each ends on a "done when".
 5. Record. For each item write one row: the item, the verdict, and a pointer to the evidence
    (screenshot, recording, log lines, query result). For a failed item, put what you saw next
    to what the item requires, as two screenshots or a short expected and actual block. Save the
-   rows as `~/.phases/<slug>/proof/<task id>.md` with the evidence files beside it, and post
+   rows as `~/.prd/<slug>/proof/<task id>.md` with the evidence files beside it, and post
    the rows as a PR comment headed "Verify's proof" with the head SHA. Then stop what you
    started, and confirm the evidence is still where the row points.
    Done when every row's pointer opens.
