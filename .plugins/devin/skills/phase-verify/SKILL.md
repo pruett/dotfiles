@@ -83,15 +83,15 @@ deletes still belong to the user.
 
 ## Finishing
 
-Add one dated line to the PRD's Log (or linked ticket in a cloud session): the task id, the
-head SHA and the count of rows per verdict; for a send-back, each failed item in a few words.
-Then end with one of:
-- Every item proven or waiting: the rows, and the line that starts the next phase:
-  `/phase-review <slug> <task id>`.
-- A send-back: the failed or inconclusive items with their evidence, and the line that returns
-  the work: `/phase-build <slug> <task id>`.
-- The question you are waiting on. An unreachable item is a question for the user, naming
-  what blocked it and the route you tried; build cannot fix it.
+Add one dated line to the PRD's Log (or linked Linear ticket in a cloud session): the task id,
+the head SHA and the count of rows per verdict; for a send-back, each failed item in a few
+words. Include the `Verify's proof` PR comment URL in your reply, then end with one of:
+- Every item proven or waiting (verdict `done`): the rows, PR link + head SHA, and the line
+  that starts the next phase: `/phase-review <slug> <task id>`.
+- A send-back (verdict `send-back`): the failed or inconclusive items with their evidence, PR
+  link + head SHA, and the line that returns the work: `/phase-build <slug> <task id>`.
+- The question you are waiting on (verdict `blocked`). An unreachable item is a question for
+  the user, naming what blocked it and the route you tried; build cannot fix it.
 
 With no PRD, skip the Log line and write the PR in place of the slug and task id:
 `/phase-review <PR>`, or `/phase-build` followed by the PR link and the findings.

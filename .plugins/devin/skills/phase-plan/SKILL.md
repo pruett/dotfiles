@@ -17,10 +17,10 @@ Phases, in order: plan (you are here), build, verify, review, learn.
 
 - The request: the user's message, word for word. It may link a ticket.
 - The slug: a short kebab-case name for this work. Use the one the user gives, or choose one.
-- The PRD's home: locally at `~/.sdlc/prd/<slug>/prd.md`. In a cloud session without a persistent
-  local home (such as Devin Cloud), store the PRD in the linked ticket/issue or a doc the user
-  names, and pass its link to later phases. When that PRD already exists, this is a change to work
-  under way: see Keeping the PRD current.
+- The PRD's home: locally at `~/.sdlc/prd/<slug>/prd.md`. In Devin Cloud (or any cloud session
+  without persistent local storage), save the PRD on the **Linear ticket** (description or a
+  linked PRD comment/doc) and pass its URL to every later phase. When that PRD already exists,
+  this is a change to work under way: see Keeping the PRD current.
 
 ## Writing the PRD
 

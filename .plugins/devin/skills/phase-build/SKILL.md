@@ -90,7 +90,8 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
 
 7. Open the PR. Push, confirm `git rev-parse HEAD` equals `git rev-parse @{u}`, and open the PR
    ready for review. Write the body to Standards, 40 lines at most, with these headings:
-   - Why: one sentence, with the PRD's slug and the task id.
+   - Why: one sentence, with the Linear ticket link/ID (when present), the PRD's slug, and the
+     task id.
    - What changed: one line per file or module.
    - Acceptance: one row per item, with the test or screenshot that proves it. Put the failing
      and passing output in a PR comment and link it.
@@ -159,10 +160,10 @@ Writing (PR body, commit messages, comments, your final report):
 
 ## Finishing
 
-Add one dated line to the PRD's Log (or linked ticket in a cloud session): the task id, the PR
-link and the head SHA, or why the build stopped. A brief has no Log: skip the line. Then end
-with one of:
-- The PR link, the head SHA, the result line of each check, and the line that starts the next
-  phase: `/phase-verify <slug> <task id>`, or `/phase-verify <PR>` for a brief.
-- Why the build failed, with the output that shows it.
-- The question you are waiting on.
+Add one dated line to the PRD's Log (or linked Linear ticket in a cloud session): the task id,
+the PR link and the head SHA, or why the build stopped. A brief has no Log: skip the line. Then
+end with one of:
+- The PR link, the head SHA, the result line of each check, verdict `done`, and the line that
+  starts the next phase: `/phase-verify <slug> <task id>`, or `/phase-verify <PR>` for a brief.
+- Why the build failed (verdict `blocked`), with the output that shows it.
+- The question you are waiting on (verdict `blocked`).

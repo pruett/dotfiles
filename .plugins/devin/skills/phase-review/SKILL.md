@@ -115,14 +115,14 @@ deletes still belong to the user.
 
 ## Finishing
 
-Add one dated line to the PRD's Log (or linked ticket in a cloud session): the task id, the
-head SHA and the verdict; for a send-back, each Act on item in a few words. Then end with one
-of:
-- Approve, when the Act on list is empty: the PR link and its head SHA, and, when every task
-  has its verdict, the line `/phase-review close <slug>`.
-- A send-back: the Act on list, each item with its evidence, and the line that returns the
-  work: `/phase-build <slug> <task id>`.
-- Why you could not review, or the question you are waiting on.
+Add one dated line to the PRD's Log (or linked Linear ticket in a cloud session): the task id,
+the head SHA and the verdict; for a send-back, each Act on item in a few words. Include the PR
+review URL in your reply, then end with one of:
+- Approve (verdict `done`), when the Act on list is empty: the PR link and its head SHA, and,
+  when every task has its verdict, the line `/phase-review close <slug>`.
+- A send-back (verdict `send-back`): the Act on list, each item with its evidence, PR link +
+  head SHA, and the line that returns the work: `/phase-build <slug> <task id>`.
+- Why you could not review, or the question you are waiting on (verdict `blocked`).
 
 With no PRD, skip the Log line; to return work, write `/phase-build` followed by the PR link
 and the Act on list.
