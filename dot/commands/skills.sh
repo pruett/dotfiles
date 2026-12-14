@@ -148,6 +148,20 @@ list_skills() {
 cmd_skills() {
   local sub="${1:-list}"
   [[ $# -gt 0 ]] && shift
+  case "$sub" in
+    sync)
+      if [[ "${1:-}" == "--check" ]]; then
+        [[ $# -eq 1 ]] || fail "Usage: dot skills sync [--check]"
+        sync_rendered_skills --check
+        return $?
+      fi
+      [[ $# -eq 0 ]] || fail "Usage: dot skills sync [--check]"
+      sync_rendered_skills
+      link_plugin_skills
+      link_claude_skills
+      return 0
+      ;;
+  esac
   link_plugin_skills
   case "$sub" in
     list|ls)

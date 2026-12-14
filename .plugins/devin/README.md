@@ -9,7 +9,14 @@ skills/<name>/SKILL.md      skills
 
 ## Sharing a skill with `~/.agents/skills`
 
-Keep the real files here and symlink back, so the plugin is self-contained when Devin clones this subfolder:
+Two patterns:
+
+1. **Conditional template (different for local vs. Devin Cloud):** put the canonical file in
+   `.skills/<name>/` using `<!-- if:local -->` / `<!-- if:devin -->` / `<!-- else -->` /
+   `<!-- endif -->` blocks, then run `dot skills sync` (or `dot link`) to render both
+   `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/`.
+2. **Identical skill:** keep the real files here and symlink back (`dot link` does this
+   automatically for any skill in `.plugins/devin/skills/` without a `.skills/` template):
 
 ```bash
 git mv home/.agents/skills/<name> .plugins/devin/skills/<name>

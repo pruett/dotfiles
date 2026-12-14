@@ -62,5 +62,8 @@ links after `dot skills add` and `update`.
 Existing non-symlink files and directories are never overwritten. Managed links whose central skills have been removed are cleaned
 up during sync.
 
-Skills bundled in a plugin under `.plugins/<plugin>/skills/` keep their real files there. `dot link` and every `dot skills`
-command first link them into `home/.agents/skills`.
+Skills that differ between local harnesses and Devin Cloud keep their canonical templates under
+`.skills/<name>/` (using `<!-- if:local -->` / `<!-- if:devin -->` blocks) and are rendered to
+both `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/` by `dot skills sync` (and
+`dot link`). Identical skills bundled under `.plugins/<plugin>/skills/` without a `.skills/`
+template keep their real files there and are symlinked into `home/.agents/skills/`.
