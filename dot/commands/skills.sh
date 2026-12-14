@@ -88,7 +88,7 @@ sync_pstack() {
 
   for file in "$up"/skills/*; do
     name="${file##*/}"
-    [[ -e "$managed_home/.agents/skills/$name" || " ${pstack_skip[*]} " == *" $name "* ]] || missing+=("$name")
+    [[ -e "$managed_home/.agents/skills/$name" || "$name" == principle-* || " ${pstack_skip[*]} " == *" $name "* ]] || missing+=("$name")
   done
   if [[ ${#missing[@]} -gt 0 ]]; then
     printf 'pstack skills upstream but not installed: %s\n' "${missing[*]}"

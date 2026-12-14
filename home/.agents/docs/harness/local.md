@@ -10,8 +10,8 @@ In Claude Code, also read [`claude-code.md`](claude-code.md) for tool, subagent 
 | --- | --- |
 | the **poteto-mode** skill, its Principles or Subagents section | `~/.agents/skills/mode/SKILL.md`, which has both sections |
 | a poteto-mode playbook | `~/.agents/skills/mode/playbooks/<name>.md`; a PR playbook (babysit, shipping, opening a PR) is the **pr** skill |
-| the **arena** skill, or "arena Phase X" | `~/.agents/skills/orchestrate/references/bake-off.md`, same phase letters |
-| the **swarm** skill | `~/.agents/skills/orchestrate/references/race.md` |
+| the **arena** skill, or "arena Phase X" | Not installed. Skip or run parallel subagents manually |
+| the **swarm** skill | `~/.agents/skills/phase-swarm/SKILL.md` |
 | `/setup-pstack`, `pstack-models.mdc`, a role's model line | Not used. Take the skill's default model, mapped per your harness, and pick effort per the Subagents section of **mode** |
 | `poteto-agent` | A general-purpose subagent whose brief starts `Read ~/.agents/skills/mode/worker.md before anything else.` |
 | `comment-sicko` | A general-purpose subagent whose brief starts `Read ~/.agents/docs/harness/agents/comment-sicko.md and act as that agent.` |
