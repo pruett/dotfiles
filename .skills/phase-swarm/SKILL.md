@@ -32,8 +32,9 @@ Take the steps in order. Each ends on a "done when".
 
 1. Validate the DAG and start immediately. Read the PRD's `Tasks` table (`id`, `repo`, `files`,
    `after`, `base`). Check for dependency cycles, unknown `after` ids, and overlapping `files`
-   among rows that can run in the same wave. Do **not** pause for human plan review — proceed
-   straight to dispatching ready rows.
+   among rows that can run in the same wave. Proceed straight to dispatching ready rows without
+   blocking on human plan approval (if the user sends feedback mid-flight, update the PRD in
+   place and adapt the next wave).
 <!-- if:local -->
    If `Tasks` has only one row and you are running interactively, you may hand straight off to
    `/phase-build <slug> <id>`.

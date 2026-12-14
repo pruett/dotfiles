@@ -303,7 +303,7 @@ render_skill_file() {
       ' "$src" >"$dst"
       ;;
     *)
-      cp "$src" "$dst"
+      cp -p "$src" "$dst"
       ;;
   esac
 }
@@ -373,7 +373,7 @@ sync_rendered_skills() {
         out_file="$dest_dir/$rel"
         mkdir -p "$(dirname "$out_file")"
         if [[ ! -f "$out_file" ]] || ! cmp -s "$file" "$out_file"; then
-          cp "$file" "$out_file"
+          cp -p "$file" "$out_file"
           info "Rendered $target_name skill: $name/$rel"
         fi
       done < <(find "$stage" -type f | sort)

@@ -8,9 +8,9 @@ disable-model-invocation: true
 # Plan
 
 You are at the plan phase. Turn the request into a PRD (product requirements doc) with a task
-plan sized to the work, save it, and move straight forward into execution. Plans do not wait
-for human review — write the best plan from primary sources, record defaults for open choices,
-and let build refine the PRD in place if requirements shift.
+plan sized to the work, publish it so the human can review or steer anytime, and move straight
+forward into execution without blocking on human approval. Record defaults for open choices,
+and let build refine the PRD in place if requirements shift or human feedback arrives.
 
 Phases, in order: plan (you are here), build, verify, review, learn.
 
@@ -110,8 +110,9 @@ Take the steps in order. Meet each step's "done when" before you start the next.
 
 ## Gates (execution-time, not plan review)
 
-Plans always move straight into build without human review. Still record reserved external
-actions on the PRD's `Gate:` line so execution stops right before actually running one:
+Plans are published for visibility and move straight into build without blocking on human
+review. Still record reserved external actions on the PRD's `Gate:` line so execution stops
+right before actually running one:
 - deploy: release to production
 - secrets: create, read or change a secret or credential
 - spending: anything that costs money
@@ -174,7 +175,7 @@ filled Unknown, a revised acceptance item, or a new/updated Tasks row.
 
 ## Finishing
 
-Save the PRD on the Linear ticket and move straight forward — do not pause for human plan
-review:
+Publish the PRD on the Linear ticket and move straight forward without blocking on human
+approval (if the user replies with adjustments mid-flight, update the PRD in place):
 - Post a brief status update (Linear URL, Goal, Tasks table, defaults taken) and proceed
   directly into `/phase-swarm` to dispatch build sessions (or `/phase-build` for a brief).
