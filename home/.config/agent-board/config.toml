@@ -12,13 +12,35 @@ tokens = '{"5389a7b9ab16c1604077aec4e0bafa165d67a23095ce19077fe87e9a743064da":{"
 [gateway]
 boardToken = "$GATEWAY_BOARD_TOKEN"
 ownerBoardToken = "$GATEWAY_OWNER_BOARD_TOKEN"
+publicUrl = "https://agent-board-gw.pruett.in"
 port = 8790
 
-[routes]
-build.web = "devin-cloud"
-build.backend = "claude"
-verify = "claude"
-review = "codex"
+[agents.claude]
+type = "local"
+command = ["claude", "-p", "--dangerously-skip-permissions"]
 
-[pipeline]
+[agents.codex]
+type = "local"
+command = ["codex", "exec", "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check", "-"]
+
+[agents.devin-cloud]
+type = "remote"
+token = "$DEVIN_CLOUD_TOKEN"
+command = ["devin", "--permission-mode", "dangerous", "-p", "--prompt-file", "{prompt_file}"]
+
+[agents.k2-devin]
+type = "remote"
+token = "$K2_DEVIN_TOKEN"
+roles = ["owner"]
+
+[phases]
 order = ["plan", "build", "verify", "review", "learn"]
+plan = "claude"
+build = "devin-cloud"
+verify = "devin-cloud"
+review = "devin-cloud"
+learn = "claude"
+
+[workers]
+concurrency = 2
+cwd = "~/work/suppco"

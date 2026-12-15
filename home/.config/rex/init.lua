@@ -13,5 +13,5 @@ rex.bind("ctrl+shift+j", "pane.resize", { direction = "down" })
 rex.bind("ctrl+shift+k", "pane.resize", { direction = "up" })
 rex.bind("ctrl+shift+l", "pane.resize", { direction = "right" })
 
--- Agent Board: "Needs You…" and "Open Map" in the command palette.
-dofile(os.getenv("HOME") .. "/Projects/personal/agent-board/packages/host-rex/rex/init.lua").setup()
+-- Agent Board: "Send Request…" and "Blocked Tasks…" in the command palette.
+dofile(os.getenv("HOME") .. "/Projects/personal/agent-board/rex/init.lua").setup()

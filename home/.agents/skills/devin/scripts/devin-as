@@ -1,94 +1,110 @@
 #!/usr/bin/env bash
 #
-# devin-as — run the devin CLI as one of several logged-in accounts.
+# devin-as — run the devin CLI targeting a specific Function Health sub-org.
 #
-# Devin reads its login from $XDG_DATA_HOME/devin/credentials.toml, so each
-# account gets its own XDG_DATA_HOME. Credentials and session history stay
-# separate; all accounts share ~/.config/devin (config, skills, rules).
-#
-#   suppco          ~/.local/share/devin            (devin's default)
-#   <other name>    ~/.local/share/devin-<name>/devin
+# All sub-orgs share one Function Health Enterprise login (~/.local/share/devin,
+# functionhealth.devinenterprise.com) and one base config (~/.config/devin/config.json).
+# Plain `devin` uses the default `devin.org_id` in ~/.config/devin/config.json (SuppCo).
 #
 # Usage:
-#   devin-as                      list accounts and whether each is logged in
-#   devin-as <account> [args...]  run devin with that account's login
-#   devin-as <new> auth login     add an account
-#
-# Before running devin, it checks that the account's login points at the
-# Devin host that account should use, so a login made in the wrong browser
-# session fails fast instead of running as the other company.
+#   devin-as                           show login status and configured sub-orgs
+#   devin-as suppco [args...]          run devin against the SuppCo sub-org
+#   devin-as engineering [args...]     run devin against the Engineering sub-org
+#   devin-as functionhealth [args...]  alias for `engineering`
 
 set -euo pipefail
 
-DATA_ROOT="$HOME/.local/share"
-DEFAULT_ACCOUNT=suppco
+EXPECTED_HOST="functionhealth.devinenterprise.com"
+CREDS="$HOME/.local/share/devin/credentials.toml"
+BASE_CONFIG="$HOME/.config/devin/config.json"
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/devin-as"
 
-# Devin webapp host each account's login must use. Accounts not listed are
-# not checked.
-expected_host() {
+ORG_SUPPCO="org-55c927aacc88411392a8b728edfd4ff1"
+ORG_ENGINEERING="org-a94de963e237474b80860f8ebaf8546c"
+
+login_host() {
+  sed -n 's/^devin_webapp_host *= *"\(.*\)"/\1/p' "$CREDS" 2>/dev/null
+}
+
+default_org_id() {
+  jq -r '.devin.org_id // empty' "$BASE_CONFIG" 2>/dev/null || true
+}
+
+resolve_org() {
   case "$1" in
-    suppco) echo app.devin.ai ;;
-    functionhealth) echo functionhealth.devinenterprise.com ;;
+    suppco) echo "$ORG_SUPPCO" ;;
+    engineering|functionhealth|fh) echo "$ORG_ENGINEERING" ;;
+    *) return 1 ;;
   esac
 }
 
-login_host() {
-  sed -n 's/^devin_webapp_host *= *"\(.*\)"/\1/p' "$1" 2>/dev/null
+canonical_name() {
+  case "$1" in
+    suppco) echo "suppco" ;;
+    engineering|functionhealth|fh) echo "engineering" ;;
+    *) return 1 ;;
+  esac
 }
 
-data_home() {
-  if [[ "$1" == "$DEFAULT_ACCOUNT" ]]; then
-    echo "$DATA_ROOT"
+show_status() {
+  local host state def_org
+  host=$(login_host)
+  if [[ ! -f "$CREDS" ]]; then
+    state="not logged in"
+  elif [[ "$host" != "$EXPECTED_HOST" ]]; then
+    state="WRONG LOGIN (${host:-unknown}; expected $EXPECTED_HOST)"
   else
-    echo "$DATA_ROOT/devin-$1"
+    state="logged in ($host)"
   fi
-}
-
-list() {
-  local accounts=("$DEFAULT_ACCOUNT") dir name state creds host want
-  for dir in "$DATA_ROOT"/devin-*/; do
-    [[ -d "$dir" ]] && accounts+=("$(basename "$dir" | sed 's/^devin-//')")
-  done
-  for name in "${accounts[@]}"; do
-    creds="$(data_home "$name")/devin/credentials.toml"
-    host="" want=$(expected_host "$name")
-    if [[ -f "$creds" ]]; then
-      host=$(login_host "$creds")
-      if [[ -n "$want" && "$host" != "$want" ]]; then
-        state="WRONG LOGIN"
-      else
-        state="logged in"
-      fi
-    else
-      state="not logged in"
-    fi
-    printf '%-16s %-14s %-36s %s\n' "$name" "$state" "${host:--}" "$(data_home "$name")/devin"
-  done
+  def_org=$(default_org_id)
+  printf 'login:       %s\n' "$state"
+  printf 'suppco       %-36s%s\n' "$ORG_SUPPCO" "$([[ "$def_org" == "$ORG_SUPPCO" ]] && echo '  [default for plain `devin`]')"
+  printf 'engineering  %-36s%s\n' "$ORG_ENGINEERING" "$([[ "$def_org" == "$ORG_ENGINEERING" ]] && echo '  [default for plain `devin`]')"
 }
 
 if [[ $# -eq 0 ]]; then
-  list
+  show_status
   exit 0
 fi
 
-account=$1
+raw_org=$1
 shift
-[[ "$account" =~ ^[a-z0-9_-]+$ ]] || { echo "devin-as: bad account name: $account" >&2; exit 2; }
+if ! org_id=$(resolve_org "$raw_org"); then
+  echo "devin-as: unknown org '$raw_org' (expected: suppco, engineering)" >&2
+  exit 2
+fi
+org_name=$(canonical_name "$raw_org")
 
-XDG_DATA_HOME=$(data_home "$account")
-export XDG_DATA_HOME
-mkdir -p "$XDG_DATA_HOME"
-
-# `auth` commands skip the check so a wrong login can be replaced.
-creds="$XDG_DATA_HOME/devin/credentials.toml"
-want=$(expected_host "$account")
-if [[ "${1:-}" != auth && -n "$want" && -f "$creds" ]]; then
-  host=$(login_host "$creds")
-  if [[ "$host" != "$want" ]]; then
-    echo "devin-as: the $account login is for ${host:-an unknown host}, expected $want." >&2
-    echo "Fix: devin-as $account auth logout && devin-as $account auth login" >&2
-    echo "(sign in to the $account Devin account in the browser)" >&2
+# `auth` commands skip the host check so a wrong login can be replaced.
+if [[ "${1:-}" != auth && -f "$CREDS" ]]; then
+  host=$(login_host)
+  if [[ "$host" != "$EXPECTED_HOST" ]]; then
+    echo "devin-as: login is for ${host:-an unknown host}, expected $EXPECTED_HOST." >&2
+    echo "Fix: devin auth logout && devin auth login" >&2
     exit 1
   fi
 fi
-exec devin "$@"
+
+mkdir -p "$CACHE_DIR"
+derived="$CACHE_DIR/$org_name.json"
+if [[ -f "$BASE_CONFIG" ]]; then
+  jq --arg org "$org_id" '.devin = ((.devin // {}) + { org_id: $org })' "$BASE_CONFIG" > "$derived.tmp"
+else
+  jq -n --arg org "$org_id" '{ devin: { org_id: $org } }' > "$derived.tmp"
+fi
+mv "$derived.tmp" "$derived"
+
+has_cloud=0
+for arg in "$@"; do
+  [[ "$arg" == "--" ]] && break
+  if [[ "$arg" == "--cloud" ]]; then
+    has_cloud=1
+    break
+  fi
+done
+
+if [[ $has_cloud -eq 1 ]]; then
+  exec devin --config "$derived" "$@"
+else
+  exec devin --cloud --config "$derived" "$@"
+fi

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#
+# devin — thin wrapper that always runs Devin CLI with --cloud.
+# Delegates to the real `devin` binary (e.g. /opt/homebrew/bin/devin) without duplicating --cloud.
+
+set -euo pipefail
+
+self=$(realpath "$0")
+real_devin=""
+IFS=: read -r -a path_dirs <<< "$PATH"
+for dir in "${path_dirs[@]}"; do
+  cand="$dir/devin"
+  if [[ -x "$cand" && ! -d "$cand" ]]; then
+    resolved=$(realpath "$cand" 2>/dev/null || echo "$cand")
+    if [[ "$resolved" != "$self" ]]; then
+      real_devin="$cand"
+      break
+    fi
+  fi
+done
+if [[ -z "$real_devin" && -x /opt/homebrew/bin/devin ]]; then
+  real_devin=/opt/homebrew/bin/devin
+fi
+if [[ -z "$real_devin" ]]; then
+  echo "devin wrapper: could not find real devin binary on PATH" >&2
+  exit 127
+fi
+
+has_cloud=0
+for arg in "$@"; do
+  [[ "$arg" == "--" ]] && break
+  if [[ "$arg" == "--cloud" ]]; then
+    has_cloud=1
+    break
+  fi
+done
+
+if [[ $has_cloud -eq 1 ]]; then
+  exec "$real_devin" "$@"
+else
+  exec "$real_devin" --cloud "$@"
+fi

@@ -65,7 +65,8 @@
     "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "ask-nathan@synced": false
+    "ask-nathan@synced": false,
+    "slack@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
