@@ -14,11 +14,13 @@ Phases, in order: plan, build, verify, review, learn (you are here).
 
 ## Inputs
 
-- The PRD(s): a closed **Linear ticket** URL, or (for K2's weekly portfolio sweep) all Linear
-  tickets closed since the last sweep date in `learnings/weekly-sweep.md`. Each ticket's Log lists
-  every phase's PRs, send-backs, mid-build plan edits, settled questions, and closing report.
+- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for K2's weekly
+  portfolio sweep) the attached PRD Documents of all Linear tickets closed since the last sweep
+  date in `learnings/weekly-sweep.md`. Each PRD Document's Log lists every phase's PRs,
+  send-backs, mid-build plan edits, settled questions, and closing report.
 - The misses: every send-back from Verifier, every escalated question, every failed build, and
-  every user correction across the Linear ticket(s), linked PRs, and child sessions.
+  every user correction across the Linear ticket(s), PRD Document(s), linked PRs, and child
+  sessions.
 - Earlier fixes: the `Learned` section of each touched repo's AGENTS.md, earlier closed tickets,
   and `learnings/weekly-sweep.md`.
 

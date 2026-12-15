@@ -14,7 +14,9 @@ Phases, in order: plan, build (you are here), verify, review, learn.
 
 ## Inputs
 
-- The PRD: the **Linear ticket** URL passed by the coordinator (or user).
+- The PRD: the **Linear Document** attached to the Linear ticket (passed by K2 as ticket URL +
+  PRD Document URL/id). Update it in place via `update_document` when requirements change — never
+  overwrite the ticket description or create a duplicate document.
 - The task: the row of the PRD's Tasks with the id passed (e.g. `T1`). With one row, that row.
 - With no PRD, the message is a brief and the whole task. Write its acceptance items first; the
   rest of this skill reads "the PRD" as that brief.
@@ -167,7 +169,7 @@ Writing (PR body, commit messages, comments, your final report):
 
 ## Finishing
 
-When run standalone (not dispatched by K2), add one dated line to the Linear ticket's Log (skip
+When run standalone (not dispatched by K2), add one dated line to the PRD Document's Log (skip
 for a brief): the task id, PR link, head SHA, and verdict. When dispatched by K2, return these
 fields so K2 records the canonical phase Log line without racing parallel workers:
 - **Verdict:** `done` | `blocked`

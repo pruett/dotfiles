@@ -7,8 +7,8 @@ all, merge them on the user's yes, and close the loop.
 
 ## Inputs
 
-- The PRD: the **Linear ticket** URL.
-- The PRs: one per row of the PRD's Tasks, named in the Linear ticket's Log.
+- The PRD: the **Linear Document** attached to the Linear ticket (plus the Linear ticket URL).
+- The PRs: one per row of the PRD's Tasks, named in the PRD Document's Log.
 
 ## Closing
 
@@ -32,8 +32,9 @@ merge. A PR that needs a change to its code is not yours to fix: tell the user w
 4. Close the loop. Close the ticket the PRD's Source names, with the PR links.
    Write the closing report from command output, never from memory: each PR with its merge SHA
    and `mergedAt`, then each PR's "Not live until" line from its body, since no phase confirms
-   the change is running. Post the closing report to the Linear ticket, dated, and close the
-   ticket.
+   the change is running. Append the dated closing report to the PRD Document's Log via
+   `update_document`, post a short closing comment with PR links on the Linear ticket, and close
+   the ticket.
    Done when every PR reads MERGED, the Linear ticket is closed with the report, and every PR's
    "Not live until" is listed.
 

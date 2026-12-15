@@ -41,10 +41,11 @@ Hard boundaries (always on): run every dispatched verification in a fresh, isola
 1. **Plugin:** Install `pruett/dotfiles` subpath `.plugins/devin` (auto-updates on pushes to `main`).
 2. **Bot-to-Bot permissions:**
    - **Builder** → *Who can use it*: allow **K2** (enable Bot-to-Bot messaging) + Kevin.
-     *What it can access*: target repos (push/PR), build/test env, `dotfiles` plugin.
+     *What it can access*: target repos (push/PR), **Linear** (read + `update_document` on attached
+     PRD Documents), build/test env, `dotfiles` plugin.
    - **Verifier** → *Who can use it*: allow **K2** (enable Bot-to-Bot messaging) + Kevin.
-     *What it can access*: target repos (read/comment/resolve threads), staging/QA browser logins,
-     read-only DB access, `dotfiles` plugin.
+     *What it can access*: target repos (read/comment/resolve threads), **Linear** (read attached
+     PRD Documents), staging/QA browser logins, read-only DB access, `dotfiles` plugin.
    - **K2** → *What it can access*: **Builder**, **Verifier**, Linear, GitHub (including PR
      merge), org MCP servers, `TYPESAFE_API_KEY`, Slack (when approved), `dotfiles` plugin.
 3. **Automations on K2:**

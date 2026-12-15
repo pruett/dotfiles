@@ -22,9 +22,13 @@ Phases, in order: plan (you are here), build, verify, review, learn.
   under way: see Keeping the PRD current.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD's home: the **Linear ticket** (description or a linked PRD comment/doc). Pass its URL
-  to every downstream session. When a PRD already exists on the ticket, update it in place: see
-  Keeping the PRD current.
+- The PRD's home: a **Linear Document attached to the Linear ticket** (`create_document` /
+  `documentCreate` with `issueId`, updated in place via `update_document` / `documentUpdate`).
+  Never overwrite the ticket's original description. If the connected Linear tool cannot bind a
+  document directly to `issueId`, create the Linear Document and link its URL onto the issue with
+  `attachmentCreate` (or fall back to one dedicated PRD comment updated in place). Pass both the
+  Linear ticket URL and the PRD Document URL/ID to every downstream session. When a PRD Document
+  already exists on the ticket, update it in place: see Keeping the PRD current.
 <!-- endif -->
 
 ## Writing the PRD
@@ -118,9 +122,10 @@ Take the steps in order. Meet each step's "done when" before you start the next.
    Done when you have read the saved file back.
 <!-- endif -->
 <!-- if:devin -->
-8. Save. Write the PRD from the template below onto the Linear ticket (description or a linked
-   PRD comment/doc), with `unknown` where a section can't be filled yet.
-   Done when you have read the saved ticket back.
+8. Save. Write the PRD from the template below as a **Linear Document attached to the Linear
+   ticket** (`create_document` with `issueId`, or `update_document` if one already exists — never
+   overwrite the ticket description), with `unknown` where a section can't be filled yet.
+   Done when you have read the saved PRD Document back and confirmed it is attached to the ticket.
 <!-- endif -->
 
 ## Gates (execution-time, not plan review)
@@ -198,8 +203,10 @@ sends feedback mid-flight, update the PRD in place):
   (multi-task), or `/sdlc-build <brief>` for brief-sized work.
 <!-- endif -->
 <!-- if:devin -->
-Publish the PRD on the Linear ticket and move straight forward without blocking on human
-approval (if the user replies with adjustments mid-flight, update the PRD in place):
-- Post a brief status update (Linear URL, Goal, Tasks table, defaults taken) and proceed
-  directly into `/sdlc-swarm` to dispatch build sessions (or `/sdlc-build` for a brief).
+Publish the PRD as an attached Linear Document on the ticket (leaving the ticket description
+untouched) and move straight forward without blocking on human approval (if the user replies with
+adjustments mid-flight, update the PRD Document in place via `update_document`):
+- Post a brief status update (Linear ticket URL, PRD Document URL, Goal, Tasks table, defaults
+  taken) and proceed directly into `/sdlc-swarm` to dispatch build sessions (or `/sdlc-build` for
+  a brief).
 <!-- endif -->

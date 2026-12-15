@@ -26,7 +26,8 @@ read [`closing.md`](closing.md) beside this file and follow it in place of the r
   proof". With neither, every requirement reads "no evidence".
 <!-- endif -->
 <!-- if:devin -->
-- The PRD: the **Linear ticket** URL passed by the coordinator (or linked in the PR body's Why).
+- The PRD: the **Linear Document** attached to the Linear ticket (passed by the coordinator or
+  found on the ticket linked in the PR body's Why).
 - The task: the row id of the PRD's Tasks (e.g. `T1`).
 - The PR & head SHA: `<PR URL> @ <head SHA>` passed by the coordinator. Check out that exact
   commit SHA before reviewing.
@@ -137,7 +138,7 @@ of:
 - Why you could not review, or the question you are waiting on.
 <!-- endif -->
 <!-- if:devin -->
-Add one dated line to the Linear ticket's Log: the task id, PR link, head SHA, and verdict.
+Add one dated line to the PRD Document's Log: the task id, PR link, head SHA, and verdict.
 Always end your reply with:
 - **Verdict:** `done` (approved) | `send-back` (Act on non-empty) | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`

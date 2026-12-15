@@ -16,7 +16,8 @@ feature tests, or do full-diff reviews in your own session.
 
 ## Source of truth & linkage
 
-- **PRD & Log home:** the **Linear ticket** (description or linked PRD comment/doc).
+- **PRD & Log home:** the **Linear Document attached to the Linear ticket** (updated in place via
+  `update_document`; never overwrite the ticket description).
 - **Unit of work:** each row's **GitHub PR**. Every phase for a row (`build`, `verify`,
   `review`, and send-backs) links through the same PR URL and exact `head SHA`.
 
@@ -48,8 +49,8 @@ Take the steps in order. Each ends on a "done when".
      branch**, passing the PR URL, head SHA, and findings comment/review URL. If the same row
      fails or returns twice, pause that row, summarize what both attempts assumed, and escalate
      to the user.
-   - **Log:** after every completed dispatch, record one dated line in the Linear ticket's Log
-     (avoiding duplicates):
+   - **Log:** after every completed dispatch, record one dated line in the PRD Document's Log
+     (updated in place via `update_document`, avoiding duplicates):
      `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
    Done when every row in `Tasks` has a merge-ready verdict at its latest head SHA, or is paused
    on the user.
@@ -76,7 +77,8 @@ Take the steps in order. Each ends on a "done when".
 Pass these exact fields to every **Builder** or **Verifier** session:
 
 - **Bot & skill:** `Builder` (`/sdlc-build`) | `Verifier` (`/sdlc-verify`)
-- **PRD (Linear ticket):** `<Linear URL>`
+- **Linear ticket:** `<Linear ticket URL>`
+- **PRD document:** `<Linear Document URL / id>` *(updated in place via `update_document`; omit for `quick-fix` brief)*
 - **Task row:** `<row id>` (e.g. `T1`)
 - **Repo & base:** `<repo>` from `<base>`
 - **PR & head SHA:** `<PR URL> @ <head SHA>` *(required for Verifier and Builder send-backs)*

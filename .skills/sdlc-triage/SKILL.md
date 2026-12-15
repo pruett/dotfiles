@@ -63,8 +63,9 @@ When `gateWarning: true`, note the reserved external action (`deploy`, `secrets`
 actually running that action.
 
 <!-- if:devin -->
-Record the Jev route and key probabilities in the first Log line on the Linear ticket so later
-sessions (and `/sdlc-learn`) can audit routing accuracy.
+Record the Jev route and key probabilities as the first Log line in the ticket's attached PRD
+Document (or as a brief Linear comment for `quick-fix` with no PRD) so later sessions and
+`/sdlc-learn` can audit routing accuracy.
 <!-- endif -->
 
 ## Tuning the classifier

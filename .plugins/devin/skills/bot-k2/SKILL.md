@@ -30,11 +30,14 @@ request arrived and mirror durable work state to Linear.
    - `quick-fix` (`brief`): write a 3-line brief (goal + acceptance items) and dispatch
      **Builder** → **Verifier** → `/sdlc-review close`.
    - `bug` / `feature`: ensure a Linear ticket exists (create one if none was linked), run
-     `/sdlc-plan`, publish the PRD, post a brief FYI summary, and start `/sdlc-swarm` immediately
-     without waiting for plan approval.
-   - `architecture`: ensure a Linear ticket exists, run `/sdlc-plan` (two shapes + ADR), surface
-     irreversible trade-offs before locking the contract; proceed on reversible prep work if safe.
-3. Record the Jev route and key probabilities as the first Log line on the Linear ticket.
+     `/sdlc-plan`, publish the PRD as a **Linear Document attached to the ticket** (never
+     overwriting the ticket description), post a brief FYI summary, and start `/sdlc-swarm`
+     immediately without waiting for plan approval.
+   - `architecture`: ensure a Linear ticket exists, run `/sdlc-plan` (two shapes + ADR) as an
+     attached Linear Document, surface irreversible trade-offs before locking the contract;
+     proceed on reversible prep work if safe.
+3. Record the Jev route and key probabilities as the first Log line in the PRD Document (or a
+   brief Linear comment for `quick-fix` with no PRD).
 
 ## Bot-to-Bot dispatch (`Builder` & `Verifier`)
 - Message **Builder** (`/sdlc-build`) for each ready task row and **Verifier** (`/sdlc-verify`)
@@ -42,13 +45,13 @@ request arrived and mirror durable work state to Linear.
 - Treat Verifier `verdict: done` as merge-ready for both `quick-fix` and full PRDs (Verifier
   covers runtime proof, CI checks, Devin code analysis / Sentry Seer / Cursor BugBot triage, and
   test coverage — do not dispatch a separate per-PR review session).
-- Re-read the Linear ticket's `Tasks` table before every wave so mid-build Builder edits and human
-  PRD updates take effect automatically.
+- Re-read the attached PRD Document's `Tasks` table before every wave so mid-build Builder edits
+  and human PRD updates take effect automatically.
 - On Verifier `send-back`, re-dispatch **Builder** on the same PR branch with `PR URL @ head SHA`
   and the findings URL. On the 2nd send-back or failure for the same row, pause that row,
   summarize what both attempts assumed, and include it in your batched escalation.
-- After every completed dispatch, record one dated line in the Linear ticket's Log (avoiding
-  duplicates):
+- After every completed dispatch, record one dated line in the PRD Document's Log via
+  `update_document` (avoiding duplicates):
   `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
 
 ## Multi-workstream coordination
@@ -62,16 +65,18 @@ You coordinate multiple Linear tickets concurrently. Before dispatching any buil
    dependency in both tickets.
 3. **Prioritize flow:** dispatch Verifier runs and send-backs ahead of new feature waves so
    in-flight PRs clear quickly.
-4. **Handle mid-flight steering:** when Kevin redirects work mid-flight, update the Linear PRD in
-   place and log why. If an active Builder dispatch is contradicted, instruct Builder to stop or
-   redirect that child session; otherwise let the next wave absorb the change.
+4. **Handle mid-flight steering:** when Kevin redirects work mid-flight, update the attached PRD
+   Document in place via `update_document` (never overwriting the ticket description) and log why.
+   If an active Builder dispatch is contradicted, instruct Builder to stop or redirect that child
+   session; otherwise let the next wave absorb the change.
 5. **Serialize same-repo merges:** merge one ticket bundle, confirm the next bundle's PRs stay
    mergeable and green against the updated default branch (re-dispatch Builder rebase + Verifier
    check if needed), then merge.
 
 ## Human signal budget ("Needs You")
 Ping Kevin only for these four high-signal moments — terse, scannable, defaults-first:
-1. **Plan FYI (non-blocking):** Linear URL, Goal, Tasks table, defaults taken — marked *running now*.
+1. **Plan FYI (non-blocking):** Linear ticket URL, PRD Document URL, Goal, Tasks table, defaults
+   taken — marked *running now*.
 2. **Architecture trade-offs:** irreversible contract, schema, or vendor choice with two shapes
    and a recommendation.
 3. **Batched escalations:** reserved `Gate:` actions (`deploy`, `secrets`, `spending`,

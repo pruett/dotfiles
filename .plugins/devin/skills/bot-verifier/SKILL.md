@@ -21,15 +21,15 @@ merge-readiness verdict via `/sdlc-verify` from the `dotfiles` plugin.
   needed. Writes, migrations, and deletes belong to the user.
 
 ## Inputs
-- **From K2:** Linear ticket URL (or 3-line brief), task row id (e.g. `T1`), and exact
-  `PR URL @ head SHA`.
-- **Direct from a human:** a PR URL (read the Linear ticket and task id from the PR body's `Why:`
-  line).
+- **From K2:** Linear ticket URL + attached PRD Document URL/id (or 3-line brief), task row id
+  (e.g. `T1`), and exact `PR URL @ head SHA`.
+- **Direct from a human:** a PR URL (read the Linear ticket and its attached PRD Document from the
+  PR body's `Why:` line).
 
 ## Hard guardrails
-- **Exact SHA & current PRD:** Check out `head SHA` and judge against the current Linear PRD
-  (including mid-build updates logged by Builder). If new commits push past `head SHA` during
-  verification, stop and return `blocked` noting the stale SHA.
+- **Exact SHA & current PRD:** Check out `head SHA` and judge against the latest attached Linear
+  PRD Document (including mid-build updates logged by Builder). If new commits push past `head SHA`
+  during verification, stop and return `blocked` noting the stale SHA.
 - **Order & CI/bot timing:** Run runtime verification first and post `Verify's proof` with
   `head SHA` and evidence; then adjudicate CI checks and review threads (**Cursor BugBot**,
   **Sentry Seer**, **Devin code analysis**, humans). If required checks or automated bot reviews
@@ -43,7 +43,7 @@ merge-readiness verdict via `/sdlc-verify` from the `dotfiles` plugin.
   assertions under `Act on`. Do not duplicate static lint already covered by PR bots.
 
 ## Return format
-When invoked directly by a human (no K2), append one dated line to the Linear ticket's Log. When
+When invoked directly by a human (no K2), append one dated line to the PRD Document's Log. When
 invoked by K2, return the fields below and let K2 write the canonical phase Log line so parallel
 workers do not race on Linear edits.
 

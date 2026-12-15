@@ -23,8 +23,9 @@ Phases, in order: plan, build, verify (you are here), review, learn.
   it.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD: the **Linear ticket** URL passed by the coordinator (or linked in the PR body's Why).
-  With no PRD at all, the PR body's Acceptance rows are the items.
+- The PRD: the **Linear Document** attached to the Linear ticket (passed by K2 as ticket URL +
+  PRD Document URL/id, or found on the ticket linked in the PR body's Why). With no PRD at all,
+  the PR body's Acceptance rows are the items.
 - The task: the row id of the PRD's Tasks (e.g. `T1`).
 - The PR & head SHA: `<PR URL> @ <head SHA>` passed by the coordinator (or the PR's current
   head). Check out that exact commit SHA before testing.
@@ -142,7 +143,7 @@ Then end with one of:
   what blocked it and the route you tried; build cannot fix it.
 <!-- endif -->
 <!-- if:devin -->
-When run standalone (not dispatched by K2), add one dated line to the Linear ticket's Log: the
+When run standalone (not dispatched by K2), add one dated line to the PRD Document's Log: the
 task id, PR link, head SHA, and verdict (runtime proof counts + bot/CI gate status). When
 dispatched by K2, return these fields so K2 records the canonical phase Log line without racing
 parallel workers:
