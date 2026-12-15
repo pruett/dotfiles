@@ -14,7 +14,8 @@
       "~/.dotfiles"
     ]
   },
-  "model": "opus",
+  "model": "fable",
+  "effortLevel": "high",
   "hooks": {
     "SessionStart": [
       {
@@ -86,6 +87,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "editorMode": "vim",
-  "autoCompactEnabled": false,
   "agentPushNotifEnabled": true
 }

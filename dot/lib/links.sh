@@ -311,26 +311,16 @@ render_skill_file() {
 # Upstream vendor skills installed in home/.agents/skills/ (managed by
 # `dot skills add|update`) that are mirrored into .plugins/devin/skills/ by
 # `dot skills sync` so Devin Cloud sessions can invoke them as sibling skills.
-devin_shared_skills=(
-  api-design
-  benchmark-checklist
-  blast-radius
-  codebase-design
-  domain-modeling
-  first-principles
-  typescript-best-practices
-  unslop
-)
+devin_shared_skills=()
 
 # Devin-only plugin skills that intentionally live under .plugins/devin/skills/
 # without being linked back into home/.agents/skills/ (in addition to bot-*).
-devin_only_skills=(
-  no-comments
-)
+devin_only_skills=()
 
 in_skill_list() {
   local needle="$1" item
   shift
+  [[ $# -gt 0 ]] || return 1
   for item in "$@"; do
     [[ "$item" == "$needle" ]] && return 0
   done
@@ -343,6 +333,8 @@ in_skill_list() {
 sync_devin_shared_skills() {
   local check=false
   [[ "${1:-}" == "--check" ]] && check=true
+
+  [[ ${#devin_shared_skills[@]} -gt 0 ]] || return 0
 
   local src_root="$managed_home/.agents/skills"
   local dest_root="$repo_root/.plugins/devin/skills"

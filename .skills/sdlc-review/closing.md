@@ -1,8 +1,8 @@
 # Closing
 
-The close branch of sdlc-review, for `/sdlc-review close <slug>`. Every task's PR
-has passed its own review and is merge-ready. Your job is to ask the user once to merge them
-all, merge them on the user's yes, and close the loop.
+The close branch of `sdlc-review`, for `/sdlc-review close <slug>`. Every task's PR has passed
+its post-build gate and is merge-ready. Ask the user once to merge them all, merge them on the
+user's yes, and close the loop.
 
 ## Inputs
 
@@ -15,47 +15,39 @@ all, merge them on the user's yes, and close the loop.
 - The PRs: one per row of the PRD's Tasks, named in the PRD Document's Log.
 <!-- endif -->
 
-## Closing
+## Goal and completion criteria
 
-Take the steps in order. Each ends on a "done when". You update the PRs and the ticket, and you
-merge. A PR that needs a change to its code is not yours to fix: tell the user what you found.
+You update PRs, merge on explicit approval, and close the ticket. A PR needing code changes is
+not yours to fix — report what you found instead. Follow the causal order below:
 
-1. Read the state of each PR: `gh pr view <n> --json state,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,headRefOid`.
-   Its head is the commit its review approved (the PRD's Log has the SHA), its checks have
-   passed, and no thread is open.
-   Done when every PR reads merge-ready, or you have told the user about each one that does not.
-
-2. Ask the user once, for all the PRs together, with one line per PR (link, checks passed,
-   threads resolved, flag state). Then stop.
-
-3. On the user's yes, merge in the order the tasks' "after" gives. Read each merge back with
-   `gh pr view <n> --json state,mergedAt`; a queued merge is still open. After the last merge, run the
-   repo's full checks on the default branch at the merge SHA, or read its CI run for that SHA.
-   A failure there goes to the user with its output.
-   Done when every PR reads MERGED and the default branch's checks have passed at that SHA.
-
-4. Close the loop. Close the ticket the PRD's Source names, with the PR links.
+1. **Confirm merge-readiness:** Read each PR with
+   `gh pr view <n> --json state,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,headRefOid`.
+   Confirm its head matches the approved SHA in the PRD's Log, required checks pass, and no
+   blocking thread is open. If any PR is not merge-ready, report it and stop.
+2. **Ask once to merge:** Prompt the user once for all PRs together — one line per PR (link,
+   checks passed, threads resolved, `Not live until` / flag state) — and wait for explicit yes.
+3. **Merge and verify default branch:** On the user's yes, merge in the order the tasks' `after`
+   column requires. Confirm each merge completed with `gh pr view <n> --json state,mergedAt`
+   (GitHub merge queues make `gh pr merge` asynchronous; a queued merge is still open). After the
+   last merge, run the repo's full checks on the default branch at the merge SHA or read its CI
+   run for that SHA; escalate any failure with its output.
+4. **Close the loop:**
 <!-- if:local -->
-   Remove the worktrees and branches this work made, and leave any that another session is in.
-   Write the closing report from command output, never from memory: each PR with its merge SHA
-   and `mergedAt`, then each PR's "Not live until" line from its body, since no phase confirms
-   the change is running. Add the report to `~/.sdlc/prd/<slug>/prd.md`'s Log, dated.
-   Done when the report shows no open PR and no worktree left, and every PR's "Not live until"
-   is listed.
+   Close the ticket named in the PRD's `Source` with the PR links. Remove worktrees and branches
+   this work created (leaving any another session uses). Write the closing report from command
+   output (each PR's merge SHA and `mergedAt`, plus each PR's `Not live until` line from its
+   body) and append it dated to `~/.sdlc/prd/<slug>/prd.md`'s Log.
 <!-- endif -->
 <!-- if:devin -->
-   Write the closing report from command output, never from memory: each PR with its merge SHA
-   and `mergedAt`, then each PR's "Not live until" line from its body, since no phase confirms
-   the change is running. Append the dated closing report to the PRD Document's Log via
+   Write the closing report from command output (each PR's merge SHA and `mergedAt`, plus each
+   PR's `Not live until` line from its body), append it dated to the PRD Document's Log via
    `update_document`, post a short closing comment with PR links on the Linear ticket, and close
    the ticket.
-   Done when every PR reads MERGED, the Linear ticket is closed with the report, and every PR's
-   "Not live until" is listed.
 <!-- endif -->
 
 ## Finishing
 
 End with one of:
-- The closing report, and the line that starts the last phase: `/sdlc-learn <slug>`.
+- The closing report and the next command: `/sdlc-learn <slug>`.
 - Why the close failed.
 - The question you are waiting on.

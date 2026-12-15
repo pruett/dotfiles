@@ -9,7 +9,11 @@ Fresh-context reviewers find; this session is the **judge**: it owns the require
 
 2. **Intent and requirements.** From the request, the PR (`gh pr view --json title,body,url`), its linked ticket, commits and the code, write one paragraph of intent, then a numbered requirement list; each names the code that implements it and the test that proves it (or "untested"). Show the list to the user if you inferred any item. Done when every behavior the diff adds maps to a requirement or is flagged as scope creep.
 
-3. **Dispatch.** Fill [`references/review-prompt.md`](references/review-prompt.md) and send it per [`references/reviewers.md`](references/reviewers.md). Without Herdr, use two subagents: `model: "opus"` and `model: "fable"`. Done when every reviewer has returned.
+3. **Dispatch.** Scale reviewer count to PR size and risk per [`references/reviewers.md`](references/reviewers.md):
+   - **Small or low-risk** (tightly scoped, docs/tooling, straightforward bug fix): review directly or send [`references/review-prompt.md`](references/review-prompt.md) to 1 fresh read-only reviewer.
+   - **Large, cross-cutting, or high-risk** (auth, billing, data, migrations, core architecture, or multi-model review requested): fan out [`references/review-prompt.md`](references/review-prompt.md) to 2–3 reviewers across model families (`rev-claude`, `rev-codex`, `rev-agy` under Herdr; or two subagents, `model: "opus"` and `model: "fable"`, without Herdr).
+
+   Done when every dispatched reviewer has returned.
 
 4. **Judge.** Merge findings that describe the same issue and note which reviewers raised each. Then sort by kind:
    - **Defects** (`bug`, `security`, `rewrite-test`): run each repro yourself, from a scratch copy in the session scratchpad against the PR's worktree. Keep a defect only when the output shows the failure and the failure breaks the intent or a listed requirement. A defect without a repro, or whose repro passes, goes to Dismissed with that reason. Two reviewers raising one proven defect is the strongest signal.
@@ -30,7 +34,7 @@ Fresh-context reviewers find; this session is the **judge**: it owns the require
    ### Consider      accepted shape findings; the tradeoff
    ### Noted         valid, not actionable now (brief list)
    ### Dismissed     each with a one-line reason
-   ### Agreement     where reviewers agreed and diverged
+   ### Agreement     where reviewers agreed and diverged (multi-reviewer only)
    ```
 
    Report outcome: stop here.

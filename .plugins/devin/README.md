@@ -4,26 +4,27 @@ Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview
 
 ```
 .devin-plugin/plugin.json   manifest (only `name` is required)
-skills/sdlc-*/              SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
-skills/bot-*/               Devin bot operating manuals (`bot-k2`, `bot-builder`, `bot-verifier`)
-skills/<sub-skill>/         Curated vendor sub-skills mirrored by `dot skills sync` + Devin `no-comments`
+skills/sdlc-*/              7 SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
+skills/bot-*/               3 Devin bot operating manuals (`bot-k2`, `bot-builder`, `bot-verifier`)
 bots/README.md              Permanent Devin UI stubs, permissions checklist, and K2 memory bootstrap
 ```
 
+10 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
+
 ## Sharing skills with `~/.agents/skills`
 
-Three patterns:
+Two patterns:
 
 1. **Conditional template (different for local vs. Devin Cloud):** put the canonical file in
    `.skills/<name>/` using `<!-- if:local -->` / `<!-- if:devin -->` / `<!-- else -->` /
    `<!-- endif -->` blocks, then run `dot skills sync` (or `dot link`) to render both
-   `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/`.
-2. **Curated vendor sub-skill (installed via `dot skills add|update`):** list its name in
-   `devin_shared_skills` in `dot/lib/links.sh`. `dot skills sync` (and `dot skills update`)
-   mirrors it from `home/.agents/skills/<name>/` into `.plugins/devin/skills/<name>/`.
-3. **Devin-only skill (`bot-*`, `no-comments`):** lives directly in `.plugins/devin/skills/<name>/`
-   and is skipped by `link_plugin_skills` so local harnesses are unaffected. Any other skill placed
-   here is symlinked back into `home/.agents/skills/<name>/` by `dot link`.
+   `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/` (used by the 7 `sdlc-*` skills).
+2. **Devin-only skill (`bot-*`, or listed in `devin_only_skills`):** lives directly in
+   `.plugins/devin/skills/<name>/` and is skipped by `link_plugin_skills` so local harnesses are
+   unaffected (used by the 3 `bot-*` manuals). Any other skill placed here is symlinked back into
+   `home/.agents/skills/<name>/` by `dot link`. (To mirror an upstream vendor skill from
+   `home/.agents/skills/` into the plugin, add its name to `devin_shared_skills` in
+   `dot/lib/links.sh`; currently empty.)
 
 ## Publish to `SuppleCo/ai-tools` (`pruett` plugin)
 
@@ -33,7 +34,7 @@ can open PRs back against it during `/sdlc-learn` without affecting the org-wide
 in `devin/`:
 
 ```bash
-dot skills sync                 # render .skills/ + mirror vendor skills into .plugins/devin/
+dot skills sync                 # render .skills/ templates into home/.agents/skills/ and .plugins/devin/skills/
 dot skills publish [--dry-run]  # open/update PR to SuppleCo/ai-tools (guards against clobbering Devin PRs)
 dot skills pull [--apply]       # inspect or backport Devin-authored PRs merged into SuppleCo/ai-tools
 ```

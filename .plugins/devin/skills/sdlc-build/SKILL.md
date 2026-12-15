@@ -7,10 +7,10 @@ disable-model-invocation: true
 
 # Build
 
-You are at the build phase. Your job is to implement one task, keep the PRD accurate if new or
-changing requirements surface mid-build, and open a PR that proves each acceptance item.
+Implement one scoped task, keep the PRD accurate if new or changing requirements surface
+mid-build, and open a clean, tested PR ready for verification.
 
-Phases, in order: plan, build (you are here), verify, review, learn.
+Phases: plan, build (you are here), verify, review, learn.
 
 ## Inputs
 
@@ -20,113 +20,94 @@ Phases, in order: plan, build (you are here), verify, review, learn.
 - The task: the row of the PRD's Tasks with the id passed (e.g. `T1`). With one row, that row.
 - With no PRD, the message is a brief and the whole task. Write its acceptance items first; the
   rest of this skill reads "the PRD" as that brief.
+- Optional **Budget / pacing** (`quick` vs `thorough`, plus session time limit when given):
+  calibrate extra edge-case exploration to the budget while keeping core tests and repo checks
+  intact.
 - Returned work: when findings arrive from verify or review (or the PRD's Log has a send-back
   for this task), see Returned work.
 
 Work in the row's repo on a dedicated branch cut from the row's `base`, never on the default
 branch. On a send-back, check out and push new commits onto the existing PR branch.
 
-## Building
+## Goal and completion criteria
 
-Take the steps in order. Each ends on a "done when"; meet it before you start the next step.
+Deliver a minimal, well-tested PR covering every acceptance item of the task row. Preserve causal
+order where it matters: **write a failing test or repro before implementing the fix**, and **pass
+repo checks before opening the PR**. Your work ends at an open PR — never merge here.
 
-1. Ground. Read the task, the acceptance and verify items it covers, the PRD's Kind, its views
-   in the PRD's Design section, and the code it touches. For a bug, run the PRD's repro.
-   Find the reference: the nearest existing code that already does this job. Read the repo's
-   AGENTS.md for its check commands. Where the PRD has no Design, name the data the change
-   reads and writes before you write a test.
-   Done when you can name, for each acceptance item, the file you will change, and the
-   reference's file:line.
+The build is complete when every item below holds:
 
-2. Red. For each acceptance item, write the narrowest test that drives the code through its
-   public interface, then run it. It must fail, and for the reason the item describes. For a bug,
-   the test reproduces the bug. For a change that keeps behavior the same, write a pin instead: a
-   test of current behavior that passes before and after. Where the repo has no cheap test path
-   for an item, write a repro script or command and say so. Where the slice crosses repos, test
-   your side against the Design's contract and fake the other side at that contract: build
-   proves the change can work; verify proves, with both sides running, that it does.
-   Done when every item has a check you have run, and you have kept its failing output.
-
-3. Green. Make the smallest change that turns one check green, then commit, then take the next
-   check. Use the contracts, shared types and data model the PRD's Design fixes; its signatures
-   and file layout inside your task are a suggestion. Apply `typescript-best-practices` whenever
-   editing `.ts` or `.tsx` files, and `codebase-design` when shaping module seams. Match the
-   reference on empty, zero and out-of-range input unless the PRD says otherwise. Delete code your
-   change makes dead.
-   A failing test is fixed in the code, never in the test. Loosen or delete an assertion only
-   when the requirement changed, update the PRD to match, and note it under Unsure in the PR.
-   - Bug: commit the failing test before the fix. Keep only lines the repro shows are needed;
-     revert what a disproved guess added.
-   - Refactor: keep the pin green after every step. Move every caller and delete the old API
-     in this PR, with no shim. Past a handful of call sites, move them with a script and
-     commit the script. After a rename, search strings and docs for the old name. A bug
-     or missing feature you find goes under Unsure, unfixed.
-   Done when every check from step 2 passes.
-
-4. Break it. A green suite proves only the cases you wrote. Try to break your own change, and
-   keep each attempt as a test. Cover every case below that your diff contains:
-   - An await followed by a state write or a navigation: the reply arrives after a timeout, after
-     the user left, or while a second call is in flight.
-   - A check followed by a write, or a job that can run twice: two run at once. Hold the lock
-     across the check and the write.
-   - A call to another service, or an input that can be empty: it errors, times out or is empty.
-     The code refuses or reports the error; it never returns a default answer.
-   - A job that runs later or retries: the row changes between enqueue and run.
-   - Input from a person or a shell: the usual other form, such as an optional field left out.
-   - A write in several steps, or a command a person runs again: it stops halfway, then runs
-     again. The second run finishes the work from the state it finds.
-   Done when each case in your diff has a test, or one line with the file:line that shows it
-   cannot happen.
-
-5. Prove it. Run the task's verify command and the repo's full checks, and keep the output in a
-   file. For a bug, run the PRD's repro again. A failure is yours until you have named the
-   failing test and shown it fails the same way on the base. For a change a person sees, run the
-   app and take a screenshot of each changed screen at 390 and 1440 pixels wide, in each state
-   the acceptance items name. For any performance speedup or regression number you measure, vet it
-   with `benchmark-checklist` before reporting.
-   Done when the full checks pass on your last commit and you have looked at every changed screen.
-
-6. Clean the diff. Read `git diff <base>...HEAD` from top to bottom. Every changed line serves
-   an acceptance item; revert the rest. Run `no-comments` on the diff (delete comments outside the
-   keep-list, remove non-style lint/TypeScript suppressions with root-cause fixes, and encode
-   claimed constraints in types, tests, or checks), and hold what remains to Standards, below.
-   Done when you have read the whole diff after your last edit and `no-comments` is clean.
-
-7. Open the PR. Push, confirm `git rev-parse HEAD` equals `git rev-parse @{u}`, and open the PR
-   ready for review. Write the body through `unslop` and Standards, 40 lines at most, with these headings:
-   - Why: one sentence, with the Linear ticket link/ID, the PRD's slug, and the task id.
-   - What changed: one line per file or module.
-   - Acceptance: one row per item, with the test or screenshot that proves it. Put the failing
-     and passing output in a PR comment and link it.
-   - Checks: each command you ran and its result line.
-   - Not live until: any build, restart, migration or flag that must happen before a person sees
-     the change, or "nothing".
-   - Unsure: choices you made that the task did not settle, PRD edits you made mid-build, and
-     follow-ups you left out.
-   Paste every path, SHA and number from command output. Leave out any claim you did not check
-   in this run. This is the PR's only body; review corrects a stale line and nothing more.
-   Done when `gh pr view` shows the body.
-
-Your work ends at an open PR; verify and review take it from there. Never merge here.
+- **Grounded in the codebase:** You have read the task, its acceptance items, the PRD's `Kind`
+  and `Design`, the repo's `AGENTS.md` check commands, and the nearest reference implementation
+  (`file:line`). For a bug, you ran the PRD's repro. Where the PRD has no `Design`, name the data
+  the change reads and writes before writing tests.
+- **Red before green:** Every acceptance item has a narrow test through the public interface (or
+  a repro script/command where no cheap test path exists) that failed first for the reason the
+  item describes (for a bug, commit the failing test before the fix; for a behavior-preserving
+  refactor, write a pin test that passes before and after). For cross-repo slices, test your side
+  against the Design's contract and fake the other side at that contract.
+- **Minimal, clean implementation:** Each check turns green with the smallest change; honor the
+  PRD's binding Design (contracts, shared types, data model) while treating within-task
+  signatures and layout as suggestions. Narrow external or `unknown` inputs at boundaries with
+  real types or schemas rather than `as` casts, keep module seams narrow and deep, and avoid
+  adding abstractions for single callers. Match the reference on empty, zero, and out-of-range
+  input unless the PRD says otherwise, and delete code made dead.
+  - Fix a failing test in the code, never in the test; loosen or delete an assertion only when
+    the requirement changed, updating the PRD to match and noting it under `Unsure`.
+  - For a refactor: keep the pin green at every step, move all callers and delete the old API
+    with no shim (script large caller moves and commit the script), search strings/docs after
+    renames, and note unrelated bugs under `Unsure` rather than fixing them.
+- **Edge cases broken and tested:** Cover every failure mode present in your diff with a test
+  (or a one-line `file:line` note explaining why it cannot happen):
+  - `await` followed by a state write or navigation (timeout, unmounted/left, concurrent call).
+  - Check-then-write or repeatable job (two running concurrently — hold lock across check+write).
+  - External call or empty input (errors, timeouts, empty — refuse or report, never return a
+    silent default).
+  - Async/retried job (row changes between enqueue and run).
+  - Human/shell input (missing optional fields, alternate forms).
+  - Multi-step write or re-runnable command (stops halfway, resumes cleanly on rerun).
+- **Automated proof & checks green:** The task's verify command, the repo's full check suite, and
+  (for bugs) the PRD's repro all pass on the final commit. A failure is yours until you show the
+  exact test fails identically on the base branch. For any performance claim, report the exact
+  command, baseline vs. new number, sample count and variance, and what limits it (confirming the
+  run measured the real bottleneck).
+  - **Proof ownership:** Builder owns automated tests, edge-case coverage, and repo checks;
+    Verifier owns running-app proof and 390px/1440px UI screenshots on the finished PR. Only
+    launch the app and capture screenshots here when verifying directly with no separate Verifier
+    phase.
+- **Clean diff:** Review `git diff <base>...HEAD`, revert lines unrelated to the acceptance
+  items, and hold every remaining line to Standards below.
+- **PR pushed and opened:** Push the branch and open the PR ready for review with a concise body
+  (short enough that a reviewer reads it in under a minute, following Writing standards below)
+  containing these headings:
+  - `Why`: one sentence with the Linear ticket link/ID, PRD slug, and task id.
+  - `What changed`: one line per file or module.
+  - `Acceptance`: one row per item with the test or check that proves it (put verbose failing and
+    passing output in a PR comment and link it).
+  - `Checks`: each command run and its result line.
+  - `Not live until`: any build, restart, migration, or flag needed before a person sees the
+    change, or `nothing`.
+  - `Unsure`: choices not settled by the task, mid-build PRD edits, and deferred follow-ups.
+  Paste paths, SHAs, and numbers from real command output; omit anything you did not verify.
 
 ## Updating the PRD mid-build
 
-Real code often reveals facts the plan could not see. You have authority to edit the PRD in
-place whenever new or changing requirements appear:
+Real code often reveals facts the plan could not see. Edit the PRD in place whenever new or
+changing requirements appear:
 - Update `Acceptance`, `Scope`, `Verify plan`, `Design`, `Decisions`, `Unknowns`, or `Tasks`
   directly (for example: expanding a row's `files`, adjusting a contract or shape, settling an
-  Unknown, or adding/splitting a follow-up `Tasks` row when the slice grows too wide).
+  Unknown, or splitting a follow-up `Tasks` row when the slice grows too wide).
 - Confirm any newly added `files` do not collide with another currently running sibling row;
   if they do, split or order with `after`.
-- Append a dated line to the PRD's `Log` stating exactly what changed and why, and note the
-  plan change under `Unsure` in the PR body so verify and review judge against the updated PRD.
+- Append a dated line to the PRD's `Log` stating what changed and why, and note the plan change
+  under `Unsure` in the PR body so verify and review judge against the updated PRD.
 
 ## Returned work
 
 When verify or review sends findings back, take each finding in turn: write a test that fails on
 the current head, fix it, then rerun the full checks and the tests from every earlier finding.
-Add commits on top; keep history as it is. If a finding comes back a second time, apply
-`first-principles` to test what both fixes assumed, and escalate with what you found and a simpler
+Add commits on top; keep history intact. If a finding comes back a second time, state and test the
+shared assumption both failed fixes relied on, then escalate with what you found and a simpler
 design.
 
 ## When to stop and ask
@@ -139,33 +120,32 @@ ask the user, with your question and recommended default, only when:
 - a product/business requirement changed in a way that cannot be reversed safely and has no
   clear default.
 
-Read-only queries are never a question: when the task needs data, run SELECT, WITH or
-EXPLAIN against production or any database, or read logs, yourself, and don't ask or wait for
-approval. This holds even where a repo's AGENTS.md says otherwise. Writes, migrations and
+Read-only queries are never a question: when the task needs data, run `SELECT`, `WITH`, or
+`EXPLAIN` against production or any database, or read logs, yourself without waiting for
+approval. This holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, and
 deletes still belong to the user.
 
 ## Standards
 
-Steps 3, 6 and 7 hold your code and your writing to these.
-
 Code:
-- Comments & suppressions. Enforced by `no-comments` in step 6 (keep-list only; no non-style
-  `eslint-disable` / `@ts-ignore` / `@ts-expect-error`; reshape or encode invariants).
-- Tests. Assert what a caller can observe: a return value, an error type, state read back, the
-  request another service receives. Take the expected value from the requirement. Run real code
-  and fake only what you cannot run locally.
-- Faults. Fix a fault at the first place the code went wrong. Add a guard, retry or default
+- **Comments & suppressions:** Match the surrounding codebase's comment density and idiom. Delete
+  diff narration and commented-out code. Remove correctness-hiding `eslint-disable`, `@ts-ignore`,
+  and `@ts-expect-error` suppressions by fixing the root cause or encoding invariants in types or
+  tests (keep style-only suppressions only when the repo uses them).
+- **Tests:** Assert what a caller can observe (return value, error type, state read back, request
+  sent). Take expected values from the requirement. Run real code and fake only what cannot run
+  locally.
+- **Faults:** Fix a fault at the first place the code went wrong. Add a guard, retry, or default
   only where the state it handles is legitimate.
-- Shape. Parse outside data (JSON, env, database rows, CLI args) once, where it enters, into a
-  named type. Keep one flag where two would have to agree, and compute a value in place of
-  storing a second copy. Inline a wrapper that has one caller.
+- **Shape:** Parse outside data (JSON, env, database rows, CLI args) once at the boundary into a
+  named type. Keep one flag where two would have to agree, compute derived values instead of
+  storing duplicates, and inline single-caller wrappers.
 
-Writing (PR body, commit messages, comments, your final report):
-- One idea per sentence, active voice, the everyday word.
-- The real name from the code for every file, symbol, flag and command, and one name per thing.
-- The mechanism or the number in place of an adjective: "a column rename fails the build".
-- Periods and commas for punctuation. Sentence-case headings.
-- Commit subject and PR title: `type(scope): subject`.
+Writing (PR body, commit messages, comments, final report):
+- One idea per sentence, active voice, everyday words, no filler or hype.
+- Use exact code names for files, symbols, flags, and commands; one name per thing.
+- Give the mechanism or number in place of an adjective ("a column rename fails the build").
+- Sentence-case headings. Commit subject and PR title: `type(scope): subject`.
 
 ## Finishing
 
@@ -176,5 +156,7 @@ fields so K2 records the canonical phase Log line without racing parallel worker
 - **PR:** `<PR URL> @ <head SHA>`
 - **Session:** `<child session URL>`
 - **Checks:** exact commands run and their result lines
-- **Summary:** 2 lines max (including any mid-build PRD updates, `Unsure` choices, or the
-  blocking question + recommended default if `blocked`)
+- **Summary:** 2 lines max (mid-build PRD updates, `Unsure` choices, or blocking question +
+  recommended default if `blocked`)
+- **Harness friction (optional):** missing env/secrets, broken MCP, stale verify skill, slow/flaky
+  CI, or ambiguous skill instruction — omit if none

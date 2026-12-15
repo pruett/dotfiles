@@ -1,9 +1,9 @@
 {
   "agent": {
-    "model": "fusion-claude-fable-5-1-max-sidekick-swe-2-medium",
+    "model": "fusion-claude-opus-5-5-max-sidekick-swe-2-1-medium",
     "preferred_family_models": {
-      "claude-fable-5-1": "claude-fable-5-1-max",
-      "fusion": "fusion-claude-fable-5-1-max-sidekick-swe-2-medium"
+      "claude-opus-5.5": "claude-opus-5-5-max",
+      "fusion": "fusion-claude-opus-5-5-max-sidekick-swe-2-1-medium"
     }
   },
   "devin": {

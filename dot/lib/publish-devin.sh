@@ -361,7 +361,7 @@ Usage: dot skills pull [--apply] [--target-dir <path>]
 
 Inspect Devin-authored changes merged into SuppleCo/ai-tools (plugins/pruett)
 since the last 'dot skills publish'. With --apply, copies non-templated files
-(bot-*, no-comments, etc.) back into .plugins/devin/ and prints diffs for any
+(bot-*, etc.) back into .plugins/devin/ and prints diffs for any
 templated .skills/ files so <!-- if:local --> blocks stay intact.
 HELP
         return 0

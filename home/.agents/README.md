@@ -29,26 +29,16 @@ dot skills add https://github.com/herdrdev/herdr --skill herdr
 Codex skips symlinked `SKILL.md` files, which is why `dot` links
 `~/.agents/skills` as one directory symlink rather than file by file.
 
-Hand-written skills (not in the lockfile) live here too, e.g. `orchestrate`,
-`pr` and `worktrees`. A skill that ships a CLI keeps it inside the skill, so
+Hand-written skills (not in the lockfile) live here too, e.g. `pr`,
+`worktrees`, and `rex`. A skill that ships a CLI keeps it inside the skill, so
 copying the skill folder carries everything: the code in `scripts/`, its
 default config beside it, and a relative symlink in `home/.local/bin` pointing
 at the script so Stow puts it on `PATH` (`worktrees` is the example). After
 adding one, run `dot link` for the CLI and the Claude Code links.
 
-pstack skills come from the Claude Code copy
-(`https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code`), never
-the Cursor copy at `pstack/`. Only part of pstack is installed: its Cursor-bound
-hub (`poteto-mode`, `arena`, `swarm`, `setup-pstack`, `poteto-help`,
-`make-bot-ui`, `automate-me`) is replaced by local skills (`mode`, the bake-off
-and race modes of `orchestrate`, and a local `automate-me`).
-`docs/harness/local.md` (hand-written) maps the pstack names to these for any
-harness. After `add` and `update`, `dot`'s `sync_pstack` copies
-`docs/harness/claude-code.md` and the pstack agent files from the lockfile's
-commit, points each pstack skill's adapter line at `local.md`, prints any change
-to `claude-code.md` for review, and lists upstream pstack skills that are
-neither installed nor skipped (`pstack_skip` in `dot`).
-`~/.claude/docs` links to `docs/` so the skills' `../../docs/...` links resolve.
+Retired and third-party skills kept purely as source material live outside
+`home/` in `.reference/<source>/skills/` (`pstack`, `mattpocock`, `kitlangton`,
+`humanlayer`); they are never stowed into `~` or loaded by agents.
 
 `zed` is used as the installer target because its global skill directory is the
 shared `~/.agents/skills` directory. `dot link` creates one relative

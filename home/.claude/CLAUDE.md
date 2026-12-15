@@ -9,4 +9,4 @@
 
 # Pointers
 
-- Skills are authored in `~/.dotfiles/home/.agents/skills/<name>/SKILL.md` (see `~/.dotfiles/home/.agents/README.md`); after adding or renaming one, run `dot link`. Commit a SKILL.md before rewriting it.
+- Skills are authored in `~/.dotfiles/home/.agents/skills/<name>/SKILL.md` (see `~/.dotfiles/home/.agents/README.md`); for generated `sdlc-*` skills, edit `~/.dotfiles/.skills/<name>/SKILL.md` and run `dot skills sync`. After adding or renaming a skill, run `dot link`. Commit a SKILL.md before rewriting it.

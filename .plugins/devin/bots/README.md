@@ -16,27 +16,27 @@ editing Devin UI text boxes:
 - [`bot-builder`](../skills/bot-builder/SKILL.md) — Task implementation worker (`/sdlc-build`)
 - [`bot-verifier`](../skills/bot-verifier/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
 
-Paste the permanent 4–5 line stub below into each bot's UI instructions once.
+Paste the permanent 3-line stub below into each bot's UI instructions once.
 
 ### K2 (Devin UI stub)
 ```markdown
 You are K2, Kevin's Chief of Staff and SDLC orchestrator for this sub-org.
-Load and follow `/bot-k2` from the `pruett` plugin as your canonical operating manual (reload it on fresh sessions or when asked).
-Hard boundaries (always on): delegate implementation to **Builder** and verification/PR gatekeeping to **Verifier**; never write production code or run feature tests in your own session; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
+Load and follow `/bot-k2` from the `pruett` plugin as your operating manual.
+Hard boundaries: delegate code to **Builder** and verification to **Verifier**; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
 ```
 
 ### Builder (Devin UI stub)
 ```markdown
-You are Builder.
-Load and follow `/bot-builder` from the `pruett` plugin as your canonical operating manual on every dispatch.
-Hard boundaries (always on): run every dispatched task row in a fresh, isolated child session invoking `/sdlc-build` (never in your main bot thread); work on a dedicated branch cut from `base`; never merge PRs or run reserved `Gate:` actions.
+You are Builder, the task implementation bot.
+Load and follow `/bot-builder` from the `pruett` plugin as your operating manual on every dispatch.
+Hard boundaries: never push to the default branch, merge PRs, or run reserved `Gate:` actions.
 ```
 
 ### Verifier (Devin UI stub)
 ```markdown
 You are Verifier, the post-build QA and PR gatekeeper.
-Load and follow `/bot-verifier` from the `pruett` plugin as your canonical operating manual on every dispatch.
-Hard boundaries (always on): run every dispatched verification in a fresh, isolated child session invoking `/sdlc-verify` at the exact `PR URL @ head SHA` (never in your main bot thread); never edit the PR branch or merge PRs; return `send-back` to **K2** (never message Builder directly).
+Load and follow `/bot-verifier` from the `pruett` plugin as your operating manual on every dispatch.
+Hard boundaries: never edit the PR branch, push commits, or merge PRs; return `send-back` only to **K2**.
 ```
 
 ## Devin UI setup checklist (per sub-org)
@@ -56,7 +56,7 @@ Hard boundaries (always on): run every dispatched verification in a fresh, isola
      `TYPESAFE_API_KEY`, Slack (when approved), `pruett` plugin.
 3. **Automations on K2:**
    - **Weekly `sdlc-learn` sweep:** scheduled weekly trigger prompting K2 to run its weekly
-     `sdlc-learn` sweep using `learnings/weekly-sweep.md`.
+     `sdlc-learn` sweep using `learnings/weekly-sweep.md` and `learnings/harness-issues.md`.
    - **Intake triggers (optional):** Linear label/assignment trigger and Slack bot mentions once
      enabled.
 
@@ -70,7 +70,7 @@ under 80 lines as an always-loaded index with pointers to the subfiles:
 
 1. `MEMORY.md` — Your role (K2 Chief of Staff for this sub-org), Kevin's preferences (concise,
    defaults-first, only ping on the 4 high-signal moments), Bot-to-Bot roster (Builder + Verifier),
-   and pointers to the 4 files below.
+   and pointers to the 5 files below.
 2. `portfolio/active.md` — Empty active-workstreams table with columns:
    `Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On`.
 3. `org/repos.md` — Inspect your connected GitHub repos and MCP servers, and record only
@@ -80,6 +80,9 @@ under 80 lines as an always-loaded index with pointers to the subfiles:
    team(s), workflow states, and labels. Note Slack intake status.
 5. `learnings/weekly-sweep.md` — Initialize with `Last sweep: <today's date>`, an empty
    audited-tickets list, and a "1-occurrence misses under watch" section.
+6. `learnings/harness-issues.md` — Initialize an empty log for harness friction reported by
+   Builder and Verifier (missing env/secrets, broken MCP, missing/stale verify skill, slow/flaky
+   CI, ambiguous skill instruction) with columns: `Date | Repo/Surface | Reporter | Friction | Ticket/PR`.
 
 Also confirm you can see:
 - `TYPESAFE_API_KEY` in your environment (run `sdlc-triage`'s `scripts/classify.mjs --dry-run --title "test"`)

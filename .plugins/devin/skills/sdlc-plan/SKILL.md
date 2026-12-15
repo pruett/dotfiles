@@ -7,12 +7,12 @@ disable-model-invocation: true
 
 # Plan
 
-You are at the plan phase. Turn the request into a PRD (product requirements doc) with a task
-plan sized to the work, publish it so the human can review or steer anytime, and move straight
-forward into execution without blocking on human approval. Record defaults for open choices,
-and let build refine the PRD in place if requirements shift or human feedback arrives.
+Turn the request into a PRD (product requirements doc) with a task plan sized to the work,
+publish it so the human can review or steer anytime, and move straight into execution without
+blocking on human approval. Record defaults for open choices, and let build refine the PRD in
+place if requirements shift or human feedback arrives.
 
-Phases, in order: plan (you are here), build, verify, review, learn.
+Phases: plan (you are here), build, verify, review, learn.
 
 ## Inputs
 
@@ -26,136 +26,94 @@ Phases, in order: plan (you are here), build, verify, review, learn.
   Linear ticket URL and the PRD Document URL/ID to every downstream session. When a PRD Document
   already exists on the ticket, update it in place: see Keeping the PRD current.
 
-## Writing the PRD
+## Goal and completion criteria
 
-Take the steps in order. Meet each step's "done when" before you start the next.
+Produce a grounded, verifiable PRD that build and verify can execute without guessing. Work in
+whatever order fits the problem, keeping strict order only where causality requires it:
+**reproduce a bug before planning the fix**, and **fix shared contracts/types before slicing
+tasks**.
 
-1. Restate. In one or two sentences, say what the user wants and the problem behind it, from
-   their user's side: who can do what they could not do before. This is the Goal. Then name the
-   kind of work (bug, feature, refactor or chore) and its size:
-   - brief: one task with nothing to decide. No PRD. Hand off straight to `/sdlc-build <brief>`
-     with what the user wants and what done looks like. Skip the other steps.
-   - short: one slice in one repo with no new contract, type or table.
-   - full: anything else.
-   Done when the Goal would stay true under a different implementation.
+A plan is complete when every applicable item below holds:
 
-2. Research. Read the linked ticket and its comments. Trace every system the request touches:
-   screen, endpoint, job, table, flag, analytics event. Read primary sources (the code, the
-   schema, the vendor's own docs, the running system) and cite each fact with file:line or a
-   link. Read the commits and PRs that last changed that code, and any earlier fix that was
-   reverted. For a bug, reproduce it first and find the first place the code goes wrong; put the
-   repro command and that file:line in Research notes, then list every other place with the
-   same fault: each becomes scope or a scope exclusion. Read every field your claim depends on
-   in full, never a cut-off preview. When the code does not explain what you see, re-read the
-   data before you write an Unknown. Read-only production queries (SELECT, WITH, EXPLAIN) need
-   no approval: run them now.
-   Done when each system the change touches is listed, every fact has a citation, and a bug has
-   a repro you ran, a root cause and its other sites listed.
-
-3. Name things. Use the words the code and the repo's GLOSSARY.md use, one term per thing in
-   every section. Where the user's words and the code disagree, record a decision. When
-   introducing new domain terms or editing a glossary, follow the `domain-modeling` skill.
-   Done when each term in Goal has one meaning.
-
-4. Write the acceptance items, the scope and the verify plan. Each item is one thing an observer
-   can check and could find false: where to look (a screen, a command, an endpoint) and the
-   state that proves it. Test each rule in the request against a concrete edge case, such as an
-   empty list, a second click or a signed-out user. Each edge case becomes an acceptance item, a
-   scope exclusion or a decision. An item about speed names the metric, the command that
-   measures it, the baseline you measured now and the number that fails. Build writes a failing
-   check from each item and verify proves each one.
-   For a full plan, then write Scope: what may change, what must not, and every exclusion the
-   edge cases produced. And write the Verify plan: for each item, how verify will drive it in
-   the running app. For a refactor, the Verify plan names the command whose output must stay
-   the same, with that output saved now beside the PRD, so verify compares old against new.
-   Done when every item names where to look and the state that proves it, and a full plan has
-   its Scope and Verify plan.
-
-5. Shape and draw. Full plans only. Name the data the tasks share before you plan any task:
-   the types, the table columns, the API contract. Write the call site first, with real data,
-   then the types it needs. Sketch two shapes for the change, each drawn as if the requirement
-   had been there from the start, and choose the one where each piece of state has one owner
-   (apply `codebase-design` for deep modules and `api-design` for boundary lenses; apply
-   `first-principles` when an apparent platform or library limit constrains an `architecture`
-   decision). What the chosen shape makes dead is deleted in the first slice. Record the shape you
-   chose, the one you rejected and one line of why under Decisions. Write the Design section as
-   views of the chosen shape (Design views, below): a code block with one line of text above it, a
-   `diff` block where the shape already exists, every name from the code or step 3, and the file
-   each view extends. Design is binding where tasks meet: contracts, shared types and the data
-   model. Inside one task it is a suggestion the builder may change. A decision that is hard to
-   reverse, would surprise a later reader and was a real trade-off becomes an ADR file in the
-   repo (using `domain-modeling`'s `ADR-FORMAT.md`), written by the first slice that builds it.
-   Done when every contract, shared type and table the tasks share is drawn, and every view is
-   used by a task.
-
-6. Grill the draft. List every point you would otherwise have to guess, and research each one.
-   A point a run can settle gets a throwaway spike outside the repo's source: the smallest
-   script that answers it, with its output cited. What neither settles is an open question.
-   Write it down and keep going: record it under Decisions with your recommended default, the
-   fact that would change it, and whether it can be undone, or list it under Unknowns for build
-   or verify to resolve. Put a decision after any decision it depends on. Build proceeds on the
-   default without waiting for human review.
-   Done when every point in the PRD is a cited fact, a decision with a default, or an Unknown.
-
-7. Plan the tasks as vertical slices. A slice is a thin path through every layer the change
-   touches (schema, endpoint, logic, screen, tests) that someone can verify on its own once it
-   lands. Cut by behavior, never by layer: recut a task named "the schema" or "all the
-   endpoints". The first slice is the thinnest path that reaches every layer, so later slices
-   build on a path proven to connect. Order the rest with the least certain first. A shared
-   type, contract or migration lands in the first slice that needs it. Prefer many thin slices
-   to a few thick ones.
-   A slice is one PR. Where it crosses repos it gets one row per repo, and the contract in
-   Design lets those rows run at the same time. Order slices with "after"; rows that run at the
-   same time touch separate files. Each row names the acceptance items its slice covers, the
-   branch it is cut from and the command that verifies it.
-   Done when every acceptance item belongs to a slice, each slice can be verified on its own,
-   and no two rows that run at the same time name the same file.
-
-8. Save. Write the PRD from the template below as a **Linear Document attached to the Linear
-   ticket** (`create_document` with `issueId`, or `update_document` if one already exists — never
-   overwrite the ticket description), with `unknown` where a section can't be filled yet.
-   Done when you have read the saved PRD Document back and confirmed it is attached to the ticket.
+- **Goal & size:** One or two sentences stating what changes for the user (true under any
+  implementation), plus the kind (`bug`, `feature`, `refactor`, `chore`) and size:
+  - `brief`: one task with nothing to decide — skip the PRD and hand straight off to
+    `/sdlc-build <brief>` with goal and acceptance items.
+  - `short`: one slice in one repo with no new contract, type, or table.
+  - `full`: anything else.
+- **Primary-source research:** Every touched system (screen, endpoint, job, table, flag, event)
+  is listed with `file:line` or URL citations from code, schema, recent commits/PRs, or vendor
+  docs. Read fields in full, never a cut-off preview. Read-only production queries (`SELECT`,
+  `WITH`, `EXPLAIN`) need no approval — run them when code alone does not explain observed data.
+  For a **bug**, reproduce it first, cite the repro command and first faulty `file:line` in
+  Research notes, and list every sibling site with the same fault (each becomes scope or a scope
+  exclusion).
+- **Consistent domain terms:** Use one canonical term per domain concept across all sections,
+  matching the codebase and `GLOSSARY.md` if present; update `GLOSSARY.md` (no implementation
+  details) when introducing or resolving new domain terms.
+- **Checkable Acceptance, Scope, and Verify plan:** Each acceptance item names where to look
+  (screen, command, endpoint) and the observable state that proves it. Test each rule against
+  concrete edge cases (empty list, double click, signed-out user) so each becomes an acceptance
+  item, scope exclusion, or decision. Speed items name the metric, measurement command, current
+  baseline, and failure threshold. Full plans also include `Scope` (what may change, what must
+  not, exclusions) and `Verify plan` (how verify drives each item in the running app; for a
+  refactor, the command and baseline output saved beside the PRD).
+- **Binding Design (full plans only):** Name shared data (contracts, shared types, table columns)
+  before slicing tasks, designing boundaries from real call sites outward and deleting code the
+  new shape makes dead. Prefer deep modules (small interfaces hiding complexity, one owner per
+  piece of state, illegal states unrepresentable). Design is binding where tasks meet and a
+  suggestion inside one task.
+  - For **`architecture` or genuinely ambiguous designs**, sketch two shapes (each drawn as if
+    the requirement had been there from the start), pick the one where each piece of state has one
+    owner, and record the chosen and rejected shapes under `Decisions`. When a platform or library
+    limit seems to block the cleanest architecture, verify the actual constraint from primary
+    source or spec before designing a workaround. Routine full features with one clear shape can
+    draw that shape directly.
+  - Decisions that are hard to reverse, surprising to a later reader, and a real trade-off become
+    a short ADR in `docs/adr/NNNN-slug.md` (context, decision, rejected alternative, consequences),
+    written by the first slice that builds it.
+- **No unexamined guesses:** Settle open technical questions with primary-source reads or a small
+  throwaway spike outside the repo's source (cite output). Record remaining open choices under
+  `Decisions` with a recommended default, what would change it, and whether it can be undone (or
+  under `Unknowns` for build/verify). Build proceeds on defaults without blocking.
+- **Vertical-slice Tasks:** Slice by user-observable behavior across every touched layer (never
+  by layer alone — recut "the schema" or "all endpoints"). The first slice is the thinnest path
+  connecting every layer; order the rest least-certain first. Every acceptance item belongs to a
+  slice; each slice is one PR (one row per repo when cross-repo, synchronized by the contract in
+  Design); rows running in parallel touch disjoint `files`; each row names its acceptance items,
+  `after` dependencies, `base` branch, and `verify` command.
+- **Saved:**
+  Save the PRD from the template below as a **Linear Document attached to the Linear ticket**
+  (`create_document` with `issueId`, or `update_document` if one exists — never overwrite the
+  ticket description), using `unknown` where a section cannot be filled yet.
 
 ## Gates (execution-time, not plan review)
 
-Plans are published for visibility and move straight into build without blocking on human
-review. Still record reserved external actions on the PRD's `Gate:` line so execution stops
-right before actually running one:
-- deploy: release to production
-- secrets: create, read or change a secret or credential
-- spending: anything that costs money
-- delete-remote: delete remote data, branches or resources
-- prod-write: write to a production database or system
+Plans move straight into build without waiting for human approval. Still record reserved external
+actions on the PRD's `Gate:` line so execution stops right before actually running one:
+- `deploy`: release to production
+- `secrets`: create, read, or change a secret or credential
+- `spending`: anything that costs money
+- `delete-remote`: delete remote data, branches, or resources
+- `prod-write`: write to a production database or system
 
 Write `Gate: none` when the work takes no reserved action, else list them (e.g.
-`Gate: deploy, prod-write`). Read-only production queries are not prod-write.
+`Gate: deploy, prod-write`). Read-only production queries are not `prod-write`.
 
 ## Design views
 
-Use the smallest set that lets a builder see the change. Keep each view to about fifteen lines:
-only the calls, files, fields and states the tasks need.
+Include only the views tasks actually need (~15 lines each, naming the file each view extends,
+using `diff` blocks when extending existing code):
 
-System, how the parts talk to each other (binding):
-- Sequence. A Mermaid `sequenceDiagram` of one request as it crosses services, queues and
-  stores. One per flow that changes.
-- Contract. Each endpoint, event or queue message that is new or changes: method and path, the
-  request and response shapes, and the error cases.
-- Data model. The tables, columns and relations that change, as SQL or a diff. Where data
-  changes form on the way, show the shape before and after.
-- Shared types. The types more than one task reads or writes, in the repo's language.
-- States. For work with a lifecycle: the states and the transitions between them, as a Mermaid
-  `stateDiagram` or a union type.
-
-Program, the shape of the code inside a task (a suggestion):
-- Signatures. Each function or method a task adds or changes: name, arguments and return type,
-  no body.
-- Layout. A shallow file tree with a comment on each file that says what it owns.
-- Call tree. An indented tree of who calls whom on the main path.
-- Component tree. For UI: the components, with the hooks, state and flags that matter.
-- Pseudocode. For logic with branches: five to ten lines, plain words.
+- **Binding system views (cross-task boundaries):** Sequence (Mermaid `sequenceDiagram`),
+  Contract (endpoint/event request, response, errors), Data model (SQL or schema diff), Shared
+  types, States (Mermaid `stateDiagram` or union type).
+- **Optional program views (within-task suggestions):** Signatures (no bodies), shallow file
+  Layout, Call or Component tree, or 5–10 lines of Pseudocode for branching logic.
 
 ## PRD template (v2)
 
+```
 Source         The ticket and any links or context the user gave.
 Goal*          One line: what changes for the user.
 Kind           bug, feature, refactor or chore; then short or full (a brief has no PRD).
@@ -171,6 +129,7 @@ Unknowns       What is still missing, so a later phase can fill it.
 Tasks*         One row per build task: id | slice | what | repo | files | after | base | verify.
 Log            Dated notes from any phase.
 (* a build can't start without it)
+```
 
 A short plan has only Source, Goal, Kind, Gate, Acceptance, Tasks and Log.
 
