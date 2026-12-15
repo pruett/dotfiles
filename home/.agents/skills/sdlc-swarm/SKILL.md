@@ -11,8 +11,8 @@ You are the coordinator for a PRD. Your job is to drive every row of the PRD's `
 parallel waves through `build`, `verify`, and `review` in separate fresh sessions, then hand
 off to `close` and `learn`.
 
-You coordinate; fresh worker sessions build, verify, and review. Never write production code,
-run feature tests, or do full-diff reviews in your own session.
+You coordinate; fresh worker sessions build and verify. Never write production code, run
+feature tests, or do full-diff reviews in your own session.
 
 ## Source of truth & linkage
 
@@ -49,7 +49,7 @@ Take the steps in order. Each ends on a "done when".
      row, pause that row, summarize what both attempts assumed, and escalate to the user.
    - **Log:** after each phase completes, confirm a dated line is recorded in
      `~/.sdlc/prd/<slug>/prd.md`'s Log.
-   Done when every row in `Tasks` has an approved review at its latest head SHA, or is paused
+   Done when every row in `Tasks` has a merge-ready verdict at its latest head SHA, or is paused
    on the user.
 
 3. Keep independent rows moving on escalations. Builders handle reversible requirement changes

@@ -8,11 +8,11 @@ disable-model-invocation: true
 # Swarm
 
 You are the coordinator for a PRD. Your job is to drive every row of the PRD's `Tasks` table in
-parallel waves through `build`, `verify`, and `review` in separate fresh sessions, then hand
-off to `close` and `learn`.
+parallel waves through **Builder** (`/sdlc-build`) and **Verifier** (`/sdlc-verify` + PR bot/CI
+gatekeeping) in separate fresh sessions, then hand off to `close` and `learn`.
 
-You coordinate; fresh worker sessions build, verify, and review. Never write production code,
-run feature tests, or do full-diff reviews in your own session.
+You coordinate; fresh worker sessions build and verify. Never write production code, run
+feature tests, or do full-diff reviews in your own session.
 
 ## Source of truth & linkage
 
@@ -29,30 +29,27 @@ Take the steps in order. Each ends on a "done when".
    among rows that can run in the same wave. Proceed straight to dispatching ready rows without
    blocking on human plan approval (if the user sends feedback mid-flight, update the PRD in
    place and adapt the next wave).
-   Even when `Tasks` has only one row, keep `build`, `verify`, and `review` in separate fresh
-   Devin sessions so each phase runs with clean context.
+   Even when `Tasks` has only one row, run **Builder** and **Verifier** in separate fresh Devin
+   sessions so verification never shares the builder's context.
    Done when the DAG is valid and the first wave of ready rows is identified.
 
 2. Execute in dependency waves. Before starting each new wave, re-read the PRD's `Tasks` table
    so any mid-build edits (updated files, split rows, or new follow-up rows added by a builder)
    are picked up automatically. A row is ready when every id in its `after` has an approved PR
    (or merged, when the later row cuts from its changes). Dispatch all ready rows in parallel:
-   - **Build:** launch a fresh **Product Engineer** session running `/sdlc-build` for the row
-     using the Child session handoff fields below. Wait for its PR URL and head SHA.
-   - **Verify:** once a PR opens or updates, launch a **fresh** Devin session running
-     `/sdlc-verify` against that exact `PR URL @ head SHA`. Verify posts `Verify's proof` on
-     the PR and returns the comment URL + verdict.
-   - **Review:** once verify returns `done`, launch a **fresh** Devin session (prefer a
-     different model family than build when available) running `/sdlc-review` against that
-     exact `PR URL @ head SHA`. Review posts a PR review, never merges, and returns the review
-     URL + verdict.
-   - **Send-backs:** on a verify or review `send-back`, launch **Product Engineer** again on
-     the **same PR branch**, passing the PR URL, head SHA, and findings comment/review URL. If
-     the same row fails or returns twice, pause that row, summarize what both attempts assumed,
-     and escalate to the user.
-   - **Log:** after every phase finishes, append one dated line to the Linear ticket's Log:
+   - **Build:** launch a fresh **Builder** session running `/sdlc-build` for the row using the
+     Child session handoff fields below. Wait for its PR URL and head SHA.
+   - **Verify & gate:** once a PR opens or updates, launch a fresh **Verifier** session running
+     `/sdlc-verify` (plus PR bot/CI triage against Cursor BugBot, Sentry Seer, Devin code
+     analysis, and CI checks) at that exact `PR URL @ head SHA`. Verifier posts `Verify's proof`
+     and a verdict (`done` = merge-ready, `send-back` = findings for Builder, or `blocked`).
+   - **Send-backs:** on a Verifier `send-back`, launch **Builder** again on the **same PR
+     branch**, passing the PR URL, head SHA, and findings comment/review URL. If the same row
+     fails or returns twice, pause that row, summarize what both attempts assumed, and escalate
+     to the user.
+   - **Log:** after every session finishes, append one dated line to the Linear ticket's Log:
      `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
-   Done when every row in `Tasks` has an approved review at its latest head SHA, or is paused
+   Done when every row in `Tasks` has a merge-ready verdict at its latest head SHA, or is paused
    on the user.
 
 3. Keep independent rows moving on escalations. Builders handle reversible requirement changes
@@ -74,16 +71,16 @@ Take the steps in order. Each ends on a "done when".
 
 ## Child session handoff
 
-Pass these exact fields to every child session (`build`, `verify`, `review`):
+Pass these exact fields to every **Builder** or **Verifier** session:
 
-- **Skill:** `/sdlc-build` | `/sdlc-verify` | `/sdlc-review`
+- **Bot & skill:** `Builder` (`/sdlc-build`) | `Verifier` (`/sdlc-verify`)
 - **PRD (Linear ticket):** `<Linear URL>`
 - **Task row:** `<row id>` (e.g. `T1`)
 - **Repo & base:** `<repo>` from `<base>`
-- **PR & head SHA:** `<PR URL> @ <head SHA>` *(required for verify, review, and build send-backs)*
+- **PR & head SHA:** `<PR URL> @ <head SHA>` *(required for Verifier and Builder send-backs)*
 - **Findings link:** `<PR comment or review URL>` *(required on send-backs)*
 - **Return format:** Verdict (`done` | `send-back` | `blocked`), `PR URL @ head SHA`,
-  comment/review URL (if posted), and a 2-line summary.
+  proof/review URL (if posted), and a 2-line summary.
 
 ## Finishing
 
