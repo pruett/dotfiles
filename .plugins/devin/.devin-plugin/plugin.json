@@ -1,7 +1,7 @@
 {
   "name": "dotfiles",
-  "version": "0.2.0",
-  "description": "Personal Devin plugin from pruett/dotfiles: 5-phase SDLC and swarm skills",
+  "version": "0.3.0",
+  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills, 3-bot manuals (K2/Builder/Verifier), and curated engineering sub-skills",
   "author": { "name": "Kevin Pruett" },
   "repository": "https://github.com/pruett/dotfiles"
 }

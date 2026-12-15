@@ -61,8 +61,10 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
 
 3. Green. Make the smallest change that turns one check green, then commit, then take the next
    check. Use the contracts, shared types and data model the PRD's Design fixes; its signatures
-   and file layout inside your task are a suggestion. Match the reference on empty, zero and
-   out-of-range input unless the PRD says otherwise. Delete code your change makes dead.
+   and file layout inside your task are a suggestion. Apply `typescript-best-practices` whenever
+   editing `.ts` or `.tsx` files, and `codebase-design` when shaping module seams. Match the
+   reference on empty, zero and out-of-range input unless the PRD says otherwise. Delete code your
+   change makes dead.
    A failing test is fixed in the code, never in the test. Loosen or delete an assertion only
    when the requirement changed, update the PRD to match, and note it under Unsure in the PR.
    - Bug: commit the failing test before the fix. Keep only lines the repro shows are needed;
@@ -92,17 +94,18 @@ Take the steps in order. Each ends on a "done when"; meet it before you start th
    file. For a bug, run the PRD's repro again. A failure is yours until you have named the
    failing test and shown it fails the same way on the base. For a change a person sees, run the
    app and take a screenshot of each changed screen at 390 and 1440 pixels wide, in each state
-   the acceptance items name. For a number you measured (a speedup, a regression), run each side
-   at least five times, alternating, on production settings; report the median, the range and
-   what limits it, and confirm no run errored and the work happened.
+   the acceptance items name. For any performance speedup or regression number you measure, vet it
+   with `benchmark-checklist` before reporting.
    Done when the full checks pass on your last commit and you have looked at every changed screen.
 
 6. Clean the diff. Read `git diff <base>...HEAD` from top to bottom. Every changed line serves
-   an acceptance item; revert the rest. Hold what remains to Standards, below.
-   Done when you have read the whole diff after your last edit.
+   an acceptance item; revert the rest. Run `no-comments` on the diff (delete comments outside the
+   keep-list, remove non-style lint/TypeScript suppressions with root-cause fixes, and encode
+   claimed constraints in types, tests, or checks), and hold what remains to Standards, below.
+   Done when you have read the whole diff after your last edit and `no-comments` is clean.
 
 7. Open the PR. Push, confirm `git rev-parse HEAD` equals `git rev-parse @{u}`, and open the PR
-   ready for review. Write the body to Standards, 40 lines at most, with these headings:
+   ready for review. Write the body through `unslop` and Standards, 40 lines at most, with these headings:
 <!-- if:local -->
    - Why: one sentence, with the PRD's slug and the task id.
 <!-- endif -->
@@ -139,8 +142,8 @@ place whenever new or changing requirements appear:
 
 When verify or review sends findings back, take each finding in turn: write a test that fails on
 the current head, fix it, then rerun the full checks and the tests from every earlier finding.
-Add commits on top; keep history as it is. If a finding comes back a second time, write down
-what both fixes assumed, test that assumption, and escalate with what you found and a simpler
+Add commits on top; keep history as it is. If a finding comes back a second time, apply
+`first-principles` to test what both fixes assumed, and escalate with what you found and a simpler
 design.
 
 ## When to stop and ask
@@ -163,10 +166,8 @@ deletes still belong to the user.
 Steps 3, 6 and 7 hold your code and your writing to these.
 
 Code:
-- Comments. Names and types say what the code does. Write a comment for a license header, for
-  behavior forced by a dependency, platform or protocol you cannot change, for a public API's
-  contract, or for a link to the issue behind a constraint. When you want any other comment,
-  rename or reshape the code until it says the same thing.
+- Comments & suppressions. Enforced by `no-comments` in step 6 (keep-list only; no non-style
+  `eslint-disable` / `@ts-ignore` / `@ts-expect-error`; reshape or encode invariants).
 - Tests. Assert what a caller can observe: a return value, an error type, state read back, the
   request another service receives. Take the expected value from the requirement. Run real code
   and fake only what you cannot run locally.

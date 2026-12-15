@@ -62,8 +62,8 @@ Take the steps in order. Each ends on a "done when".
    endpoint. Capture the action and the state that results. Check the side effects next to what
    is visible: the row written, the request sent, the event recorded. Fake only an outside
    system the app already reaches through a sandbox or test mode, and for a dry run observe
-   what it skips. An item that is a number is measured again here: at least five runs per
-   side, alternating, with the errors counted. For a screen, take a screenshot at 390 and 1440
+   what it skips. For any performance claim, re-measure using `benchmark-checklist`. For a screen,
+   take a screenshot at 390 and 1440
    pixels wide, in each state the item names. After any drive that fails or surprises you, run
    doctor again before the next one.
    Done when every item has a verdict: proven, failed, inconclusive, unreachable or waiting.
@@ -110,6 +110,10 @@ Take the steps in order. Each ends on a "done when".
    - Check every PRD acceptance item (including mid-build PRD updates) has both runtime proof
      above and a real test that would fail if the behavior broke; flag unexplained loosened
      assertions or missing tests under `Act on`.
+   - For high-risk diffs (auth, billing, data, migrations, or shared core modules), run
+     `blast-radius` to prove the change's core safety fact with real code. Check
+     `git diff <base>...HEAD` against `no-comments` and add any banned comment or non-style
+     lint/TypeScript suppression Builder missed to `Act on`.
    - If `Act on` is non-empty, post a concise PR comment/review listing each blocking item with
      its command/log evidence so Builder can fix them on the same PR branch.
    Done when every CI check is green (or in `Act on`), every bot thread is resolved (or in

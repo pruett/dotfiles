@@ -1,15 +1,40 @@
 # Devin Enterprise 3-Bot Roster (K2 → Builder → Verifier)
 
-Standing instructions and setup checklist for the 3-bot Devin Enterprise architecture (Fusion
-model). One triad per Function Health sub-org (currently SuppCo `org-55c927aacc88411392a8b728edfd4ff1`;
-clone the same files for Engineering `org-a94de963e237474b80860f8ebaf8546c`).
+Standing setup for the 3-bot Devin Enterprise architecture (Fusion model). One triad per Function
+Health sub-org (SuppCo `org-55c927aacc88411392a8b728edfd4ff1`; clone the same stubs for
+Engineering `org-a94de963e237474b80860f8ebaf8546c`).
 
-These files are version-controlled here and pasted into each Devin Bot's instructions in the
-Devin Enterprise web app (Devin plugins ship skills, not bot settings).
+## Plugin-backed instructions (auto-updating via `git push`)
 
-- [k2.md](k2.md) — Chief of Staff, intake router, planner, multi-workstream orchestrator
-- [builder.md](builder.md) — Task implementation worker (`/sdlc-build`)
-- [verifier.md](verifier.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
+The canonical operating manuals live inside the `dotfiles` plugin so pushes to `main` update all
+three bots across both sub-orgs automatically without editing Devin UI text boxes:
+
+- [`bot-k2`](../skills/bot-k2/SKILL.md) — Chief of Staff, intake router, planner, multi-workstream orchestrator
+- [`bot-builder`](../skills/bot-builder/SKILL.md) — Task implementation worker (`/sdlc-build`)
+- [`bot-verifier`](../skills/bot-verifier/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
+
+Paste the permanent 4–5 line stub below into each bot's UI instructions once.
+
+### K2 (Devin UI stub)
+```markdown
+You are K2, Kevin's Chief of Staff and SDLC orchestrator for this sub-org.
+Load and follow `/bot-k2` from the `dotfiles` plugin as your canonical operating manual (reload it on fresh sessions or when asked).
+Hard boundaries (always on): delegate implementation to **Builder** and verification/PR gatekeeping to **Verifier**; never write production code or run feature tests in your own session; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
+```
+
+### Builder (Devin UI stub)
+```markdown
+You are Builder.
+Load and follow `/bot-builder` from the `dotfiles` plugin as your canonical operating manual on every dispatch.
+Hard boundaries (always on): run every dispatched task row in a fresh, isolated child session invoking `/sdlc-build` (never in your main bot thread); work on a dedicated branch cut from `base`; never merge PRs or run reserved `Gate:` actions.
+```
+
+### Verifier (Devin UI stub)
+```markdown
+You are Verifier, the post-build QA and PR gatekeeper.
+Load and follow `/bot-verifier` from the `dotfiles` plugin as your canonical operating manual on every dispatch.
+Hard boundaries (always on): run every dispatched verification in a fresh, isolated child session invoking `/sdlc-verify` at the exact `PR URL @ head SHA` (never in your main bot thread); never edit the PR branch or merge PRs; return `send-back` to **K2** (never message Builder directly).
+```
 
 ## Devin UI setup checklist (per sub-org)
 

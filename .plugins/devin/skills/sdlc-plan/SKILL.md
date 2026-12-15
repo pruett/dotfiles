@@ -49,7 +49,8 @@ Take the steps in order. Meet each step's "done when" before you start the next.
    a repro you ran, a root cause and its other sites listed.
 
 3. Name things. Use the words the code and the repo's GLOSSARY.md use, one term per thing in
-   every section. Where the user's words and the code disagree, record a decision.
+   every section. Where the user's words and the code disagree, record a decision. When
+   introducing new domain terms or editing a glossary, follow the `domain-modeling` skill.
    Done when each term in Goal has one meaning.
 
 4. Write the acceptance items, the scope and the verify plan. Each item is one thing an observer
@@ -69,15 +70,17 @@ Take the steps in order. Meet each step's "done when" before you start the next.
 5. Shape and draw. Full plans only. Name the data the tasks share before you plan any task:
    the types, the table columns, the API contract. Write the call site first, with real data,
    then the types it needs. Sketch two shapes for the change, each drawn as if the requirement
-   had been there from the start, and choose the one where each piece of state has one owner.
-   What the chosen shape makes dead is deleted in the first slice. Record the shape you chose,
-   the one you rejected and one line of why under Decisions. Write the Design section as views of
-   the chosen shape (Design views, below): a code block with one line of text above it, a `diff`
-   block where the shape already exists, every name from the code or step 3, and the file each
-   view extends. Design is binding where tasks meet: contracts, shared types and the data
+   had been there from the start, and choose the one where each piece of state has one owner
+   (apply `codebase-design` for deep modules and `api-design` for boundary lenses; apply
+   `first-principles` when an apparent platform or library limit constrains an `architecture`
+   decision). What the chosen shape makes dead is deleted in the first slice. Record the shape you
+   chose, the one you rejected and one line of why under Decisions. Write the Design section as
+   views of the chosen shape (Design views, below): a code block with one line of text above it, a
+   `diff` block where the shape already exists, every name from the code or step 3, and the file
+   each view extends. Design is binding where tasks meet: contracts, shared types and the data
    model. Inside one task it is a suggestion the builder may change. A decision that is hard to
    reverse, would surprise a later reader and was a real trade-off becomes an ADR file in the
-   repo, written by the first slice that builds it.
+   repo (using `domain-modeling`'s `ADR-FORMAT.md`), written by the first slice that builds it.
    Done when every contract, shared type and table the tasks share is drawn, and every view is
    used by a task.
 

@@ -308,7 +308,115 @@ render_skill_file() {
   esac
 }
 
-# Render all template skills under .skills/<name>/ to local and devin targets.
+# Upstream vendor skills installed in home/.agents/skills/ (managed by
+# `dot skills add|update`) that are mirrored into .plugins/devin/skills/ by
+# `dot skills sync` so Devin Cloud sessions can invoke them as sibling skills.
+devin_shared_skills=(
+  api-design
+  benchmark-checklist
+  blast-radius
+  codebase-design
+  domain-modeling
+  first-principles
+  typescript-best-practices
+  unslop
+)
+
+# Devin-only plugin skills that intentionally live under .plugins/devin/skills/
+# without being linked back into home/.agents/skills/ (in addition to bot-*).
+devin_only_skills=(
+  no-comments
+)
+
+in_skill_list() {
+  local needle="$1" item
+  shift
+  for item in "$@"; do
+    [[ "$item" == "$needle" ]] && return 0
+  done
+  return 1
+}
+
+# Mirror curated vendor skills from home/.agents/skills/<name> into
+# .plugins/devin/skills/<name> so the Devin plugin is self-contained.
+# With --check, reports drift and exits 1 without modifying files.
+sync_devin_shared_skills() {
+  local check=false
+  [[ "${1:-}" == "--check" ]] && check=true
+
+  local src_root="$managed_home/.agents/skills"
+  local dest_root="$repo_root/.plugins/devin/skills"
+  local name src_dir dest_dir shared_tmp stage file rel out_file existing_file
+  local dirty=false rc=0
+
+  shared_tmp="$(mktemp -d)"
+
+  for name in ${devin_shared_skills[@]+"${devin_shared_skills[@]}"}; do
+    src_dir="$src_root/$name"
+    dest_dir="$dest_root/$name"
+    if [[ ! -d "$src_dir" ]]; then
+      warn "Shared Devin skill missing from $src_dir"
+      rm -rf "$shared_tmp"
+      return 1
+    fi
+
+    stage="$shared_tmp/$name"
+    mkdir -p "$stage"
+    while IFS= read -r file; do
+      [[ -n "$file" ]] || continue
+      rel="${file#"$src_dir"/}"
+      out_file="$stage/$rel"
+      mkdir -p "$(dirname "$out_file")"
+      cp -p "$file" "$out_file"
+    done < <(find "$src_dir" -type f ! -name '.DS_Store' | sort)
+
+    if [[ "$check" == true ]]; then
+      if [[ -L "$dest_dir" || ! -d "$dest_dir" ]]; then
+        printf '%s (devin-shared): missing or symlink\n' "$dest_dir"
+        dirty=true
+        continue
+      fi
+      if ! diff -ruN "$dest_dir" "$stage" >/dev/null 2>&1; then
+        printf '%s (devin-shared): out of date with %s\n' "$dest_dir" "$src_dir"
+        dirty=true
+      fi
+      continue
+    fi
+
+    mkdir -p "$dest_root"
+    [[ -L "$dest_dir" ]] && rm "$dest_dir"
+    mkdir -p "$dest_dir"
+
+    while IFS= read -r file; do
+      [[ -n "$file" ]] || continue
+      rel="${file#"$stage"/}"
+      out_file="$dest_dir/$rel"
+      mkdir -p "$(dirname "$out_file")"
+      if [[ ! -f "$out_file" ]] || ! cmp -s "$file" "$out_file"; then
+        cp -p "$file" "$out_file"
+        info "Synced devin shared skill: $name/$rel"
+      fi
+    done < <(find "$stage" -type f | sort)
+
+    while IFS= read -r existing_file; do
+      [[ -n "$existing_file" ]] || continue
+      rel="${existing_file#"$dest_dir"/}"
+      if [[ ! -f "$stage/$rel" ]]; then
+        rm "$existing_file"
+        info "Removed stale devin shared skill file: $name/$rel"
+      fi
+    done < <(find "$dest_dir" -type f | sort)
+  done
+
+  rm -rf "$shared_tmp"
+  if [[ "$check" == true && "$dirty" == true ]]; then
+    rc=1
+  fi
+  return "$rc"
+}
+
+# Render all template skills under .skills/<name>/ to local and devin targets,
+# and mirror devin_shared_skills into .plugins/devin/skills/.
 # With --check, reports drift and exits 1 without modifying files.
 sync_rendered_skills() {
   local check=false
@@ -390,6 +498,14 @@ sync_rendered_skills() {
     done
   done
 
+  if [[ "$check" == true ]]; then
+    if ! sync_devin_shared_skills --check; then
+      dirty=true
+    fi
+  else
+    sync_devin_shared_skills || return 1
+  fi
+
   if [[ "$check" == true && "$dirty" == true ]]; then
     rc=1
   fi
@@ -410,6 +526,9 @@ link_plugin_skills() {
     [[ -d "$source" && ! -L "$source" ]] || continue
     name="${source##*/}"
     [[ -d "$repo_root/.skills/$name" ]] && continue
+    [[ "$name" == bot-* ]] && continue
+    in_skill_list "$name" ${devin_shared_skills[@]+"${devin_shared_skills[@]}"} && continue
+    in_skill_list "$name" ${devin_only_skills[@]+"${devin_only_skills[@]}"} && continue
     plugin="${source%/skills/*}"
     plugin="${plugin##*/}"
     link="$agents_dir/$name"

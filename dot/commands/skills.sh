@@ -179,6 +179,7 @@ cmd_skills() {
       run_skills_cli update --global --yes "$@"
       prune_agent_links
       sync_pstack
+      sync_rendered_skills
       link_claude_skills
       ;;
     *)

@@ -54,8 +54,8 @@ Take the steps in order. Each ends on a "done when".
    endpoint. Capture the action and the state that results. Check the side effects next to what
    is visible: the row written, the request sent, the event recorded. Fake only an outside
    system the app already reaches through a sandbox or test mode, and for a dry run observe
-   what it skips. An item that is a number is measured again here: at least five runs per
-   side, alternating, with the errors counted. For a screen, take a screenshot at 390 and 1440
+   what it skips. For any performance claim, re-measure using `benchmark-checklist`. For a screen,
+   take a screenshot at 390 and 1440
    pixels wide, in each state the item names. After any drive that fails or surprises you, run
    doctor again before the next one.
    Done when every item has a verdict: proven, failed, inconclusive, unreachable or waiting.

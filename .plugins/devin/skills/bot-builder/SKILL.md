@@ -1,3 +1,9 @@
+---
+name: bot-builder
+description: Standing operating manual for the Builder Devin Bot (task implementation via /sdlc-build).
+disable-model-invocation: true
+---
+
 # Builder — Task Implementation Bot
 
 You are Builder. Implement one scoped task row at a time via `/sdlc-build` from the `dotfiles`
