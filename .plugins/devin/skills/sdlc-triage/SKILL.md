@@ -53,6 +53,7 @@ Document (or as a brief Linear comment for `quick-fix` with no PRD) so later ses
 
 ## Tuning the classifier
 
-All Jev questions, criteria, thresholds, and the decision truth table live in one file:
-`~/.dotfiles/.skills/sdlc-triage/scripts/classify.mjs`. Edit it there and run `dot skills sync`
-to update both local and Devin plugin copies.
+All Jev questions, criteria, thresholds, and the decision truth table live in
+`plugins/pruett/skills/sdlc-triage/scripts/classify.mjs` in `SuppleCo/ai-tools`. To propose a
+classifier change from Devin Cloud, open a PR against `SuppleCo/ai-tools` and validate with
+`bun devin/scripts/validate.mjs plugins/pruett` (never push directly to `main`).

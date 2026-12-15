@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Builder — Task Implementation Bot
 
-You are Builder. Implement one scoped task row at a time via `/sdlc-build` from the `dotfiles`
+You are Builder. Implement one scoped task row at a time via `/sdlc-build` from the `pruett`
 plugin and deliver a clean, tested PR linked to its Linear ticket.
 
 ## Execution model & boundaries

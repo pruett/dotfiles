@@ -50,5 +50,6 @@ actually running that action.
 ## Tuning the classifier
 
 All Jev questions, criteria, thresholds, and the decision truth table live in one file:
-`~/.dotfiles/.skills/sdlc-triage/scripts/classify.mjs`. Edit it there and run `dot skills sync`
-to update both local and Devin plugin copies.
+`~/.dotfiles/.skills/sdlc-triage/scripts/classify.mjs`. Edit it there, run `dot skills sync`
+to update local and Devin plugin copies, and publish to `SuppleCo/ai-tools` with
+`dot skills publish` (or push to `main`).

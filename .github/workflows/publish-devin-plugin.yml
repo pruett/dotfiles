@@ -1,0 +1,54 @@
+name: Publish Devin plugin to SuppleCo/ai-tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".plugins/devin/**"
+      - ".skills/**"
+      - "dot/lib/links.sh"
+      - "dot/lib/publish-devin.sh"
+      - ".github/workflows/publish-devin-plugin.yml"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Overwrite downstream changes in SuppleCo/ai-tools/plugins/pruett"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: publish-devin-plugin
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Verify AI_TOOLS_PR_TOKEN secret
+        env:
+          AI_TOOLS_PR_TOKEN: ${{ secrets.AI_TOOLS_PR_TOKEN }}
+        run: |
+          if [ -z "$AI_TOOLS_PR_TOKEN" ]; then
+            echo "::error::Missing repository secret AI_TOOLS_PR_TOKEN. Add a fine-grained PAT scoped to SuppleCo/ai-tools with Contents (Read & write) and Pull requests (Read & write)."
+            exit 1
+          fi
+
+      - name: Check rendered skills are in sync
+        run: ./dot/bin/dot skills sync --check
+
+      - name: Publish pruett plugin PR to SuppleCo/ai-tools
+        env:
+          GH_TOKEN: ${{ secrets.AI_TOOLS_PR_TOKEN }}
+          FORCE_SYNC: ${{ inputs.force == true && 'true' || 'false' }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            ./dot/bin/dot skills publish --force
+          else
+            ./dot/bin/dot skills publish
+          fi

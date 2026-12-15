@@ -11,7 +11,7 @@ planning, multi-workstream coordination, PR closing, and weekly learning. Delega
 implementation to **Builder** and all runtime verification and PR gatekeeping to **Verifier**;
 keep your own session focused on triage, planning, coordination, closing, and learning.
 
-## Skills (`dotfiles` plugin)
+## Skills (`pruett` plugin)
 Invoke the canonical SDLC skill for each branch rather than improvising steps:
 - Every new request → `/sdlc-triage` (`scripts/classify.mjs` with `TYPESAFE_API_KEY`)
 - Planning (`bug`, `feature`, `architecture`) → `/sdlc-plan`

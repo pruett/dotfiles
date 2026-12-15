@@ -29,10 +29,12 @@ Links and sync:
                        runs 'dot sync' on every exe.dev box (hc machine ls)
 
 Skills:
-  skills [list]        List agent skills with short descriptions
-  skills sync [--check] Render .skills/ templates to local and Devin plugin targets
-  skills add <source>  Add skills from a path, URL, or GitHub repository
-  skills update [...]  Update all lockfile-managed skills, or only the named ones
+  skills [list]           List agent skills with short descriptions
+  skills sync [--check]   Render .skills/ templates to local and Devin plugin targets
+  skills publish [...]    Publish .plugins/devin to SuppleCo/ai-tools (plugins/pruett) via PR
+  skills pull [--apply]   Inspect or backport Devin-authored PRs from SuppleCo/ai-tools
+  skills add <source>     Add skills from a path, URL, or GitHub repository
+  skills update [...]     Update all lockfile-managed skills, or only the named ones
 
   edit                 Open the dotfiles repo in $EDITOR
   help                 Show this help

@@ -67,3 +67,8 @@ Skills that differ between local harnesses and Devin Cloud keep their canonical 
 both `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/` by `dot skills sync` (and
 `dot link`). Identical skills bundled under `.plugins/<plugin>/skills/` without a `.skills/`
 template keep their real files there and are symlinked into `home/.agents/skills/`.
+
+`.plugins/devin/` is published to `SuppleCo/ai-tools` (`plugins/pruett/`, plugin name `pruett`)
+via `dot skills publish` and `.github/workflows/publish-devin-plugin.yml`, so Devin bots have PR
+write access without touching `pruett/dotfiles` or the org-wide `suppco` plugin in `devin/`. Use
+`dot skills pull` to inspect or backport Devin-authored PRs merged in `SuppleCo/ai-tools`.

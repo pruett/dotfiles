@@ -161,6 +161,14 @@ cmd_skills() {
       link_claude_skills
       return 0
       ;;
+    publish)
+      cmd_skills_publish "$@"
+      return $?
+      ;;
+    pull)
+      cmd_skills_pull "$@"
+      return $?
+      ;;
   esac
   link_plugin_skills
   case "$sub" in

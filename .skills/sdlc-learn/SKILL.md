@@ -73,10 +73,18 @@ Take the steps in order. Each ends on a "done when".
      skill. What the user supplied by hand gets read access, such as logs or a read-only
      token. A fact that took a long dig gets a cheap signal that is always on, such as a log
      line.
-   - Words, last, and only for a judgment call: a line in a phase skill template
-     (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via `dot skills sync`), another
-     skill, the repo's review standards or its AGENTS.md. Send a coding rule to review's
-     standards, since review reads a diff with room to spare and build does not.
+   - Words, last, and only for a judgment call:
+<!-- if:local -->
+     a line in a phase skill template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via
+     `dot skills sync`), another skill, the repo's review standards or its AGENTS.md.
+<!-- endif -->
+<!-- if:devin -->
+     a SuppCo knowledge skill in `SuppleCo/ai-tools` (`devin/skills/` via
+     `/suppco:contribute-knowledge`), a `pruett` plugin skill in `SuppleCo/ai-tools`
+     (`plugins/pruett/skills/<name>/` via PR), the repo's review standards, or its AGENTS.md.
+<!-- endif -->
+     Send a coding rule to review's standards, since review reads a diff with room to spare and
+     build does not.
    Also look for what to remove: a line in a phase skill that changes nothing, a rule whose
    miss can no longer happen, a costly tool call a pointer would replace.
    Done when each class has one fix and a line on why the level above it did not work.
@@ -89,6 +97,7 @@ Take the steps in order. Each ends on a "done when".
 5. Propose at most three, the most frequent classes first. For each: the miss and its two
    cases, the fix, its level, and the proof. Ask the user which to apply. Then stop.
 
+<!-- if:local -->
 6. On the user's yes: a code, type, check or test fix becomes a new request with the fix and
    its proof, as the line `/sdlc-plan <request>` for the user to run. A rule goes under
    `Learned` in the repo's AGENTS.md, with what enforces it or the word "judgment". A change
@@ -98,6 +107,27 @@ Take the steps in order. Each ends on a "done when".
    commit message. A verify skill that described the app wrongly is fixed in that skill. Add
    one dated line per fix to the PRD's Log, and log each rejected fix with the user's reason.
    Done when every approved fix is a request line or a saved change.
+<!-- endif -->
+<!-- if:devin -->
+6. On the user's yes:
+   - A code, type, check, or test fix becomes a follow-up Linear ticket (or `/sdlc-plan <request>`
+     entry) carrying the fix and its proof.
+   - A SuppCo-wide repo gotcha, setup step, test flow, or convention goes into `SuppleCo/ai-tools`
+     (`devin/skills/`) via PR using `/suppco:contribute-knowledge` (never push to `main`).
+   - A change to an SDLC skill or `bot-*` operating manual goes into `SuppleCo/ai-tools` under
+     `plugins/pruett/skills/<name>/` via PR (never push to `main`):
+     1. Clone or update `SuppleCo/ai-tools` on `main`, cut branch `devin/<YYYYMMDD>-<short-slug>`.
+     2. Edit `plugins/pruett/skills/<name>/SKILL.md` stating the behavior wanted, ending on a
+        "done when", and replacing a sentence where possible.
+     3. Validate with `bun devin/scripts/validate.mjs plugins/pruett` (or `node ...` if Bun is
+        unavailable) — must exit 0.
+     4. Open a PR against `main` citing the miss, its two cases, and whether the fix is a generic
+        upstream candidate for `pruett/dotfiles` or SuppCo-specific.
+   - A verify skill that described an app wrongly is fixed in that repo's verify skill via PR.
+   - Add one dated line per fix to the PRD Document's Log (and update `learnings/weekly-sweep.md`),
+     logging each rejected fix with the user's reason.
+   Done when every approved fix is a follow-up ticket or an open PR URL.
+<!-- endif -->
 
 ## Finishing
 

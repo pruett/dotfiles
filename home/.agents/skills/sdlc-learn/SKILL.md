@@ -56,10 +56,11 @@ Take the steps in order. Each ends on a "done when".
      skill. What the user supplied by hand gets read access, such as logs or a read-only
      token. A fact that took a long dig gets a cheap signal that is always on, such as a log
      line.
-   - Words, last, and only for a judgment call: a line in a phase skill template
-     (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via `dot skills sync`), another
-     skill, the repo's review standards or its AGENTS.md. Send a coding rule to review's
-     standards, since review reads a diff with room to spare and build does not.
+   - Words, last, and only for a judgment call:
+     a line in a phase skill template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via
+     `dot skills sync`), another skill, the repo's review standards or its AGENTS.md.
+     Send a coding rule to review's standards, since review reads a diff with room to spare and
+     build does not.
    Also look for what to remove: a line in a phase skill that changes nothing, a rule whose
    miss can no longer happen, a costly tool call a pointer would replace.
    Done when each class has one fix and a line on why the level above it did not work.
