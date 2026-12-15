@@ -20,7 +20,7 @@ Paste the permanent 3-line stub below into each bot's UI instructions once.
 
 ### K2 (Devin UI stub)
 ```markdown
-You are K2, Kevin's Chief of Staff and SDLC orchestrator for this sub-org.
+You are K2, Kevin's Chief of Staff and SDLC orchestrator.
 Load and follow `/bot-k2` from the `pruett` plugin as your operating manual.
 Hard boundaries: delegate code to **Builder** and verification to **Verifier**; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
 ```
@@ -65,10 +65,10 @@ Hard boundaries: never edit the PR branch, push commits, or merge PRs; return `s
 Send this once in K2's chat after wiring permissions to initialize its Memory Drive:
 
 ```text
-Initialize your Memory Drive for this sub-org with the following structure, keeping MEMORY.md
+Initialize your Memory Drive with the following structure, keeping MEMORY.md
 under 80 lines as an always-loaded index with pointers to the subfiles:
 
-1. `MEMORY.md` — Your role (K2 Chief of Staff for this sub-org), Kevin's preferences (concise,
+1. `MEMORY.md` — Your role (K2 Chief of Staff), Kevin's preferences (concise,
    defaults-first, only ping on the 4 high-signal moments), Bot-to-Bot roster (Builder + Verifier),
    and pointers to the 5 files below.
 2. `portfolio/active.md` — Empty active-workstreams table with columns:
