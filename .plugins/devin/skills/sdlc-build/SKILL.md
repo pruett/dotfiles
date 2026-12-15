@@ -166,10 +166,12 @@ Writing (PR body, commit messages, comments, your final report):
 
 ## Finishing
 
-Add one dated line to the Linear ticket's Log (skip for a brief): the task id, the PR link and
-head SHA, or why the build stopped. Always end your reply with:
+When run standalone (not dispatched by K2), add one dated line to the Linear ticket's Log (skip
+for a brief): the task id, PR link, head SHA, and verdict. When dispatched by K2, return these
+fields so K2 records the canonical phase Log line without racing parallel workers:
 - **Verdict:** `done` | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`
+- **Session:** `<child session URL>`
 - **Checks:** exact commands run and their result lines
 - **Summary:** 2 lines max (including any mid-build PRD updates, `Unsure` choices, or the
   blocking question + recommended default if `blocked`)

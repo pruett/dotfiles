@@ -38,7 +38,7 @@ from the Route table below manually while noting that Jev was unavailable.
 |---|---|---|
 | `answer` | `none` | Answer directly from primary sources; open no PR. |
 | `unclear` | `none` | Ask the user one concrete clarifying question (with your recommended default) before starting. |
-| `quick-fix` | `brief` | Skip full PRD. Write a 3-line brief (goal + acceptance items) and move straight to `/sdlc-build` → `/sdlc-verify` → `/sdlc-review`. |
+| `quick-fix` | `brief` | Skip full PRD. Write a 3-line brief (goal + acceptance items) and dispatch **Builder** (`/sdlc-build`) → **Verifier** (`/sdlc-verify`) → `/sdlc-review close`. |
 | `bug` | `short` or `full` | Run `/sdlc-plan` (repro-first: reproduce, find root cause, list other sites), publish the PRD, and move straight forward without blocking on human review. |
 | `feature` | `full` | Run `/sdlc-plan` (full PRD with Acceptance, Scope, Verify plan, Design views, vertical-slice `Tasks`), publish the PRD, and move straight into `/sdlc-swarm` without blocking on human review. |
 | `architecture` | `full` | Research and write `/sdlc-plan` comparing two shapes, contracts, and an ADR. Surface the irreversible trade-offs to the user before locking in the contract; proceed on reversible prep work if safe. |

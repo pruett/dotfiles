@@ -70,17 +70,19 @@ Take the steps in order. Each ends on a "done when".
      `~/.sdlc/prd/<slug>/prd.md`'s Log.
 <!-- endif -->
 <!-- if:devin -->
-   - **Build:** launch a fresh **Builder** session running `/sdlc-build` for the row using the
-     Child session handoff fields below. Wait for its PR URL and head SHA.
-   - **Verify & gate:** once a PR opens or updates, launch a fresh **Verifier** session running
-     `/sdlc-verify` (plus PR bot/CI triage against Cursor BugBot, Sentry Seer, Devin code
-     analysis, and CI checks) at that exact `PR URL @ head SHA`. Verifier posts `Verify's proof`
-     and a verdict (`done` = merge-ready, `send-back` = findings for Builder, or `blocked`).
-   - **Send-backs:** on a Verifier `send-back`, launch **Builder** again on the **same PR
+   - **Build:** dispatch **Builder** (running `/sdlc-build` in a fresh isolated child session)
+     using the Child session handoff fields below. Wait for its PR URL, head SHA, and session URL.
+   - **Verify & gate:** once a PR opens or updates, dispatch **Verifier** (running `/sdlc-verify`
+     + PR bot/CI triage against Cursor BugBot, Sentry Seer, Devin code analysis, and CI checks in
+     a fresh isolated child session) at that exact `PR URL @ head SHA`. Verifier posts
+     `Verify's proof` and returns a verdict (`done` = merge-ready, `send-back` = findings for
+     Builder, or `blocked`).
+   - **Send-backs:** on a Verifier `send-back`, re-dispatch **Builder** on the **same PR
      branch**, passing the PR URL, head SHA, and findings comment/review URL. If the same row
      fails or returns twice, pause that row, summarize what both attempts assumed, and escalate
      to the user.
-   - **Log:** after every session finishes, append one dated line to the Linear ticket's Log:
+   - **Log:** after every completed dispatch, record one dated line in the Linear ticket's Log
+     (avoiding duplicates):
      `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
 <!-- endif -->
    Done when every row in `Tasks` has a merge-ready verdict at its latest head SHA, or is paused
@@ -93,10 +95,18 @@ Take the steps in order. Each ends on a "done when".
    worker's recommended default. Record answers under `Decisions` and resume the waiting row.
    Done when no row is waiting on an unanswered escalation.
 
+<!-- if:local -->
 4. Close together. Once every row has an approved review at its latest head SHA and green
    checks, run `/sdlc-review close <slug>` (asks the user once with one line per PR, merges
    all PRs in `after` order, confirms default-branch checks pass, posts the closing report,
    and closes the ticket).
+<!-- endif -->
+<!-- if:devin -->
+4. Close together. Once every row has a Verifier `done` verdict at its latest head SHA and green
+   checks, run `/sdlc-review close <slug>` (asks the user once with one line per PR, merges
+   all PRs in `after` order, confirms default-branch checks pass, posts the closing report,
+   and closes the ticket).
+<!-- endif -->
    Done when every PR is merged and the closing report is recorded.
 
 5. Learn. If any send-backs, build failures, or escalations occurred, propose `/sdlc-learn
@@ -115,7 +125,7 @@ Pass these exact fields to every **Builder** or **Verifier** session:
 - **PR & head SHA:** `<PR URL> @ <head SHA>` *(required for Verifier and Builder send-backs)*
 - **Findings link:** `<PR comment or review URL>` *(required on send-backs)*
 - **Return format:** Verdict (`done` | `send-back` | `blocked`), `PR URL @ head SHA`,
-  proof/review URL (if posted), and a 2-line summary.
+  child `Session` URL, proof/review URL (if posted), and a 2-line summary.
 
 <!-- endif -->
 ## Finishing

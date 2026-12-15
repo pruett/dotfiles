@@ -23,12 +23,13 @@ Phases, in order: plan, build, verify, review, learn (you are here).
   under `~/.sdlc/prd/`.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD: the closed **Linear ticket** URL (its Log lists every phase's PRs, send-backs,
-  mid-build plan edits, settled questions, and closing report).
-- The misses: every send-back from verify and review, every escalated question, every failed
-  build, and every user correction across the Linear ticket, linked PRs, and child sessions.
-- Earlier fixes: the `Learned` section of each touched repo's AGENTS.md and earlier closed
-  tickets.
+- The PRD(s): a closed **Linear ticket** URL, or (for K2's weekly portfolio sweep) all Linear
+  tickets closed since the last sweep date in `learnings/weekly-sweep.md`. Each ticket's Log lists
+  every phase's PRs, send-backs, mid-build plan edits, settled questions, and closing report.
+- The misses: every send-back from Verifier, every escalated question, every failed build, and
+  every user correction across the Linear ticket(s), linked PRs, and child sessions.
+- Earlier fixes: the `Learned` section of each touched repo's AGENTS.md, earlier closed tickets,
+  and `learnings/weekly-sweep.md`.
 <!-- endif -->
 
 ## Learning

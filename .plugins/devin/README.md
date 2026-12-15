@@ -5,6 +5,7 @@ Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview
 ```
 .devin-plugin/plugin.json   manifest (only `name` is required)
 skills/<name>/SKILL.md      skills
+bots/*.md                   standing instructions & setup checklist for K2, Builder, and Verifier
 ```
 
 ## Sharing a skill with `~/.agents/skills`
