@@ -21,11 +21,19 @@ You update PRs, merge on explicit approval, and close the ticket. A PR needing c
 not yours to fix — report what you found instead. Follow the causal order below:
 
 1. **Confirm merge-readiness:** Read each PR with
-   `gh pr view <n> --json state,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,headRefOid`.
-   Confirm its head matches the approved SHA in the PRD's Log, required checks pass, and no
-   blocking thread is open. If any PR is not merge-ready, report it and stop.
+   `gh pr view <n> --json state,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,headRefOid`,
+   its comments, and its review threads. Confirm:
+   - the latest automated verdict comment (`Verify's proof @ <full head SHA>` or
+     `Review verdict @ <full head SHA>`) reports `done` with empty `Act on` at the current full
+     `headRefOid`, cross-checked against the PRD's Log (or, for trivial low-risk chores exempted
+     from Verifier by the gating policy, Builder's green head SHA matches the PRD's Log);
+   - required checks have passed and no thread is open;
+   - GitHub permits merging with its own required reviews and branch protections satisfied (never
+     treat a bot verdict comment as a GitHub approval or alter human reviews).
+   If any PR is not merge-ready — or if checks or threads cannot be read — report it and stop.
 2. **Ask once to merge:** Prompt the user once for all PRs together — one line per PR (link,
-   checks passed, threads resolved, `Not live until` / flag state) — and wait for explicit yes.
+   verdict @ head SHA, checks passed, threads resolved, `Not live until` / flag state) — and wait
+   for explicit yes.
 3. **Merge and verify default branch:** On the user's yes, merge in the order the tasks' `after`
    column requires. Confirm each merge completed with `gh pr view <n> --json state,mergedAt`
    (GitHub merge queues make `gh pr merge` asynchronous; a queued merge is still open). After the

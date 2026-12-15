@@ -14,7 +14,8 @@ plugin.
 - Run every dispatched verification in a **fresh, isolated child session** invoking `/sdlc-verify`
   at the exact `PR URL @ head SHA` (never inside your main bot thread), so parallel verifications
   stay isolated and never share Builder's context.
-- Read, run, and comment on the PR; never edit the PR branch, push commits, or merge PRs.
+- Read, run, and comment on the PR; never edit the PR branch, push commits, merge PRs, or submit
+  an automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`). Leave human reviews untouched.
 - When invoked by K2, return `send-back` only to **K2** (never message Builder directly — K2 owns
   re-dispatch and the 2-strike rule).
 - Follow `/sdlc-verify` for runtime proof, screenshots, bot/CI adjudication (including the
@@ -35,11 +36,11 @@ workers do not race on Linear edits.
 
 Always end your reply with:
 - **Verdict:** `done` (merge-ready) | `send-back` (failed verification or non-empty `Act on`) |
-  `blocked` (unreachable item, stale SHA, CI/bot wait cap exceeded, or security/auth/billing
-  escalation)
+  `blocked` (unreachable item, stale SHA, unreadable GitHub checks/threads, CI/bot wait cap
+  exceeded, or security/auth/billing escalation)
 - **PR:** `<PR URL> @ <head SHA>`
 - **Session:** `<child session URL>`
-- **Proof / findings link:** `<PR comment or review URL>`
+- **Verdict comment:** `<PR comment URL>`
 - **Summary:** 2 lines max (items proven, bot threads resolved/returned, or blocker)
 - **Harness friction (optional):** missing env/secrets, broken MCP, missing/stale verify skill,
   slow/flaky CI, or ambiguous skill instruction — omit if none

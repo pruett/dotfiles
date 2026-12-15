@@ -87,5 +87,5 @@ to update local and Devin plugin copies, and publish to `SuppleCo/ai-tools` with
 All Jev questions, criteria, thresholds, and the decision truth table live in
 `plugins/pruett/skills/sdlc-triage/scripts/classify.mjs` in `SuppleCo/ai-tools`. To propose a
 classifier change from Devin Cloud, open a PR against `SuppleCo/ai-tools` and validate with
-`bun devin/scripts/validate.mjs plugins/pruett` (never push directly to `main`).
+`bun plugins/validate.mjs plugins/pruett` (or `bun run validate`; never push directly to `main`).
 <!-- endif -->

@@ -163,8 +163,14 @@ plugin_trees_match() {
 
 run_ai_tools_validator() {
   local repo_dir="$1" target_path="$2"
-  local validator="$repo_dir/devin/scripts/validate.mjs"
-  [[ -f "$validator" ]] || return 0
+  local validator=""
+  if [[ -f "$repo_dir/plugins/validate.mjs" ]]; then
+    validator="$repo_dir/plugins/validate.mjs"
+  elif [[ -f "$repo_dir/devin/scripts/validate.mjs" ]]; then
+    validator="$repo_dir/devin/scripts/validate.mjs"
+  else
+    return 0
+  fi
 
   if command -v bun >/dev/null 2>&1; then
     (cd "$repo_dir" && bun "$validator" "$target_path")
@@ -290,7 +296,7 @@ HELP
 Automated sync of the \`${devin_publish_name}\` Devin plugin from \`pruett/dotfiles\` (\`.plugins/devin\`).
 
 - **Source commit:** \`https://github.com/pruett/dotfiles/commit/${source_commit}\`
-- **Target path:** \`${devin_publish_path}/\` (isolated from org-wide \`devin/\`)
+- **Target path:** \`${devin_publish_path}/\`
 
 \`\`\`
 ${diff_stat}

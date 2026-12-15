@@ -50,7 +50,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    policy above) in separate fresh sessions so verification never shares Builder's context.
 2. **Execute in dependency waves:** Re-read `Tasks` before each new wave so mid-build edits
    (updated `files`, split rows, or new follow-up rows) take effect automatically. A row is ready
-   when every id in `after` is approved (or merged, when the later row cuts from its changes).
+   when every id in `after` has a `done` verdict comment at its current full head SHA (or is
+   merged, when the later row cuts from its changes).
    Dispatch ready rows in parallel:
    - **Build:** dispatch **Builder** (`/sdlc-build` in a fresh isolated child session) using the
      Child session handoff fields below. Wait for its PR URL, head SHA, and session URL.
@@ -67,7 +68,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    irreversible ambiguity) bubble up. Let unblocked rows finish their wave, then batch waiting
    escalations into one concise message with each worker's recommended default. Record answers
    under `Decisions` and resume.
-4. **Close together:** Once every row is merge-ready at its latest head SHA with green checks,
+4. **Close together:** Once every row has a `done` verdict comment at its current full head SHA
+   (or green Builder checks where Verifier was skipped) with green checks and no open threads,
    run `/sdlc-review close <slug>`.
 5. **Learn:** If any send-backs, build failures, escalations, or harness friction occurred,
    propose `/sdlc-learn <slug>` (citing the PRs and Log).
@@ -83,9 +85,9 @@ Pass these exact fields to every **Builder** or **Verifier** session:
 - **Repo & base:** `<repo>` from `<base>`
 - **Budget / pacing:** `quick` | `thorough` *(plus session time limit when known)*
 - **PR & head SHA:** `<PR URL> @ <head SHA>` *(required for Verifier and Builder send-backs)*
-- **Findings link:** `<PR comment or review URL>` *(required on send-backs)*
+- **Findings link:** `<PR verdict comment URL>` *(required on send-backs)*
 - **Return format:** Verdict (`done` | `send-back` | `blocked`), `PR URL @ head SHA`,
-  child `Session` URL, proof/review URL (if posted), a 2-line summary, and optional
+  child `Session` URL, `Verdict comment` URL (if posted), a 2-line summary, and optional
   `Harness friction` (missing env/secrets, broken MCP, stale verify skill, slow/flaky CI, or
   ambiguous skill instruction).
 

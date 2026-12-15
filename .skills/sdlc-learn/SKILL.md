@@ -80,9 +80,8 @@ Take the steps in order. Each ends on a "done when".
      `dot skills sync`), another skill, the repo's review standards or its AGENTS.md.
 <!-- endif -->
 <!-- if:devin -->
-     a SuppCo knowledge skill in `SuppleCo/ai-tools` (`devin/skills/` via
-     `/suppco:contribute-knowledge`), a `pruett` plugin skill in `SuppleCo/ai-tools`
-     (`plugins/pruett/skills/<name>/` via PR), the repo's review standards, or its AGENTS.md.
+     a `pruett` plugin skill in `SuppleCo/ai-tools` (`plugins/pruett/skills/<name>/` via PR),
+     the repo's verify skill, its review standards, or its `AGENTS.md`.
 <!-- endif -->
      Send a coding rule to review's standards, since review reads a diff with room to spare and
      build does not.
@@ -113,18 +112,18 @@ Take the steps in order. Each ends on a "done when".
 6. On the user's yes:
    - A code, type, check, or test fix becomes a follow-up Linear ticket (or `/sdlc-plan <request>`
      entry) carrying the fix and its proof.
-   - A SuppCo-wide repo gotcha, setup step, test flow, or convention goes into `SuppleCo/ai-tools`
-     (`devin/skills/`) via PR using `/suppco:contribute-knowledge` (never push to `main`).
+   - A repo-specific convention, gotcha, setup step, or test/verify flow goes into that repo's
+     `AGENTS.md` (under `Learned`, with what enforces it or "judgment") or its verify skill via
+     PR (never push to `main`).
    - A change to an SDLC skill or `bot-*` operating manual goes into `SuppleCo/ai-tools` under
      `plugins/pruett/skills/<name>/` via PR (never push to `main`):
      1. Clone or update `SuppleCo/ai-tools` on `main`, cut branch `devin/<YYYYMMDD>-<short-slug>`.
      2. Edit `plugins/pruett/skills/<name>/SKILL.md` stating the behavior wanted and replacing a
         sentence where possible.
-     3. Validate with `bun devin/scripts/validate.mjs plugins/pruett` (or `node ...` if Bun is
-        unavailable) — must exit 0.
+     3. Validate with `bun plugins/validate.mjs plugins/pruett` (or `bun run validate`; `node
+        plugins/validate.mjs plugins/pruett` if Bun is unavailable) — must exit 0.
      4. Open a PR against `main` citing the miss, its two cases, and whether the fix is a generic
         upstream candidate for `pruett/dotfiles` or SuppCo-specific.
-   - A verify skill that described an app wrongly is fixed in that repo's verify skill via PR.
    - Add one dated line per fix to the PRD Document's Log, update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.

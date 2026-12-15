@@ -53,7 +53,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    `/sdlc-build <slug> <id>`.
 2. **Execute in dependency waves:** Re-read `Tasks` before each new wave so mid-build edits
    (updated `files`, split rows, or new follow-up rows) take effect automatically. A row is ready
-   when every id in `after` is approved (or merged, when the later row cuts from its changes).
+   when every id in `after` has a `done` verdict comment at its current full head SHA (or is
+   merged, when the later row cuts from its changes).
    Dispatch ready rows in parallel:
    - **Build:** spawn an isolated subagent in its own git worktree (`wt` or harness worktree
      mode) running `/sdlc-build <slug> <id>`. Pass `Budget / pacing` (`quick` or `thorough`).
@@ -72,7 +73,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    irreversible ambiguity) bubble up. Let unblocked rows finish their wave, then batch waiting
    escalations into one concise message with each worker's recommended default. Record answers
    under `Decisions` and resume.
-4. **Close together:** Once every row is merge-ready at its latest head SHA with green checks,
+4. **Close together:** Once every row has a `done` verdict comment at its current full head SHA
+   (or green Builder checks where Verifier was skipped) with green checks and no open threads,
    run `/sdlc-review close <slug>`.
 5. **Learn:** If any send-backs, build failures, escalations, or harness friction occurred,
    propose `/sdlc-learn <slug>` (citing the PRs and Log).

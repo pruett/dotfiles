@@ -60,5 +60,5 @@ template keep their real files there and are symlinked into `home/.agents/skills
 
 `.plugins/devin/` is published to `SuppleCo/ai-tools` (`plugins/pruett/`, plugin name `pruett`)
 via `dot skills publish` and `.github/workflows/publish-devin-plugin.yml`, so Devin bots have PR
-write access without touching `pruett/dotfiles` or the org-wide `suppco` plugin in `devin/`. Use
-`dot skills pull` to inspect or backport Devin-authored PRs merged in `SuppleCo/ai-tools`.
+write access without touching `pruett/dotfiles`. Use `dot skills pull` to inspect or backport
+Devin-authored PRs merged in `SuppleCo/ai-tools`.

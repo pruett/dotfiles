@@ -30,8 +30,7 @@ Two patterns:
 
 Devin Cloud in the `SuppleCo` org does not have write access to `pruett/dotfiles`, so this plugin
 is published to `SuppleCo/ai-tools` under `plugins/pruett/` (plugin name `pruett`), where Devin
-can open PRs back against it during `/sdlc-learn` without affecting the org-wide `suppco` plugin
-in `devin/`:
+can open PRs back against it during `/sdlc-learn`:
 
 ```bash
 dot skills sync                 # render .skills/ templates into home/.agents/skills/ and .plugins/devin/skills/

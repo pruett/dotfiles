@@ -8,9 +8,9 @@ disable-model-invocation: true
 # Review
 
 Read a verified change and its evidence, try to break it adversarially, and post one verdict
-(approve, or problems). Use this phase when an independent second-eye review is wanted (for
-example, high-risk diffs or a different model family than build); routine post-build gating is
-handled by `/sdlc-verify`.
+comment (`done`, `send-back`, or `blocked`). Use this phase when an independent second-eye review
+is wanted (for example, high-risk diffs or a different model family than build); routine
+post-build gating is handled by `/sdlc-verify`.
 
 Phases: plan, build, verify, review (you are here), learn.
 
@@ -24,8 +24,8 @@ read [`closing.md`](closing.md) beside this file and follow it in place of the r
 - The task: the row of the PRD's Tasks with the id the user names.
 - The PR: the one the PRD's Log names for this task, or the one the user gives. Check out its
   head SHA in a worktree (`wt`) when the checkout has other work in it.
-- Verify's proof: `~/.sdlc/prd/<slug>/proof/<task id>.md`, or the PR comment headed `Verify's
-  proof`. With neither, every requirement reads `no evidence`.
+- Verify's proof: `~/.sdlc/prd/<slug>/proof/<task id>.md`, or the PR comment headed
+  `Verify's proof @ <full head SHA>`. With neither, every requirement reads `no evidence`.
 
 You run code and comment; the builder makes the fixes. A review is strongest from a different
 model family than the builder's. When this session also built the change, say so in the first
@@ -71,16 +71,21 @@ The review is complete when every item below holds:
     `@ts-expect-error` suppressions.
   - **Faults:** Every new guard, retry, catch, or default handles a legitimate state; findings
     name where the fault began.
-- **Threads & checks reconciled:** Read `gh pr view <n> --json mergeable,mergeStateStatus,statusCheckRollup`
-  and all review threads. Treat human and bot comments as claims to verify: plausible bugs go
+- **Threads & checks reconciled:** Read `gh pr view <n> --json mergeable,mergeStateStatus,statusCheckRollup,headRefOid`
+  and all review threads. If GitHub review threads or CI state cannot be read, return `blocked`
+  (never `done`). Treat human and bot comments as claims to verify: plausible bugs go
   into `Act on` (quoting the thread), code-disproved claims get a one-sentence `file:line`
   disproof and are resolved, and uncertain security/auth/billing/data/migration calls go to the
   user. Read logs for red checks (rerun a suspected flake once; twice is real) and add real
   failures, base conflicts, or behind-base branches to `Act on`. Correct stale lines in the PR
   body and nothing more.
-- **Verdict posted as a PR review:**
-  - `Act on` (blocking): proven defects, untested requirements, missing evidence, unexplained
-    loosened assertions, open bug threads, and red checks — each with command and output.
+- **Verdict posted as a PR comment:** Post one PR comment headed `Review verdict @ <full head SHA>`
+  with the verdict (`done` | `send-back` | `blocked`) and three sections — never submit an
+  automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`), and leave human reviews
+  untouched:
+  - `Act on` (blocking, or `None`): proven defects, untested requirements, missing evidence,
+    unexplained loosened assertions, open bug threads, and red checks — each with command and
+    output.
   - `Consider`: shape findings and scope creep (blocking only where repo standards name the rule).
   - `Cleared`: what was checked and why it holds, safety fact first.
 
@@ -93,8 +98,9 @@ belong to the user.
 
 Add one dated line to `~/.sdlc/prd/<slug>/prd.md`'s Log (skip with no PRD): the task id, head
 SHA, and verdict (for a send-back, each `Act on` item in a few words). Then end with one of:
-- **Approve** (`Act on` empty): PR link and head SHA, and `/sdlc-review close <slug>` when every
-  task has its verdict.
+- **Done** (`Act on` empty): PR link, full head SHA, verdict comment URL, and
+  `/sdlc-review close <slug>` when every task has its `done` verdict.
 - **Send-back:** the `Act on` list with evidence, and `/sdlc-build <slug> <task id>` (or
   `/sdlc-build` with PR link and `Act on` list).
-- Why you could not review, or the question you are waiting on.
+- **Blocked:** why you could not review (including unreadable GitHub checks/threads), or the
+  question you are waiting on.

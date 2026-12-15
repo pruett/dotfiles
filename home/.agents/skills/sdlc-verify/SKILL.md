@@ -33,7 +33,8 @@ naming that row; `waiting` is not a failure, and verifying that row proves it la
 Produce trustworthy runtime evidence and adjudicate every CI check and review thread so the PR is
 unambiguously merge-ready (`done`), returned to build (`send-back`), or escalated (`blocked`).
 Preserve causal order: **check out the exact head SHA before running**, **prove behavior in the
-running app and record evidence**, and **adjudicate CI/threads before returning the verdict**.
+running app**, **adjudicate CI and review threads**, and **post one verdict comment at that exact
+head SHA**.
 
 Verification is complete when every item below holds:
 
@@ -60,17 +61,13 @@ Verification is complete when every item below holds:
     double failure. Run a failed `smoke` item on the base branch too so pre-existing failures are
     recorded as `fails on base`, not regressions. `inconclusive` is never a pass; `unreachable`
     names the concrete blocker (login, entitlement, outside system) and the route tried.
-- **Proof recorded:** Write one row per item (item, verdict, evidence pointer — screenshot, log
-  lines, query result; for failures, expected vs actual).
-  Save the rows to `~/.sdlc/prd/<slug>/proof/<task id>.md` with evidence files beside it, post
-  the rows as a PR comment headed `Verify's proof` with the exact head SHA, and stop any servers
-  you started.
 - **PR bots, CI checks, and requirements gated:** Because automated review bots (Devin code
   analysis, Sentry Seer, Cursor BugBot) already run static review, do not duplicate line-by-line
   lint; adjudicate their findings and verify requirement coverage:
   - Inspect `gh pr view <n> --json mergeable,mergeStateStatus,statusCheckRollup,headRefOid` and
     all review threads. If new commits pushed past `head SHA`, stop and return `blocked` noting
-    the stale SHA.
+    the stale SHA. If GitHub review threads or CI state cannot be read, return `blocked` (never
+    `done`).
   - **CI/bot wait cap:** If required checks or automated bot reviews for `head SHA` are still
     queued or in progress, wait up to **15 minutes** for them to finish. If they remain queued or
     stuck past 15 minutes, return `blocked` naming the pending checks instead of burning the
@@ -86,8 +83,14 @@ Verification is complete when every item below holds:
   - For high-risk diffs (auth, billing, data, migrations, or shared core modules), identify the
     single core safety fact the change depends on, trace past grep (downstream callers, DB/wire
     formats, flags, teardown/races), and prove it with a real run or script rather than a writeup.
-  - If `Act on` is non-empty, post a concise PR comment/review listing each blocking item with
-    its command/log evidence so build can fix them on the same PR branch.
+- **Proof & verdict comment posted:** Write one row per item (item, verdict, evidence pointer —
+  screenshot, log lines, query result; for failures, expected vs actual).
+  Save the rows to `~/.sdlc/prd/<slug>/proof/<task id>.md` with evidence files beside it, post
+  one PR comment headed `Verify's proof @ <full head SHA>` containing the proof rows, the
+  verdict (`done` | `send-back` | `blocked`), and the `Act on` list (each blocking item with
+  command/log evidence, or `None`), and stop any servers you started.
+  Never submit an automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`); leave human
+  reviews untouched.
 
 When the repo has no verify skill, or its verify skill describes the app wrongly, report that on
 its own line (and under `Harness friction` on Devin). A wrong skill and a broken app are
@@ -109,5 +112,6 @@ a few words). Then end with one of:
 - **Send-back** (failed/inconclusive verification or non-empty `Act on`): the blocking items with
   evidence, and the line that returns the work: `/sdlc-build <slug> <task id>` (or `/sdlc-build`
   with PR link and findings).
-- **Blocked:** the unreachable item, stale SHA, timed-out CI checks, or security/auth/billing
-  question for the user, naming what blocked it and the route tried.
+- **Blocked:** the unreachable item, stale SHA, unreadable GitHub checks/threads, timed-out CI
+  checks, or security/auth/billing question for the user, naming what blocked it and the route
+  tried.

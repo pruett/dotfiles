@@ -8,9 +8,9 @@ disable-model-invocation: true
 # Review
 
 Read a verified change and its evidence, try to break it adversarially, and post one verdict
-(approve, or problems). Use this phase when an independent second-eye review is wanted (for
-example, high-risk diffs or a different model family than build); routine post-build gating is
-handled by `/sdlc-verify`.
+comment (`done`, `send-back`, or `blocked`). Use this phase when an independent second-eye review
+is wanted (for example, high-risk diffs or a different model family than build); routine
+post-build gating is handled by `/sdlc-verify`.
 
 Phases: plan, build, verify, review (you are here), learn.
 
@@ -24,7 +24,7 @@ read [`closing.md`](closing.md) beside this file and follow it in place of the r
 - The task: the row id of the PRD's Tasks (e.g. `T1`).
 - The PR & head SHA: `<PR URL> @ <head SHA>` passed by the coordinator. Check out that exact
   commit SHA before reviewing.
-- Verify's proof: the PR comment headed `Verify's proof` at that head SHA. Without it, every
+- Verify's proof: the PR comment headed `Verify's proof @ <full head SHA>`. Without it, every
   requirement reads `no evidence`.
 
 You run code and comment; the builder makes the fixes. A review is strongest from a different
@@ -71,16 +71,21 @@ The review is complete when every item below holds:
     `@ts-expect-error` suppressions.
   - **Faults:** Every new guard, retry, catch, or default handles a legitimate state; findings
     name where the fault began.
-- **Threads & checks reconciled:** Read `gh pr view <n> --json mergeable,mergeStateStatus,statusCheckRollup`
-  and all review threads. Treat human and bot comments as claims to verify: plausible bugs go
+- **Threads & checks reconciled:** Read `gh pr view <n> --json mergeable,mergeStateStatus,statusCheckRollup,headRefOid`
+  and all review threads. If GitHub review threads or CI state cannot be read, return `blocked`
+  (never `done`). Treat human and bot comments as claims to verify: plausible bugs go
   into `Act on` (quoting the thread), code-disproved claims get a one-sentence `file:line`
   disproof and are resolved, and uncertain security/auth/billing/data/migration calls go to the
   user. Read logs for red checks (rerun a suspected flake once; twice is real) and add real
   failures, base conflicts, or behind-base branches to `Act on`. Correct stale lines in the PR
   body and nothing more.
-- **Verdict posted as a PR review:**
-  - `Act on` (blocking): proven defects, untested requirements, missing evidence, unexplained
-    loosened assertions, open bug threads, and red checks — each with command and output.
+- **Verdict posted as a PR comment:** Post one PR comment headed `Review verdict @ <full head SHA>`
+  with the verdict (`done` | `send-back` | `blocked`) and three sections — never submit an
+  automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`), and leave human reviews
+  untouched:
+  - `Act on` (blocking, or `None`): proven defects, untested requirements, missing evidence,
+    unexplained loosened assertions, open bug threads, and red checks — each with command and
+    output.
   - `Consider`: shape findings and scope creep (blocking only where repo standards name the rule).
   - `Cleared`: what was checked and why it holds, safety fact first.
 
@@ -93,7 +98,7 @@ belong to the user.
 
 Add one dated line to the PRD Document's Log: the task id, PR link, head SHA, and verdict.
 Always end your reply with:
-- **Verdict:** `done` (approved) | `send-back` (`Act on` non-empty) | `blocked`
+- **Verdict:** `done` (`Act on` empty) | `send-back` (`Act on` non-empty) | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`
-- **Review URL:** `<PR review URL>`
+- **Verdict comment:** `<PR comment URL>`
 - **Summary:** 2 lines max (listing `Act on` items if `send-back`)
