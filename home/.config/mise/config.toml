@@ -6,6 +6,8 @@ pnpm = "latest"
 # on PATH, so npm -g or brew bundle would install into a node you don't run.
 "npm:@earendil-works/pi-coding-agent" = "latest"
 "npm:agent-browser" = "latest"
+# executor@2.0.0-beta.92 verified against UsefulSoftwareCo/executor GitHub release (published by rhyssullivan without npm provenance).
+"npm:executor" = { version = "2.0.0-beta.92", trust_policy_excludes = ["executor@2.0.0-beta.92"] }
 "npm:portless" = "latest"
 "npm:vercel" = "latest"
 ruby = "3.4"
