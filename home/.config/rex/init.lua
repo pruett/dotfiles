@@ -4,6 +4,10 @@
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>f", "session.switch")
 rex.bind("ctrl+a>\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+a>|", "pane.split", { direction = "right" }) -- vertical split
+rex.bind("ctrl+a>-", "pane.split", { direction = "down" }) -- horizontal split
+rex.bind("ctrl+a>n", "client.tab.new")
+rex.bind("ctrl+a>shift+n", "session.new")
 rex.bind("ctrl+h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+k", "pane.focus", { direction = "up" })
@@ -13,5 +17,6 @@ rex.bind("ctrl+shift+j", "pane.resize", { direction = "down" })
 rex.bind("ctrl+shift+k", "pane.resize", { direction = "up" })
 rex.bind("ctrl+shift+l", "pane.resize", { direction = "right" })
 
--- Agent Board: "Send Request…" and "Blocked Tasks…" in the command palette.
-dofile(os.getenv("HOME") .. "/Projects/personal/agent-board/rex/init.lua").setup()
+-- Rex sends Ctrl-[ as ESC[91;5u; zsh vi-mode reads that as Esc + "u" (undo).
+-- Send a plain Esc instead, like other terminals.
+rex.bind("ctrl+[BracketLeft]", "pane.send_key", { key = "escape" })
