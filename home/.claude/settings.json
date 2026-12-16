@@ -14,8 +14,7 @@
       "~/.dotfiles"
     ]
   },
-  "model": "fable",
-  "effortLevel": "high",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -82,6 +81,7 @@
     "enabled": false
   },
   "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
