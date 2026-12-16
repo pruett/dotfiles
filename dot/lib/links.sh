@@ -8,7 +8,6 @@
 # in the repo.
 folded_dirs=(
   .agents/skills
-  .config/agent-board
   .config/zsh
 )
 

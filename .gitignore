@@ -10,7 +10,6 @@ home/.config/zsh/local/*
 !home/.config/zsh/local/example.zsh.sample
 
 home/.config/cloudflared/token.local
-home/.config/agent-board/.env
 
 artifacts/
 

@@ -1,8 +1,7 @@
-// my-spaces: Herdr's `spaces` (mod.clone, 0.1.14) plus the fleet and agent-board as trees.
-// The space running the Captain (fleet.role=captain) or the orchestrator (agent-board.role=orchestrator)
-// is a root; a lead's space nests under it; spaces whose agents are a project's workers nest under
-// that project's lead. A line follows each tree. Labels come from `fleet`, and from agent-board's
-// Herdr host, when they start each agent.
+// my-spaces: Herdr's `spaces` (mod.clone, 0.1.14) plus the fleet as a tree.
+// The space running the Captain (fleet.role=captain) is a root; a lead's space nests under it;
+// spaces whose agents are a project's workers nest under that project's lead. A line follows the
+// tree. Labels come from `fleet` when it starts each agent.
 //
 // Workspace spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
@@ -34,11 +33,9 @@ function place(s, ps) {
 const rowHeight = ({ tree }) => (tree ? 28 : 30);
 const NEST = 16; // px of indent per fleet level
 
-// The org trees this list draws: fleet (labels from `fleet`) and agent-board (labels from its
-// Herdr host). Each has a root role (HQ), a lead role and worker roles.
+// The org trees this list draws: fleet (labels from `fleet`). Each has a root role (HQ), a lead role and worker roles.
 const ORGS = [
   { key: "fleet", role: "fleet.role", project: "fleet.project", root: "captain", lead: "lead" },
-  { key: "agent-board", role: "agent-board.role", project: "agent-board.project", root: "orchestrator", lead: "lead" },
 ];
 
 // Each org space's parent space id: HQ for a lead's space, the lead's space for a project's
@@ -339,7 +336,7 @@ export default class Spaces extends View {
   }
 
   // Reorders `out` in place so each org space follows its parent, deeper by one level, with each
-  // org's tree first (fleet, then agent-board) and its rows marked `org` with the org's key (a line
+  // org's tree first (fleet) and its rows marked `org` with the org's key (a line
   // follows each tree). A space moves with its worktree rows (the tree rows right after it).
   nestCos(out, sp) {
     const { parent, roots } = cosParents(sp);
@@ -371,7 +368,7 @@ export default class Spaces extends View {
   grouped(t, collapsed) {
     const rows = this.ordered();
     const one = (r) => (collapsed ? this.compact(r, t) : this.row(r, t));
-    // A line after each org's tree (fleet, agent-board), between it and what follows.
+    // A line after each org's tree (fleet), between it and what follows.
     const line = (id) => div().id(`org-line-${id}`).flex_none().h(1).my(5).mx(collapsed ? 6 : 8).bg(t.border);
     const draw = (r, i, list) => [one(r), ...(r.org && list[i + 1] && list[i + 1].org !== r.org ? [line(r.w.id)] : [])];
     const remote = [...new Set([...rows.map(r => r.w.machine).filter(Boolean), ...this.machines.map(m => m.name), ...Object.keys(this.reconnecting)])].sort();
