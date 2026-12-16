@@ -10,3 +10,4 @@
 # Pointers
 
 - Skills are authored in `~/.dotfiles/home/.agents/skills/<name>/SKILL.md` (see `~/.dotfiles/home/.agents/README.md`); for generated `sdlc-*` skills, edit `~/.dotfiles/.skills/<name>/SKILL.md` and run `dot skills sync`. After adding or renaming a skill, run `dot link`. Commit a SKILL.md before rewriting it.
+- Agent Plane lives on the `executor` MCP server (`tools.memory.*`, `tools.relay.*`, and auth-once apps; source in `~/Projects/personal/agent-plane`). Use handle `claude-local` (`<nickname>-<platform>`, alongside `ava-grok` and `k2-devin`), and read the `memory` / `relay` skills via `executor` before writing memories or dispatching tasks.

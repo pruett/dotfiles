@@ -22,6 +22,9 @@ conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = false
 migratedFollowUpQueueToSteer = false
 
+[mcp_servers.executor]
+url = "https://mcp.executor.sh/mcp"
+
 [mcp_servers.suppco_admin]
 url = "https://api.supp.co/admin/mcp"
 scopes = ["mcp", "openid", "profile", "email", "offline_access"]
