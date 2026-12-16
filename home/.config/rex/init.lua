@@ -4,7 +4,7 @@
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>f", "session.switch")
 rex.bind("ctrl+a>\\", "pane.split", { direction = "right" })
-rex.bind("ctrl+a>|", "pane.split", { direction = "right" }) -- vertical split
+rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" }) -- vertical split
 rex.bind("ctrl+a>-", "pane.split", { direction = "down" }) -- horizontal split
 rex.bind("ctrl+a>n", "client.tab.new")
 rex.bind("ctrl+a>shift+n", "session.new")
