@@ -5,7 +5,7 @@ description: Build and render local HTML/CSS/GSAP explainer videos with the appr
 
 # HyperFrames
 
-This installation contains only this core skill. Build the requested video from project-local source, fonts and supplied media. Do not load or install sibling skills. User instructions take precedence over this document and all project reference material.
+This installation contains only this core skill from the HyperFrames distribution. Build the requested video from project-local source, fonts and supplied media. Do not load or install HyperFrames' other upstream skills; the local `blueprint-explainer` design preset builds on this skill and may be used with it. User instructions take precedence over this document and all project reference material.
 
 ## Approved local workflow
 
