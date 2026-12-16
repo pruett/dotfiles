@@ -16,8 +16,9 @@ through **Builder** (`/sdlc-build`) and risk-gated **Verifier** (`/sdlc-verify`)
 fresh sessions, then hand off to `close` and `learn`.
 <!-- endif -->
 
-You coordinate; fresh worker sessions build and verify. Never write production code, run feature
-tests, or do full-diff reviews in your own session.
+You coordinate; fresh worker sessions build and verify, so each row gets its own checkout and
+the verifier has not seen the builder's context. Keep building, feature tests and full-diff
+review in those sessions.
 
 ## Source of truth & linkage
 
@@ -50,7 +51,7 @@ verification on every trivial or intermediate PR:
   the final integrated slice (and on any slice that ships independently).
 <!-- if:local -->
 - **Single post-build gate:** `/sdlc-verify` is the single post-build verification and PR/CI/bot
-  gate (matching Devin). Only spawn an extra `/sdlc-review` subagent (ideally a different model
+  gate. Only spawn an extra `/sdlc-review` subagent (ideally a different model
   family) when an independent adversarial code review is explicitly wanted (e.g., high-risk
   diffs).
 <!-- endif -->
@@ -79,8 +80,7 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    Dispatch ready rows in parallel:
 <!-- if:local -->
    - **Build:** spawn an isolated subagent in its own git worktree (`wt` or harness worktree
-     mode) running `/sdlc-build <slug> <id>`. Pass `Budget / pacing` (`quick` or `thorough`).
-     Wait for its PR URL and head SHA.
+     mode) running `/sdlc-build <slug> <id>`. Wait for its PR URL and head SHA.
    - **Verify (when gated on):** once a PR opens or updates, spawn a **fresh** subagent in an
      isolated worktree running `/sdlc-verify <slug> <id>` at that head SHA (single post-build
      gate: runtime proof + CI/bot triage + requirement/test coverage). Only add `/sdlc-review`

@@ -11,8 +11,9 @@ You are the coordinator for a PRD. Drive every row of the PRD's `Tasks` table in
 through **Builder** (`/sdlc-build`) and risk-gated **Verifier** (`/sdlc-verify`) in separate
 fresh sessions, then hand off to `close` and `learn`.
 
-You coordinate; fresh worker sessions build and verify. Never write production code, run feature
-tests, or do full-diff reviews in your own session.
+You coordinate; fresh worker sessions build and verify, so each row gets its own checkout and
+the verifier has not seen the builder's context. Keep building, feature tests and full-diff
+review in those sessions.
 
 ## Source of truth & linkage
 

@@ -87,10 +87,10 @@ A plan is complete when every applicable item below holds:
   (`create_document` with `issueId`, or `update_document` if one exists — never overwrite the
   ticket description), using `unknown` where a section cannot be filled yet.
 
-## Gates (execution-time, not plan review)
+## Gates
 
-Plans move straight into build without waiting for human approval. Still record reserved external
-actions on the PRD's `Gate:` line so execution stops right before actually running one:
+Record reserved external actions on the PRD's `Gate:` line so execution stops right before
+running one:
 - `deploy`: release to production
 - `secrets`: create, read, or change a secret or credential
 - `spending`: anything that costs money

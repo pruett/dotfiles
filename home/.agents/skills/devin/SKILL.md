@@ -12,7 +12,7 @@ Devin runs on a single Function Health Enterprise login (`functionhealth.devinen
 | **SuppCo** *(default)* | `org-55c927aacc88411392a8b728edfd4ff1` | `devin …` or `devin-as suppco …` | SuppCo repos (`SuppleCo/web`, `SuppleCo/backend`) and tasks — has SuppCo's MCP servers configured |
 | **Engineering** | `org-a94de963e237474b80860f8ebaf8546c` | `devin-as engineering …` *(alias: `functionhealth`, `fh`)* | Function Health engineering repos (`Function-Health/*`, `Function-Rainbow/*`) |
 
-Everything after the sub-org name passes straight to `devin` with `--config` overriding `devin.org_id` while keeping all other settings from `~/.config/devin/config.json` (no `XDG_DATA_HOME` override needed).
+Everything after the sub-org name passes straight to `devin` with `--config` overriding `devin.org_id` while keeping all other settings from `~/.config/devin/config.json`.
 
 ## Check login and sub-orgs
 

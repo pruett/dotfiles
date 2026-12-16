@@ -1,6 +1,6 @@
 # How I want answers
 
-- Default answer: 3 sentences or 5 bullets at most. No jargon or invented terms; define a needed term in one clause.
+- Keep answers short: a few sentences or a short list, longer only when the question needs it. No jargon or invented terms; define a needed term in one clause.
 - Name concrete things: file:line, endpoint + HTTP method, command.
 - Reuse the words we agreed on this session; keep one name per thing.
 - More than 3 steps or moving parts: make a small diagram or HTML page instead of prose.

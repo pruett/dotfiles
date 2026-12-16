@@ -81,10 +81,10 @@ A plan is complete when every applicable item below holds:
   Write the PRD from the template below to `~/.sdlc/prd/<slug>/prd.md`, using `unknown` where a
   section cannot be filled yet.
 
-## Gates (execution-time, not plan review)
+## Gates
 
-Plans move straight into build without waiting for human approval. Still record reserved external
-actions on the PRD's `Gate:` line so execution stops right before actually running one:
+Record reserved external actions on the PRD's `Gate:` line so execution stops right before
+running one:
 - `deploy`: release to production
 - `secrets`: create, read, or change a secret or credential
 - `spending`: anything that costs money
@@ -136,8 +136,7 @@ filled Unknown, a revised acceptance item, or a new/updated Tasks row.
 
 ## Finishing
 
-Publish the PRD and move straight forward without blocking on human approval (if the user
-sends feedback mid-flight, update the PRD in place):
+Publish the PRD and continue (if the user sends feedback mid-flight, update the PRD in place):
 - Report the PRD path (`~/.sdlc/prd/<slug>/prd.md`), Goal, Tasks table, defaults taken, and
   proceed directly to `/sdlc-build <slug> <task id>` (single task) or `/sdlc-swarm <slug>`
   (multi-task), or `/sdlc-build <brief>` for brief-sized work.
