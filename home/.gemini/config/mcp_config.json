@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "executor": {
+      "url": "https://mcp.executor.sh/mcp?tool_mode=optimized"
+    }
+  }
+}
