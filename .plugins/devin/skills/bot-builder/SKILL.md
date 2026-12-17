@@ -1,7 +1,6 @@
 ---
 name: bot-builder
 description: Standing operating manual for the Builder Devin Bot (task implementation via /sdlc-build).
-disable-model-invocation: true
 ---
 
 # Builder — Task Implementation Bot
@@ -17,6 +16,11 @@ deliver a clean, tested PR linked to its Linear ticket.
   branch). Never push to the default branch or merge PRs.
 - Follow `/sdlc-build` for implementation standards, mid-build Linear PRD edits, send-backs and
   2-strike stops, read-only DB queries, `Gate:` stops, and PR body format.
+- **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
+  for non-obvious repo quirks and read-only inspection tools (e.g. `tools.heroku.logs.recent`,
+  `apps.info`). **Never call `tools.relay.*`** (K2 owns relay orchestration and callbacks), leave
+  `tools.memory.upsert` to K2, and never run mutating Executor ops (`tools.heroku.config.set`,
+  `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
 
 ## Inputs
 - **From K2:** Linear ticket URL + attached PRD Document URL/id (or 3-line brief for `quick-fix`),

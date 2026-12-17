@@ -19,8 +19,9 @@ Phases: plan, build, verify, review, learn (you are here).
   closing report.
 - The misses: every send-back from verify and review, every question a builder asked, every
   failed build, and every correction the user made, in the Log, the PRs and the sessions.
-- Earlier fixes: the `Learned` section of the repo's AGENTS.md, and the Log of each other PRD
-  under `~/.sdlc/prd/`.
+- Earlier fixes: the `Learned` section of the repo's AGENTS.md, `tools.memory.search` (via
+  `executor` MCP) for cross-plane repo/org notes, and the Log of each other PRD under
+  `~/.sdlc/prd/`.
 
 ## Learning
 
@@ -52,10 +53,11 @@ Take the steps in order. Each ends on a "done when".
      commands and CI first: a check that exists and runs in neither CI nor a hook is the fix,
      and a repo with neither is a class of its own.
    - A test. One that fails when the behavior breaks.
-   - Access. What an agent had to dig for gets a pointer in AGENTS.md or the repo's verify
-     skill. What the user supplied by hand gets read access, such as logs or a read-only
-     token. A fact that took a long dig gets a cheap signal that is always on, such as a log
-     line.
+   - Access. What an agent had to dig for gets a pointer in AGENTS.md, the repo's verify skill,
+     or cross-plane `tools.memory.*` (for org conventions, routing, or non-obvious repo quirks
+     needed across `ava-grok`, `k2-devin`, and local harnesses). What the user supplied by hand
+     gets read access, such as logs or a read-only token. A fact that took a long dig gets a cheap
+     signal that is always on, such as a log line.
    - Words, last, and only for a judgment call:
      a line in a phase skill template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via
      `dot skills sync`), another skill, the repo's review standards or its AGENTS.md.
@@ -79,8 +81,11 @@ Take the steps in order. Each ends on a "done when".
    to a phase skill is an edit to its canonical template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`)
    that states the behavior wanted, ends on a "done when" and replaces a sentence where it can,
    synced via `dot skills sync` and committed in `~/.dotfiles` with the miss it fixes in the
-   commit message. A verify skill that described the app wrongly is fixed in that skill. Add
-   one dated line per fix to the PRD's Log, and log each rejected fix with the user's reason.
+   commit message. A verify skill that described the app wrongly is fixed in that skill. A durable
+   cross-plane org/repo fact goes into `tools.memory.*` via `tools.memory.verify` →
+   `tools.memory.upsert` (reading the `memory` skill via `executor` first, tagging `authorAgent`
+   with your `<nickname>-<platform>` handle such as `claude-local`). Add one dated line per fix to
+   the PRD's Log, and log each rejected fix with the user's reason.
    Done when every approved fix is a request line or a saved change.
 
 ## Finishing

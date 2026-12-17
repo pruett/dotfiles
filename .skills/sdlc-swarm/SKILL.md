@@ -1,7 +1,9 @@
 ---
 name: sdlc-swarm
 description: Run a PRD's Tasks table in parallel waves through build, risk-gated verify, close, and learn without waiting for plan review. Type /sdlc-swarm <slug>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Swarm

@@ -1,7 +1,9 @@
 ---
 name: sdlc-triage
 description: Classify an incoming request or Linear ticket with TypeSafe Jev and pick an SDLC track. Type /sdlc-triage <request>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Triage

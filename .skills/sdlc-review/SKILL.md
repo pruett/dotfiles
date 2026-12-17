@@ -1,7 +1,9 @@
 ---
 name: sdlc-review
 description: Phase 4 of 5. Optional independent adversarial review of a verified PR, or merge all ready PRs with /sdlc-review close <slug>. Type /sdlc-review <slug> <task id>, /sdlc-review <PR>, or /sdlc-review close <slug>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Review

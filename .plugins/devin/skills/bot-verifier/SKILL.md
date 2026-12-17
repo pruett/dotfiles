@@ -1,7 +1,6 @@
 ---
 name: bot-verifier
 description: Standing operating manual for the Verifier Devin Bot (post-build QA & PR gatekeeper via /sdlc-verify).
-disable-model-invocation: true
 ---
 
 # Verifier — Post-Build QA & PR Gatekeeper Bot
@@ -24,6 +23,12 @@ plugin.
 - Follow `/sdlc-verify` for runtime proof, screenshots, bot/CI adjudication (including the
   15-minute wait cap on queued/stuck CI or bot checks), requirement/test checks, read-only DB
   queries, and stale-SHA handling.
+- **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
+  for known verify quirks or CI flakes and read-only inspection tools (e.g.
+  `tools.heroku.logs.recent`, `apps.info`) to gather runtime evidence. **Never call
+  `tools.relay.*`** (K2 owns relay orchestration and callbacks), leave `tools.memory.upsert` to K2,
+  and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
+  `dynos.restart`/`scale` — reserved `Gate:` actions).
 
 ## Inputs
 - **From K2:** Linear ticket URL + attached PRD Document URL/id (or 3-line brief), task row id

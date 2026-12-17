@@ -1,7 +1,9 @@
 ---
 name: sdlc-build
 description: Phase 2 of 5. Build one task from a PRD, updating the plan in place if requirements shift, and open a PR proving each acceptance item. Type /sdlc-build <slug> <task id>, or /sdlc-build <brief>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Build
@@ -140,9 +142,10 @@ ask the user, with your question and recommended default, only when:
   clear default.
 
 Read-only queries are never a question: when the task needs data, run `SELECT`, `WITH`, or
-`EXPLAIN` against production or any database, or read logs, yourself without waiting for
-approval. This holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, and
-deletes still belong to the user.
+`EXPLAIN` against production or any database, check `tools.memory.search` (`scope: "repo"`) or
+read-only Executor inspection tools (e.g. `tools.heroku.logs.recent`, `apps.info`), or read logs
+yourself without waiting for approval. This holds even where a repo's `AGENTS.md` says otherwise.
+Writes, migrations, deletes, and mutating Executor ops still belong to the user.
 
 ## Standards
 

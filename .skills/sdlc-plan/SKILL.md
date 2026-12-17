@@ -1,7 +1,9 @@
 ---
 name: sdlc-plan
 description: Phase 1 of 5. Turn a request into a PRD with a task plan and move straight into execution. Type /sdlc-plan <request>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Plan
@@ -48,8 +50,11 @@ A plan is complete when every applicable item below holds:
   - `full`: anything else.
 - **Primary-source research:** Every touched system (screen, endpoint, job, table, flag, event)
   is listed with `file:line` or URL citations from code, schema, recent commits/PRs, or vendor
-  docs. Read fields in full, never a cut-off preview. Read-only production queries (`SELECT`,
-  `WITH`, `EXPLAIN`) need no approval — run them when code alone does not explain observed data.
+  docs. Read fields in full, never a cut-off preview. When `executor` MCP is connected, check
+  `tools.memory.search` (`scope: "repo"` / `"work"`) for non-obvious repo quirks, prior decisions,
+  and org conventions. Read-only production queries (`SELECT`, `WITH`, `EXPLAIN`) and read-only
+  Executor inspection tools (e.g. `tools.heroku.logs.recent`, `apps.info`) need no approval — run
+  them when code alone does not explain observed data.
   For a **bug**, reproduce it first, cite the repro command and first faulty `file:line` in
   Research notes, and list every sibling site with the same fault (each becomes scope or a scope
   exclusion).
@@ -109,7 +114,9 @@ running one:
 - `prod-write`: write to a production database or system
 
 Write `Gate: none` when the work takes no reserved action, else list them (e.g.
-`Gate: deploy, prod-write`). Read-only production queries are not `prod-write`.
+`Gate: deploy, prod-write`). Read-only production queries and read-only Executor inspection tools
+are not `prod-write`; mutating Executor ops (e.g. `tools.heroku.config.set`, `releases.rollback`,
+`dynos.restart`/`scale`) count as reserved `Gate:` actions.
 
 ## Design views
 

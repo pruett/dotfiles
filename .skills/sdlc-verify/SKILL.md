@@ -1,7 +1,9 @@
 ---
 name: sdlc-verify
 description: Phase 3 of 5. Prove in the running app that a built PR works, adjudicate CI and PR bots, and return a merge-readiness verdict. Type /sdlc-verify <slug> <task id>, or /sdlc-verify <PR>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Verify
@@ -117,9 +119,11 @@ its own line (and under `Harness friction` on Devin). A wrong skill and a broken
 different findings.
 
 Read-only queries are never a question: when verification needs data, run `SELECT`, `WITH`, or
-`EXPLAIN` against production or any database, or read logs, yourself without waiting for
-approval. This holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, and
-deletes still belong to the user.
+`EXPLAIN` against production or any database, check `tools.memory.search` (`scope: "repo"`) for
+known verify quirks/CI flakes or read-only Executor inspection tools (e.g.
+`tools.heroku.logs.recent`, `apps.info`), or read logs yourself without waiting for approval. This
+holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, deletes, and mutating
+Executor ops still belong to the user.
 
 ## Finishing
 

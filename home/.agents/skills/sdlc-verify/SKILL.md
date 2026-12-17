@@ -97,9 +97,11 @@ its own line (and under `Harness friction` on Devin). A wrong skill and a broken
 different findings.
 
 Read-only queries are never a question: when verification needs data, run `SELECT`, `WITH`, or
-`EXPLAIN` against production or any database, or read logs, yourself without waiting for
-approval. This holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, and
-deletes still belong to the user.
+`EXPLAIN` against production or any database, check `tools.memory.search` (`scope: "repo"`) for
+known verify quirks/CI flakes or read-only Executor inspection tools (e.g.
+`tools.heroku.logs.recent`, `apps.info`), or read logs yourself without waiting for approval. This
+holds even where a repo's `AGENTS.md` says otherwise. Writes, migrations, deletes, and mutating
+Executor ops still belong to the user.
 
 ## Finishing
 

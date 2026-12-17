@@ -1,7 +1,9 @@
 ---
 name: sdlc-learn
 description: Phase 5 of 5. Turn what went wrong in closed work into at most three lasting fixes, each shown catching a past miss. Type /sdlc-learn <slug>.
+<!-- if:local -->
 disable-model-invocation: true
+<!-- endif -->
 ---
 
 # Learn
@@ -19,8 +21,9 @@ Phases: plan, build, verify, review, learn (you are here).
   closing report.
 - The misses: every send-back from verify and review, every question a builder asked, every
   failed build, and every correction the user made, in the Log, the PRs and the sessions.
-- Earlier fixes: the `Learned` section of the repo's AGENTS.md, and the Log of each other PRD
-  under `~/.sdlc/prd/`.
+- Earlier fixes: the `Learned` section of the repo's AGENTS.md, `tools.memory.search` (via
+  `executor` MCP) for cross-plane repo/org notes, and the Log of each other PRD under
+  `~/.sdlc/prd/`.
 <!-- endif -->
 <!-- if:devin -->
 - The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for K2's weekly
@@ -31,7 +34,8 @@ Phases: plan, build, verify, review, learn (you are here).
   user correction across the Linear ticket(s), PRD Document(s), linked PRs, and child sessions,
   plus every logged item in `learnings/harness-issues.md` (missing env/secrets, broken MCP,
   stale/missing verify skills, flaky/slow CI, ambiguous skill instructions).
-- Earlier fixes: the `Learned` section of each touched repo's AGENTS.md, earlier closed tickets,
+- Earlier fixes: the `Learned` section of each touched repo's AGENTS.md, `tools.memory.search`
+  (via `executor` MCP) for cross-plane repo/org notes, earlier closed tickets,
   `learnings/weekly-sweep.md`, and `learnings/harness-issues.md`.
 <!-- endif -->
 
@@ -70,10 +74,11 @@ Take the steps in order. Each ends on a "done when".
      commands and CI first: a check that exists and runs in neither CI nor a hook is the fix,
      and a repo with neither is a class of its own.
    - A test. One that fails when the behavior breaks.
-   - Access. What an agent had to dig for gets a pointer in AGENTS.md or the repo's verify
-     skill. What the user supplied by hand gets read access, such as logs or a read-only
-     token. A fact that took a long dig gets a cheap signal that is always on, such as a log
-     line.
+   - Access. What an agent had to dig for gets a pointer in AGENTS.md, the repo's verify skill,
+     or cross-plane `tools.memory.*` (for org conventions, routing, or non-obvious repo quirks
+     needed across `ava-grok`, `k2-devin`, and local harnesses). What the user supplied by hand
+     gets read access, such as logs or a read-only token. A fact that took a long dig gets a cheap
+     signal that is always on, such as a log line.
    - Words, last, and only for a judgment call:
 <!-- if:local -->
      a line in a phase skill template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`, synced via
@@ -104,8 +109,11 @@ Take the steps in order. Each ends on a "done when".
    to a phase skill is an edit to its canonical template (`~/.dotfiles/.skills/sdlc-<name>/SKILL.md`)
    that states the behavior wanted, ends on a "done when" and replaces a sentence where it can,
    synced via `dot skills sync` and committed in `~/.dotfiles` with the miss it fixes in the
-   commit message. A verify skill that described the app wrongly is fixed in that skill. Add
-   one dated line per fix to the PRD's Log, and log each rejected fix with the user's reason.
+   commit message. A verify skill that described the app wrongly is fixed in that skill. A durable
+   cross-plane org/repo fact goes into `tools.memory.*` via `tools.memory.verify` →
+   `tools.memory.upsert` (reading the `memory` skill via `executor` first, tagging `authorAgent`
+   with your `<nickname>-<platform>` handle such as `claude-local`). Add one dated line per fix to
+   the PRD's Log, and log each rejected fix with the user's reason.
    Done when every approved fix is a request line or a saved change.
 <!-- endif -->
 <!-- if:devin -->
@@ -124,6 +132,9 @@ Take the steps in order. Each ends on a "done when".
         plugins/validate.mjs plugins/pruett` if Bun is unavailable) — must exit 0.
      4. Open a PR against `main` citing the miss, its two cases, and whether the fix is a generic
         upstream candidate for `pruett/dotfiles` or SuppCo-specific.
+   - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
+     `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
+     via `executor` first, with `authorAgent: "k2-devin"`).
    - Add one dated line per fix to the PRD Document's Log, update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.
