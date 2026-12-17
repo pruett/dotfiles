@@ -13,7 +13,7 @@ Phases: plan, build (you are here), verify, review, learn.
 
 ## Inputs
 
-- The PRD: the **Linear Document** attached to the Linear ticket (passed by Federer as ticket URL +
+- The PRD: the **Linear Document** attached to the Linear ticket (passed by Federer or K2 as ticket URL +
   PRD Document URL/id). Update it in place via `update_document` when requirements change — never
   overwrite the ticket description or create a duplicate document.
 - The task: the row of the PRD's Tasks with the id passed (e.g. `T1`). With one row, that row.
@@ -149,9 +149,9 @@ Writing (PR body, commit messages, comments, final report):
 
 ## Finishing
 
-When run standalone (not dispatched by Federer), add one dated line to the PRD Document's Log (skip
-for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Federer, return these
-fields so Federer records the canonical phase Log line without racing parallel workers:
+When run standalone (not dispatched by Federer or K2), add one dated line to the PRD Document's Log (skip
+for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Federer or K2, return these
+fields so that bot records the canonical phase Log line without racing parallel workers:
 - **Verdict:** `done` | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`
 - **Session:** `<child session URL>`

@@ -107,22 +107,24 @@ Also confirm you can see:
 Reply with a short readiness checklist and flag anything missing.
 ```
 
-## Migrating the existing K2 / Builder / Verifier bots (rename in place)
+## Side-by-side rollout (new bots next to K2 / Builder / Verifier)
 
-Keep the existing three Devin bots and their Memory Drives; rename rather than recreate:
+The old triad keeps running unchanged while the new one proves itself. Both load the same `pruett`
+plugin, which carries both sets of manuals (`bot-k2`, `bot-builder`, `bot-verifier` stay until
+retirement), and the shared `sdlc-*` skills accept either tech lead (Federer or K2).
 
-1. In each bot's settings, set the display name (Federer, Alcaraz, Djokovic), paste the new stub
-   above, and upload its avatar.
-2. In Executor **Relay → Accounts**, register `federer-devin` with K2's webhook URL and secret
-   (keep `k2-devin` until nothing dispatches to it anymore, then remove it).
-3. Send Federer this once:
-
-```text
-You've been renamed from K2 to Federer (`federer-devin`) and your role has narrowed to Tech Lead
-and PRD keeper. Sampras (`sampras-grok`, Grokbot) is now Kevin's Chief of Staff and the only bot
-that pings him: send your 4 "needs Kevin" moments to Sampras via tools.relay.dispatchToBot, and
-answer McEnroe's (`mcenroe-grok`) codebase probes. Builder is now Alcaraz and Verifier is now
-Djokovic. Reload `bot-federer`, then update MEMORY.md (role, handle, roster) and replace every
-k2-devin / Builder / Verifier reference in your Memory Drive. Reply with a short checklist.
-```
-
+1. **Create the 3 new bots** (Federer, Alcaraz, Djokovic) with the stubs, avatars, permissions and
+   secrets above. Bot-to-Bot: Federer → Alcaraz/Djokovic only; never cross-wire to Builder/Verifier.
+2. **Relay:** register `federer-devin` with the *new* Federer's webhook. Leave `k2-devin` as is.
+3. **Bootstrap** Federer's Memory Drive with the prompt above. Copy over anything durable from K2's
+   Memory Drive (`org/repos.md`, `org/channels-and-linear.md`, `learnings/*`) by hand, not by
+   letting both bots write the same files.
+4. **Split intake, don't share it:** existing tickets and triggers stay on K2. Give Federer only
+   tickets you hand it directly (or a new Linear label such as `fleet:v1`). No ticket goes to both.
+   Don't move K2's Linear/Slack/weekly `sdlc-learn` triggers yet.
+5. **Shadow period:** run 3–5 low-risk tickets through Federer. Compare against K2 on plan quality,
+   PR quality, Djokovic catches, and pings to Kevin.
+6. **Cut over triggers** one at a time (Linear label/assignment → weekly `sdlc-learn` → Slack) from K2
+   to Federer. Once K2 has no open workstreams, pause K2/Builder/Verifier.
+7. **Retire:** remove `k2-devin` from Relay, delete `bot-k2`/`bot-builder`/`bot-verifier` from the
+   plugin, and drop the "or K2" wording from `.skills/sdlc-*`.
