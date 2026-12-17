@@ -14,7 +14,7 @@ Phases: plan, build, verify (you are here), review (optional adversarial review 
 
 ## Inputs
 
-- The PRD: the **Linear Document** attached to the Linear ticket (passed by K2 as ticket URL +
+- The PRD: the **Linear Document** attached to the Linear ticket (passed by Federer as ticket URL +
   PRD Document URL/id, or found on the ticket linked in the PR body's `Why`). With no PRD at all,
   the PR body's `Acceptance` rows are the items.
 - The task: the row id of the PRD's Tasks (e.g. `T1`).
@@ -107,9 +107,9 @@ Executor ops still belong to the user.
 
 ## Finishing
 
-When run standalone (not dispatched by K2), add one dated line to the PRD Document's Log: the
+When run standalone (not dispatched by Federer), add one dated line to the PRD Document's Log: the
 task id, PR link, head SHA, and verdict (runtime proof counts + bot/CI gate status). When
-dispatched by K2, return these fields so K2 records the canonical phase Log line without racing
+dispatched by Federer, return these fields so Federer records the canonical phase Log line without racing
 parallel workers:
 - **Verdict:** `done` (merge-ready: all proven/waiting, green CI, bot threads resolved, `Act on`
   empty) | `send-back` (failed verification or non-empty `Act on`) | `blocked` (unreachable item,

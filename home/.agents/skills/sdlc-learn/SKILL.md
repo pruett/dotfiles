@@ -55,7 +55,7 @@ Take the steps in order. Each ends on a "done when".
    - A test. One that fails when the behavior breaks.
    - Access. What an agent had to dig for gets a pointer in AGENTS.md, the repo's verify skill,
      or cross-plane `tools.memory.*` (for org conventions, routing, or non-obvious repo quirks
-     needed across `ava-grok`, `k2-devin`, and local harnesses). What the user supplied by hand
+     needed across `sampras-grok`, `federer-devin`, and local harnesses). What the user supplied by hand
      gets read access, such as logs or a read-only token. A fact that took a long dig gets a cheap
      signal that is always on, such as a log line.
    - Words, last, and only for a judgment call:

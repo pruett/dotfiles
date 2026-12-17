@@ -45,7 +45,7 @@ stage_devin_publish_tree() {
     --arg repo "https://github.com/$target_repo" \
     --arg home "https://github.com/$target_repo/tree/$target_base/$target_path" \
     '.name = $name
-     | .description = "Kevin Pruett Devin plugin (synced from pruett/dotfiles): SDLC phase skills, 3-bot manuals (K2/Builder/Verifier), and curated engineering sub-skills"
+     | .description = "Kevin Pruett Devin plugin (synced from pruett/dotfiles): SDLC phase skills, 3-bot manuals (Federer/Alcaraz/Djokovic), and curated engineering sub-skills"
      | .homepage = $home
      | .repository = $repo' \
     "$manifest_src" >"$manifest_dst"

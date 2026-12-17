@@ -16,7 +16,7 @@ Everything after the sub-org name passes straight to `devin` with `--config` ove
 
 ## CLI vs. Executor `relay`
 
-- **Use Executor `tools.relay.*`** (`dispatchToBot` to `k2-devin`, or `dispatchToDevin` for an ad-hoc org session) when delegating work that should be tracked in the shared relay ledger and visible across planes (`ava-grok`, `k2-devin`, `claude-local`).
+- **Use Executor `tools.relay.*`** (`dispatchToBot` to `federer-devin`, or `dispatchToDevin` for an ad-hoc org session) when delegating work that should be tracked in the shared relay ledger and visible across planes (`sampras-grok`, `federer-devin`, `claude-local`).
 - **Use `devin` / `devin-as` CLI** for direct CLI control, auth, plugin install/update, or quick one-off sessions outside the relay ledger.
 
 ## Check login and sub-orgs

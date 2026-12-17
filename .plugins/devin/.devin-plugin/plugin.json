@@ -1,7 +1,7 @@
 {
   "name": "dotfiles",
-  "version": "0.3.1",
-  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills, 3-bot manuals (K2/Builder/Verifier), and curated engineering sub-skills",
+  "version": "0.4.0",
+  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills, 3-bot manuals (Federer/Alcaraz/Djokovic), and curated engineering sub-skills",
   "author": { "name": "Kevin Pruett" },
   "repository": "https://github.com/pruett/dotfiles"
 }

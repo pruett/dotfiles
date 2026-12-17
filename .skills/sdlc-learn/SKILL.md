@@ -26,7 +26,7 @@ Phases: plan, build, verify, review, learn (you are here).
   `~/.sdlc/prd/`.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for K2's weekly
+- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for Federer's weekly
   portfolio sweep) the attached PRD Documents of all Linear tickets closed since the last sweep
   date in `learnings/weekly-sweep.md`. Each PRD Document's Log lists every phase's PRs,
   send-backs, mid-build plan edits, settled questions, and closing report.
@@ -76,7 +76,7 @@ Take the steps in order. Each ends on a "done when".
    - A test. One that fails when the behavior breaks.
    - Access. What an agent had to dig for gets a pointer in AGENTS.md, the repo's verify skill,
      or cross-plane `tools.memory.*` (for org conventions, routing, or non-obvious repo quirks
-     needed across `ava-grok`, `k2-devin`, and local harnesses). What the user supplied by hand
+     needed across `sampras-grok`, `federer-devin`, and local harnesses). What the user supplied by hand
      gets read access, such as logs or a read-only token. A fact that took a long dig gets a cheap
      signal that is always on, such as a log line.
    - Words, last, and only for a judgment call:
@@ -134,7 +134,7 @@ Take the steps in order. Each ends on a "done when".
         upstream candidate for `pruett/dotfiles` or SuppCo-specific.
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
-     via `executor` first, with `authorAgent: "k2-devin"`).
+     via `executor` first, with `authorAgent: "federer-devin"`).
    - Add one dated line per fix to the PRD Document's Log, update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.

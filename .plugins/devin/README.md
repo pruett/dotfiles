@@ -5,8 +5,8 @@ Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview
 ```
 .devin-plugin/plugin.json   manifest (only `name` is required)
 skills/sdlc-*/              7 SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
-skills/bot-*/               3 Devin bot operating manuals (`bot-k2`, `bot-builder`, `bot-verifier`)
-bots/README.md              Permanent Devin UI stubs, permissions checklist, and K2 memory bootstrap
+skills/bot-*/               3 Devin bot operating manuals (V1 tennis fleet) (`bot-federer`, `bot-alcaraz`, `bot-djokovic`)
+bots/README.md              Permanent Devin UI stubs, permissions checklist, and Federer memory bootstrap
 ```
 
 10 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
