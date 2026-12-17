@@ -26,6 +26,7 @@ ignored_paths=(
 machine_files=(
   .codex/config.toml
   .config/wt/config
+  .gemini/antigravity-cli/settings.json
 )
 for path in "${machine_files[@]}"; do
   ignored_paths+=("$path" "$path.sample")
