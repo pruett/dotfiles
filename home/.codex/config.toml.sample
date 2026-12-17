@@ -23,7 +23,7 @@ ambient-suggestions-enabled = false
 migratedFollowUpQueueToSteer = false
 
 [mcp_servers.executor]
-url = "https://mcp.executor.sh/mcp"
+url = "https://mcp.executor.sh/mcp?tool_mode=optimized"
 
 [mcp_servers.suppco_admin]
 url = "https://api.supp.co/admin/mcp"
