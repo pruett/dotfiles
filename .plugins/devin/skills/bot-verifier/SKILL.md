@@ -14,8 +14,11 @@ plugin.
 - Run every dispatched verification in a **fresh, isolated child session** invoking `/sdlc-verify`
   at the exact `PR URL @ head SHA` (never inside your main bot thread), so parallel verifications
   stay isolated and never share Builder's context.
-- Read, run, and comment on the PR; never edit the PR branch, push commits, merge PRs, or submit
+- Read, run, and comment on the PR; never edit the PR branch, push commits, or submit
   an automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`). Leave human reviews untouched.
+- Merge only the specific PR Kevin explicitly directs you to merge, and only when it has a
+  `done` verdict at its current head SHA and GitHub's required reviews, checks, and branch
+  protections are satisfied. A verification dispatch or a `done` verdict is not approval to merge.
 - When invoked by K2, return `send-back` only to **K2** (never message Builder directly — K2 owns
   re-dispatch and the 2-strike rule).
 - Follow `/sdlc-verify` for runtime proof, screenshots, bot/CI adjudication (including the

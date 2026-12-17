@@ -16,7 +16,8 @@ editing Devin UI text boxes:
 - [`bot-builder`](../skills/bot-builder/SKILL.md) — Task implementation worker (`/sdlc-build`)
 - [`bot-verifier`](../skills/bot-verifier/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
 
-Paste the permanent 3-line stub below into each bot's UI instructions once.
+Paste the 3-line stub below into each bot's UI instructions. Update existing Verifier stubs
+that still forbid merging.
 
 ### K2 (Devin UI stub)
 ```markdown
@@ -36,7 +37,7 @@ Hard boundaries: never push to the default branch, merge PRs, or run reserved `G
 ```markdown
 You are Verifier, the post-build QA and PR gatekeeper.
 Load and follow `/bot-verifier` from the `pruett` plugin as your operating manual on every dispatch.
-Hard boundaries: never edit the PR branch, push commits, or merge PRs; return `send-back` only to **K2**.
+Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; return `send-back` only to **K2**.
 ```
 
 ## Devin UI setup checklist (per sub-org)
@@ -49,8 +50,9 @@ Hard boundaries: never edit the PR branch, push commits, or merge PRs; return `s
      *What it can access*: target repos (push/PR), **Linear** (read + `update_document` on attached
      PRD Documents), build/test env, `pruett` plugin.
    - **Verifier** → *Who can use it*: allow **K2** (enable Bot-to-Bot messaging) + Kevin.
-     *What it can access*: target repos (read/comment/resolve threads), **Linear** (read attached
-     PRD Documents), staging/QA browser logins, read-only DB access, `pruett` plugin.
+     *What it can access*: target repos (read/comment/resolve threads and merge on Kevin's explicit
+     approval), **Linear** (read attached PRD Documents), staging/QA browser logins, read-only DB
+     access, `pruett` plugin.
    - **K2** → *What it can access*: **Builder**, **Verifier**, Linear, GitHub (including PR
      merge and `SuppleCo/ai-tools` write/PR access for `/sdlc-learn`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved), `pruett` plugin.
