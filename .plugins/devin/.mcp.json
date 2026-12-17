@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "agent-plane": {
+    "executor": {
       "url": "https://mcp.executor.sh/org/pruett-work/mcp?tool_mode=optimized",
       "headers": {
         "Authorization": "Bearer ${EXECUTOR_PAT}"
