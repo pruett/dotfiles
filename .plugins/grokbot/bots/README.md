@@ -52,8 +52,9 @@ Hard boundaries (V1): draft only, never write to Linear or Figma; send every mem
 5. **Who can message whom:** only Sampras may DM or @mention Kevin. If Grokbot or Executor lets you
    restrict Slack DMs per bot, turn it off for McEnroe, then test by asking McEnroe to DM you and
    confirming it can't.
-6. **Ava:** `ava-grok` was the previous Grokbot handle. If Sampras replaces Ava, rename Ava in place
-   (keeps its history) and re-register the webhook under `sampras-grok`; otherwise create Sampras new.
+6. **Ava → Sampras:** Sampras replaces Ava (`ava-grok`). Rename Ava in place so it keeps its
+   history and connections, swap in the Sampras stub and avatar, then register its webhook in Relay
+   under `sampras-grok` and remove `ava-grok` once nothing dispatches to it.
 
 ## First-run check
 
