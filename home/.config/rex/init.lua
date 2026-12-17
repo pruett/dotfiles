@@ -8,6 +8,7 @@ rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" }) -- vertical s
 rex.bind("ctrl+a>-", "pane.split", { direction = "down" }) -- horizontal split
 rex.bind("ctrl+a>n", "client.tab.new")
 rex.bind("ctrl+a>shift+n", "session.new")
+rex.bind("ctrl+a>z", "pane.zoom")
 rex.bind("ctrl+h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+k", "pane.focus", { direction = "up" })
