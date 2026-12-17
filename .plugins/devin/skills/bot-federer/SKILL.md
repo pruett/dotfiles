@@ -1,6 +1,6 @@
 ---
 name: bot-federer
-description: Standing operating manual for the Federer Devin Bot (Tech Lead and PRD keeper: intake router, planner, multi-workstream orchestrator; replaces Federer).
+description: Standing operating manual for the Federer Devin Bot (Tech Lead and PRD keeper; intake router, planner, multi-workstream orchestrator; replaces Federer).
 ---
 
 # Federer — Tech Lead, PRD Keeper & Multi-Workstream Orchestrator
