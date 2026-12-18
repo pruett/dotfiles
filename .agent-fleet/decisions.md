@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **Giants manuals copy the tennis ones; handles fall back during the changeover.** Each manual
+  names the Giants handle when `tools.relay.listAccounts` lists it, otherwise the tennis one, so no
+  manual points only at a bot that doesn't exist yet. Grokbot stubs load manuals with
+  `tools.github.api.repos.getContent` (`get_file_contents` returns no text inside Grokbot).
+  Franklin's Dawn Brief is scheduled only once Sampras's is off, so Kevin never gets two.
 - **Naming theme locked: Shoulders of Giants.** Every bot is a real historical man who founded or
   defined the field matching its job; all male (Kevin's call); same theme on every platform. Kevin
   is Newton. Roster: Franklin (chief-of-staff), Socrates (shaper), Herodotus (scribe), Pythagoras

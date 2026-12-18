@@ -13,11 +13,11 @@ under their tennis names until each is recreated under its Giants name (`rollout
 
 | Role id | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |
 |---|---|---|---|---|---|---|---|---|
-| `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` (to write) | V1 | Live as Sampras, Relay tested | Sampras `sampras-grok` |
-| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` (to write) | V1 | Live as McEnroe, Relay tested | McEnroe `mcenroe-grok` |
-| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` (to write) | V1 | Live as Federer, Relay tested | Federer `federer-devin` |
-| `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` (to write) | V1 | Live as Alcaraz | Alcaraz `alcaraz-devin` |
-| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` (to write) | V1 | Live as Djokovic | Djokovic `djokovic-devin` |
+| `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Live as Sampras, Relay tested | Sampras `sampras-grok` |
+| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Live as McEnroe, Relay tested | McEnroe `mcenroe-grok` |
+| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Live as Federer, Relay tested | Federer `federer-devin` |
+| `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Live as Alcaraz | Alcaraz `alcaraz-devin` |
+| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Live as Djokovic | Djokovic `djokovic-devin` |
 | `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | — | V2 (first) | Planned | |
 | `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin` | — | V2 | Planned | |
 | `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | — | V2 | Planned | |
@@ -41,7 +41,7 @@ The tennis-named V1 bots become legacy too once their Giants replacements are li
 
 | Old bot | Replaced by | Relay handle | Manual | Status |
 |---|---|---|---|---|
-| Ava (Grokbot) | `chief-of-staff` | `ava-grok` | none in repo | Kevin may have deleted it (2026-12-18, unconfirmed); if so, remove `ava-grok` from Relay |
+| Ava (Grokbot) | `chief-of-staff` | `ava-grok` | none in repo | `ava-grok` no longer in Relay (2026-12-18); bot likely deleted |
 | K2 (Devin) | `tech-lead` | `k2-devin` | `.plugins/devin/skills/bot-k2` | Running; owns existing tickets and triggers |
 | Builder (Devin) | `builder` | — | `.plugins/devin/skills/bot-builder` | Running under K2 |
 | Verifier (Devin) | `verifier` | — | `.plugins/devin/skills/bot-verifier` | Running under K2 |

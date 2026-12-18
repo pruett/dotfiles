@@ -16,7 +16,8 @@ see `roster.md`.
 | OKRs stored in `tools.memory` (scope `work`) | ⬜ next |
 | First real low-risk ticket end to end (tech-lead → builder → verifier → Kevin merges) | ⬜ |
 | Naming theme re-decided: Shoulders of Giants (`naming.md`) | ✅ |
-| Giants manuals for the 5 V1 roles; recreate the V1 bots under Giants names side by side | ⬜ |
+| Giants manuals for the 5 V1 roles (plugin v0.5.0) and setup stubs | ✅ |
+| Recreate the V1 bots under Giants names side by side | ⬜ next |
 | Phase 2 and 3 manuals | ⬜ |
 
 ## Giants rename (tennis → Giants)
