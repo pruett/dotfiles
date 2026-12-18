@@ -3,7 +3,7 @@
 | Issue | Impact | Fix |
 |---|---|---|
 | Grokbot stubs name `tools.github.mcp.get_file_contents`, which returns a resource handle without text inside Grokbot | Both Grok bots fall back to `tools.github.api.repos.getContent` on their own; if the fallback ever fails, the stub says stop | Fixed in the Franklin and Socrates stubs; Franklin loaded its manual with `repos.getContent` on 2026-12-18 (`tsk_1834970f37`). The tennis bots keep their fallback until retired |
-| No OKRs in `tools.memory` (scope `work`) | Shaper ranking and the Dawn Brief have nothing to score against | Send the chief of staff this quarter's OKRs to store |
+| No OKRs in `tools.memory` (scope `work`); SuppCo doesn't write them down | Ranking and the Dawn Brief score against Linear projects and stated priorities instead | Chief of staff gathers OKR evidence and proposes a quarter's OKRs (`bot-franklin`, OKR gathering) |
 | `tools.memory.search("kevin")` returns 0 items | Shared memory is empty; bots know only what their manuals say | Fills as bots work; seed preferences and repo facts if needed |
 | Executor `slack` app exposes 0 tools | Nothing, since the chief of staff uses Grokbot's Slack connector | Reconnect Slack in Executor only if a Devin bot needs Slack |
 | Tech-lead bootstrap said "Sampras isn't live yet" | Stale line in Federer's Memory Drive; its manual already routes to Sampras now that it's in Relay | Tell Federer once: "Sampras is live in Relay; route needs-Kevin to it" |

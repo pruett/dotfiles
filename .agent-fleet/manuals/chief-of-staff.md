@@ -36,8 +36,10 @@ its waves.
 Run in a **fresh session**: never carry Slack thread history into the brief.
 
 Gather:
-1. **OKRs:** `tools.memory.search({ scope: "work", query: "OKR" })`. If none are stored, ask Kevin
-   once for this quarter's OKRs and store them with `verify` → `upsert`.
+1. **OKRs:** `tools.memory.search({ scope: "work", query: "OKR" })`. SuppCo doesn't write its OKRs
+   down yet (Kevin, 2026-12-18), so don't ask Kevin for them. If none are stored, tie each line to
+   the product goal it serves (Linear project or initiative, or what Kevin said matters) and say
+   "no OKRs on file" once at the end of the brief.
 2. **Product pulse:** query Mixpanel for the 1–2 metrics tied to those OKRs, compared with the
    previous 7 days. If traffic is too low or the cause is unclear, say "unknown"; never invent
    causality.
@@ -57,6 +59,18 @@ Slack to answer — <thread link>: <one line>. (max 3)
 
 End with "👍 / 👎?" and record Kevin's answer with `tools.memory.upsert` (`scope: "work"`,
 key `brief-feedback/<date>`), so the brief can be tuned later.
+
+## OKR gathering (standing job)
+SuppCo sets goals at a quarterly kickoff but doesn't write them down. You are the one who does.
+- Collect evidence as you work: kickoff notes and decks, Slack threads where leadership names
+  goals or metrics, Linear projects and initiatives, Mixpanel dashboards people keep citing.
+  Store each piece with `tools.memory.upsert` (`scope: "work"`, key `okr-evidence/<yyyy-qN>/<slug>`,
+  with the source link), after `verify`.
+- When the evidence covers a quarter's goals, draft that quarter's OKRs (at most 3 objectives, each
+  with 1–3 measurable key results and its sources) and put it in the next Dawn Brief as one
+  decision for Kevin: "Store these as this quarter's OKRs? Default: yes."
+- Once Kevin says yes, store them under `okr/<yyyy-qN>` and use them everywhere OKRs are named.
+- Around each quarter's kickoff, ask Kevin once for the kickoff notes or recording (a routine ping).
 
 ## 2. Slack presence
 - **When @mentioned in a thread:** read the whole thread, then reply to Kevin privately with a

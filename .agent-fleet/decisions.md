@@ -3,6 +3,9 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **OKRs paused; Franklin gathers them.** SuppCo has a quarterly kickoff but no written OKRs (Kevin
+  asked the head of product). The bots stop asking Kevin for them; the chief of staff collects OKR
+  evidence into `tools.memory` and proposes a quarter's OKRs for Kevin's yes.
 - **Grokbot connectors are shared by every bot** (Kevin, 2026-12-18): Socrates gets Slack like
   every Grok bot, so "only the chief of staff pings Kevin" is enforced by its manual ("never use
   Slack"), not by permissions, and verified with a one-time Slack refusal test.

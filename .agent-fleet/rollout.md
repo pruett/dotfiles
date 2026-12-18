@@ -13,7 +13,7 @@ see `roster.md`.
 | 5 V1 bots created next to the legacy bots | ✅ |
 | Relay: chief-of-staff, shaper, tech-lead registered and round-trip tested | ✅ |
 | Tech-lead Memory Drive bootstrapped | ✅ |
-| OKRs stored in `tools.memory` (scope `work`) | ⬜ next |
+| OKRs stored in `tools.memory` (scope `work`) | ⏸ paused: none written down; Franklin gathers them |
 | First real low-risk ticket end to end (tech-lead → builder → verifier → Kevin merges) | ⬜ |
 | Naming theme re-decided: Shoulders of Giants (`naming.md`) | ✅ |
 | Giants manuals for the 5 V1 roles and setup stubs; plugin v0.5.0 merged (`SuppleCo/ai-tools` PR #30) | ✅ |
