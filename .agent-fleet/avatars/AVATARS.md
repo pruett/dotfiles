@@ -1,9 +1,9 @@
 # Fleet avatars
 
 The one avatar style for every bot in Kevin's fleet, on every platform (Grokbot, Devin, local
-harnesses): a black-and-white 16-bit console pixel-art portrait of the bot's namesake, a Shoulders of Giants figure
-(see `../naming.md`), dithered and locked to a
-64×64 grid. New bots get their avatar from this page.
+harnesses): a black-and-white (1-bit) 8-bit video game character sprite of the bot's namesake, a Shoulders of Giants figure
+(see `../naming.md`), lightly dithered and locked to a
+32×32 grid. New bots get their avatar from this page.
 
 ## How to make one
 
@@ -15,7 +15,7 @@ finishing step below if a result isn't crisp enough.
 
 <!-- fleet:avatar-prompt -->
 ```text
-Make your profile avatar: a square 1:1 retro 16-bit console character portrait of [NAME]. [REFERENCE] Render him as a living person. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. 1-bit: pure black and white only, no grays and no color. Heavy ordered (Bayer 4×4) dithering everywhere, with the crosshatch dot pattern clearly visible: every midtone of skin, hair, beard and clothing is a black-and-white dither pattern, never a solid fill. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered vertical gradient from white at the top to near-black at the bottom, dithered across its full height. No text, no logos, no props.
+Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of [NAME]. [REFERENCE] Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.
 
 [FACE]
 ```
@@ -35,7 +35,7 @@ tell them apart.
 
 ## Finishing step
 
-Downscale to 64×64 with box sampling, reduce to black and white with Bayer 4×4 ordered dithering,
+Downscale to 32×32 with box sampling, reduce to black and white with Bayer 4×4 ordered dithering,
 then upscale to 1024×1024 with nearest-neighbor:
 
 ```sh

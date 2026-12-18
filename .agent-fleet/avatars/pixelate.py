@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Lock an AI-generated avatar to the fleet's pixel grid.
 
-Downscale to 64x64 (box), reduce to black and white with Bayer 4x4 ordered dithering,
+Downscale to 32x32 (box), reduce to black and white with Bayer 4x4 ordered dithering,
 upscale to 1024x1024 (nearest-neighbor). See AVATARS.md next to this file.
 
-Usage: python3 pixelate.py INPUT OUTPUT [--grid 64] [--colors 2] [--size 1024]
+Usage: python3 pixelate.py INPUT OUTPUT [--grid 32] [--colors 2] [--size 1024]
 (--colors 2, the default, is pure black and white; more colors use a median-cut palette.)
 Needs Pillow (`pip install pillow`).
 """
@@ -25,7 +25,7 @@ def pixelate(src, grid, colors, size, spread):
         flat = pal_img.getpalette()[: colors * 3]
         palette = [tuple(flat[i : i + 3]) for i in range(0, len(flat), 3)]
     if spread is None:
-        spread = 255 if colors == 2 else 48
+        spread = 128 if colors == 2 else 48
 
     out = Image.new("RGB", (grid, grid))
     px, dst = small.load(), out.load()
@@ -45,10 +45,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("input")
     ap.add_argument("output")
-    ap.add_argument("--grid", type=int, default=64)
+    ap.add_argument("--grid", type=int, default=32)
     ap.add_argument("--colors", type=int, default=2)
     ap.add_argument("--size", type=int, default=1024)
-    ap.add_argument("--spread", type=float, default=None, help="dither strength (0 = none; default 255 for black and white, 48 otherwise)")
+    ap.add_argument("--spread", type=float, default=None, help="dither strength (0 = none; default 128 (light) for black and white, 48 otherwise)")
     a = ap.parse_args()
     pixelate(a.input, a.grid, a.colors, a.size, a.spread).save(a.output)
 
