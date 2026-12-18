@@ -62,9 +62,9 @@ export interface LegacyBot {
   relay?: Relay;
 }
 
-/** The shared avatar prompt (avatars/AVATARS.md); {figure}, {expression}, {colorA}, {colorB}, {face}. */
+/** The shared avatar prompt each bot runs on itself (avatars/AVATARS.md); {figure}, {expression}, {colorA}, {colorB}, {face}. */
 export const avatarPrompt =
-  "Square 1:1 avatar. Retro 16-bit console character portrait of {figure}, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from {colorA} at the top to {colorB} at the bottom. No text, no logos, no props.\n\n{face}";
+  "Make your profile avatar: a square 1:1 retro 16-bit console pixel-art portrait of {figure}, drawn from his best-known portraits and rendered as a living person. True 64×64 pixel grid with big visible square pixels, a strict 12-color palette, heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background, crisp hard pixel edges, no anti-aliasing, no blur, no smooth gradients. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background: a dithered vertical gradient from {colorA} at the top to {colorB} at the bottom. No text, no logos, no props.\n\n{face}";
 
 export const kevin = { name: "Kevin", alias: "Newton" };
 

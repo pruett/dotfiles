@@ -7,16 +7,15 @@ harnesses): a 16-bit console pixel-art portrait of the bot's namesake, a Shoulde
 
 ## How to make one
 
-1. Find a clear, front-facing reference image of the figure (a photo, or for older figures a
-   well-known painting or bust) and attach it to the image model (Nano Banana).
-2. Paste the prompt below, filling in the 4 placeholders from the bot's row in the roster.
-3. Run the finishing step on the result. Image models never fully commit to the grid; this forces it.
+Each bot makes its own: paste its prompt (in `setup/grokbot.md` or `setup/devin.md`, generated
+from `fleet.ts`) into the bot's chat, and set the image it returns as the bot's avatar. Optional
+finishing step below if a result isn't crisp enough.
 
 ## Prompt
 
 <!-- fleet:avatar-prompt -->
 ```text
-Square 1:1 avatar. Retro 16-bit console character portrait of [NAME], modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from [COLOR A] at the top to [COLOR B] at the bottom. No text, no logos, no props.
+Make your profile avatar: a square 1:1 retro 16-bit console pixel-art portrait of [NAME], drawn from his best-known portraits and rendered as a living person. True 64×64 pixel grid with big visible square pixels, a strict 12-color palette, heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background, crisp hard pixel edges, no anti-aliasing, no blur, no smooth gradients. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background: a dithered vertical gradient from [COLOR A] at the top to [COLOR B] at the bottom. No text, no logos, no props.
 
 [FACE]
 ```
@@ -25,8 +24,8 @@ Square 1:1 avatar. Retro 16-bit console character portrait of [NAME], modeled on
 - `[NAME]`: the namesake, e.g. `Turing`.
 - `[EXPRESSION]`: the expression from the bot's Face column, e.g. `gentle shy smile`.
 - `[COLOR A]`, `[COLOR B]`: the bot's two background colors.
-- `[FACE]`: the bot's whole Face line. If the model refuses the real name, drop the name from the
-  prompt and keep the photo and description.
+- `[FACE]`: the bot's whole Face line. If the model refuses the real name, drop the name and keep
+  the description.
 
 Each bot gets its own background pair, so the set reads as a family but no two avatars match.
 
@@ -60,4 +59,3 @@ Backgrounds belong to the role, so they carried over from the earlier tennis ava
 | Euclid | prover | Frost white → pale blue | Euclid: long gray beard, receding hair, calm focused eyes, faint smile |
 <!-- /fleet:avatars -->
 
-Add the reference image link here when you make each avatar, so it can be regenerated the same way.
