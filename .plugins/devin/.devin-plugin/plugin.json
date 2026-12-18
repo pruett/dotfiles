@@ -1,7 +1,7 @@
 {
   "name": "dotfiles",
   "version": "0.5.0",
-  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills and bot manuals (Giants: Aristotle/Archimedes/Turing; tennis and legacy triads kept until retired)",
+  "description": "Kevin Pruett's personal Devin plugin from pruett/dotfiles: skills and bot operating manuals",
   "author": { "name": "Kevin Pruett" },
   "repository": "https://github.com/pruett/dotfiles"
 }
