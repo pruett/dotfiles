@@ -1,4 +1,4 @@
-# Devin setup (tech-lead, builder, verifier)
+# Devin setup (tech-lead, builder, verifier, fleet-coach, hill-climber, lintsmith, merger, prover)
 
 The Devin half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Grokbot half
 is in [`grokbot.md`](grokbot.md). Manuals live in `.plugins/devin/skills/bot-<name>/SKILL.md` and
@@ -22,6 +22,11 @@ editing Devin UI text boxes:
 | Aristotle | `aristotle-devin` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | [`bot-aristotle`](../../.plugins/devin/skills/bot-aristotle/SKILL.md) |
 | Archimedes | `archimedes-devin` | Implements one task, opens the PR | [`bot-archimedes`](../../.plugins/devin/skills/bot-archimedes/SKILL.md) |
 | Turing | `turing-devin` | Independent runtime/visual verification, merge-readiness verdict | [`bot-turing`](../../.plugins/devin/skills/bot-turing/SKILL.md) |
+| Darwin | `darwin-devin` | Fleet meta-learning and agent evals: grades and improves the bots themselves | [`bot-darwin`](../../.plugins/devin/skills/bot-darwin/SKILL.md) |
+| Edison | `edison-devin` | Codebase/product eval harnesses; hill-climbs components against metrics | [`bot-edison`](../../.plugins/devin/skills/bot-edison/SKILL.md) |
+| Hammurabi | `hammurabi-devin` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | [`bot-hammurabi`](../../.plugins/devin/skills/bot-hammurabi/SKILL.md) |
+| Gutenberg | `gutenberg-devin` | Merge queue, deploy window, canary and rollback | [`bot-gutenberg`](../../.plugins/devin/skills/bot-gutenberg/SKILL.md) |
+| Euclid | `euclid-devin` | Formal verification (TLA+, Lean) and Kevin's tutor for it | [`bot-euclid`](../../.plugins/devin/skills/bot-euclid/SKILL.md) |
 | Federer (until Aristotle is proven) | `federer-devin` | tech-lead | [`bot-federer`](../../.plugins/devin/skills/bot-federer/SKILL.md) |
 | Alcaraz (until Archimedes is proven) | `alcaraz-devin` | builder | [`bot-alcaraz`](../../.plugins/devin/skills/bot-alcaraz/SKILL.md) |
 | Djokovic (until Turing is proven) | `djokovic-devin` | verifier | [`bot-djokovic`](../../.plugins/devin/skills/bot-djokovic/SKILL.md) |
@@ -53,6 +58,43 @@ You are Turing (`turing-devin`), the Verifier: post-build QA and PR gatekeeper.
 Mandatory first step on every dispatch: load and follow `bot-turing` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
 Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; never call `tools.relay.*`; return `send-back` only to **Aristotle**.
 ```
+
+### Darwin (Devin instructions stub)
+```markdown
+You are Darwin (`darwin-devin`), the fleet coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.
+Mandatory first step on every scheduled run, dispatch, or relay wakeup: load and follow `bot-darwin` from the `pruett` plugin before taking other actions (if unavailable, stop and tell Kevin).
+Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "darwin-devin"`.
+Hard boundaries: change the fleet only through PRs; never merge, edit a bot's live settings, or weaken a hard boundary; never message a person (reports go to Franklin).
+```
+
+### Edison (Devin instructions stub)
+```markdown
+You are Edison (`edison-devin`), the hill-climber: you build eval harnesses for a product component and improve it one measured PR at a time.
+Mandatory first step on every dispatch: load and follow `bot-edison` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+Hard boundaries: never push to the default branch, merge PRs, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to Aristotle.
+```
+
+### Hammurabi (Devin instructions stub)
+```markdown
+You are Hammurabi (`hammurabi-devin`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.
+Mandatory first step on every dispatch: load and follow `bot-hammurabi` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+Hard boundaries: never push to the default branch, merge PRs, make a new rule blocking on its first PR, call `tools.relay.*`, or run reserved `Gate:` actions.
+```
+
+### Gutenberg (Devin instructions stub)
+```markdown
+You are Gutenberg (`gutenberg-devin`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.
+Mandatory first step on every dispatch: load and follow `bot-gutenberg` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; identify yourself as `gutenberg-devin`.
+Hard boundaries (shadow mode): never merge, approve, deploy, roll back, restart dynos or change config; never message a person; never edit code or the PRD.
+```
+
+### Euclid (Devin instructions stub)
+```markdown
+You are Euclid (`euclid-devin`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.
+Mandatory first step on every dispatch: load and follow `bot-euclid` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+Hard boundaries: never change product code to make a property pass; never push to the default branch, merge PRs, call `tools.relay.*`, or run reserved `Gate:` actions.
+```
 <!-- /fleet:stubs-devin -->
 
 ### Avatar prompts
@@ -82,6 +124,41 @@ Square 1:1 avatar. Retro 16-bit console character portrait of Alan Turing, model
 
 Alan Turing: dark side-parted hair, clean-shaven, thick eyebrows, gentle shy smile
 ```
+
+### Darwin avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Charles Darwin, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, kind deep-set eyes, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from lime at the top to green at the bottom. No text, no logos, no props.
+
+Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes
+```
+
+### Edison avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Thomas Edison, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, determined half-smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from tangerine at the top to red at the bottom. No text, no logos, no props.
+
+Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile
+```
+
+### Hammurabi avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Hammurabi, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, stern composed face, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from electric blue at the top to cyan at the bottom. No text, no logos, no props.
+
+Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face
+```
+
+### Gutenberg avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Johannes Gutenberg, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, serious steady gaze, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from lavender at the top to purple at the bottom. No text, no logos, no props.
+
+Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze
+```
+
+### Euclid avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Euclid, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, faint smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from frost white at the top to pale blue at the bottom. No text, no logos, no props.
+
+Euclid: long gray beard, receding hair, calm focused eyes, faint smile
+```
 <!-- /fleet:avatar-prompts-devin -->
 
 ## Devin UI setup checklist (per sub-org)
@@ -92,32 +169,52 @@ Alan Turing: dark side-parted hair, clean-shaven, thick eyebrows, gentle shy smi
    `.mcp.json` pointing at the `executor` MCP server (`org/pruett-work`), which reads
    `EXECUTOR_PAT` from each bot's Secrets — mint **one** Executor PAT and paste that same value
    into each bot's Secrets (Devin isolates bot secrets per bot).
-2. **Bot-to-Bot permissions:**
-   - **Archimedes** → *Who can use it*: allow **Aristotle** (enable Bot-to-Bot messaging) + Kevin.
-     *What it can access*: target repos (push/PR), **Linear** (read + `update_document` on attached
-     PRD Documents), build/test env, `EXECUTOR_PAT` (for read-only `executor` MCP), `pruett` plugin.
-   - **Turing** → *Who can use it*: allow **Aristotle** (enable Bot-to-Bot messaging) + Kevin.
-     *What it can access*: target repos (read/comment/resolve threads and merge on Kevin's explicit
-     approval), **Linear** (read attached PRD Documents), staging/QA browser logins, read-only DB
-     access, `EXECUTOR_PAT` (for read-only `executor` MCP), `pruett` plugin.
-   - **Aristotle** → *What it can access*: **Archimedes**, **Turing**, Linear, GitHub (including PR
-     merge and `SuppleCo/ai-tools` write/PR access for `/sdlc-learn`), org MCP servers,
-     `EXECUTOR_PAT` (`executor` MCP for `memory`, `relay`, `heroku`), `TYPESAFE_API_KEY`, Slack
-     (when approved), `pruett` plugin. `TYPESAFE_API_KEY` is not exported into the shell by default;
-     Aristotle loads it per command when it runs triage, which is fine.
-   - **One-way only:** neither Archimedes nor Turing gets access to any other bot. Workers return
-     results in the conversation Aristotle started; Turing's send-backs go through Aristotle, which
-     owns the 2-strike rule. Never give Aristotle access to Alcaraz, Djokovic, or the legacy
-     Builder and Verifier, and never give Federer access to Archimedes or Turing.
-3. **Automations on Aristotle:**
-   - **Executor Relay webhook (`aristotle-devin`):** incoming webhook trigger registered in Executor
-     **Relay → Accounts** under handle `aristotle-devin` so the chief of staff, the shaper and
-     `claude-local` can wake Aristotle.
-   - **Weekly `sdlc-learn` sweep** (not yet: K2 keeps it until cutover, see `../rollout.md`):
-     scheduled weekly trigger prompting Aristotle to run its weekly `sdlc-learn` sweep using
-     `learnings/weekly-sweep.md` and `learnings/harness-issues.md`.
-   - **Intake triggers (not yet, same reason):** Linear label/assignment trigger and Slack bot
-     mentions once enabled.
+2. **Bot-to-Bot** (generated from `usedBy` in `fleet.ts`). One-way only: a bot reaches only the
+   bots in its row. Never give a Giants bot access to the tennis or legacy bots, or the reverse.
+
+<!-- fleet:bot-to-bot -->
+| Bot | Who can use it (enable Bot-to-Bot) | What it can access (bots) |
+|---|---|---|
+| Aristotle | Kevin | **Archimedes**, **Turing**, **Edison**, **Hammurabi**, **Gutenberg**, **Euclid** |
+| Archimedes | Kevin, **Aristotle** | none |
+| Turing | Kevin, **Aristotle** | none |
+| Darwin | Kevin | **Hammurabi** |
+| Edison | Kevin, **Aristotle** | none |
+| Hammurabi | Kevin, **Aristotle**, **Darwin** | none |
+| Gutenberg | Kevin, **Aristotle** | none |
+| Euclid | Kevin, **Aristotle** | none |
+<!-- /fleet:bot-to-bot -->
+
+3. **Other access** (*What it can access*), every bot: `pruett` plugin and `EXECUTOR_PAT`. Plus:
+   - **Tech lead:** Linear, GitHub (including PR merge and `SuppleCo/ai-tools` write/PR access for
+     `/sdlc-learn`), org MCP servers, `TYPESAFE_API_KEY`, Slack (when approved).
+   - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read +
+     `update_document` on attached PRD Documents), build/test env.
+   - **Verifier:** target repos (read/comment/resolve threads; merge only on Kevin's explicit
+     approval), Linear (read), staging/QA browser logins, read-only DB access.
+   - **Merger:** target repos (read, checks, threads), Linear (read). No merge rights in shadow
+     mode. The Executor app holds Heroku; its mutating ops stay approval-gated.
+   - **Fleet coach:** GitHub read on the target repos and `SuppleCo/ai-tools` (write/PR, for
+     `evals/` and upgrade proposals), Linear (read).
+4. **Relay webhook and schedules** (generated from `wakeable` and `schedules` in `fleet.ts`): add an
+   incoming webhook trigger on each bot marked yes and register it in Executor **Relay →
+   Accounts** under that handle; set up the schedules as Devin Automations.
+
+<!-- fleet:setup-devin -->
+| Bot | Relay webhook | Schedules and triggers |
+|---|---|---|
+| Aristotle | yes: `aristotle-devin` | Relay wakeups<br>Weekly sdlc-learn sweep (move from K2 at cutover)<br>Linear assignment trigger (move from K2 at cutover) |
+| Archimedes | no (nothing wakes it over Relay) | Dispatch only |
+| Turing | no (nothing wakes it over Relay) | Dispatch only |
+| Darwin | yes: `darwin-devin` | Relay wakeups<br>Weekdays 6pm ET: daily scan<br>Fridays 3pm ET: weekly retro |
+| Edison | no (nothing wakes it over Relay) | Dispatch only |
+| Hammurabi | no (nothing wakes it over Relay) | Mondays 9am ET: stale-docs sweep |
+| Gutenberg | no (nothing wakes it over Relay) | Dispatch only |
+| Euclid | no (nothing wakes it over Relay) | Dispatch only |
+<!-- /fleet:setup-devin -->
+
+5. **Merger kill switch:** the merger reads `fleet/merger/autonomy` in `tools.memory` (scope
+   `work`) and stops unless it says `shadow`. Seeded 2026-12-18; Kevin changes it, nobody else.
 
 ## Aristotle Memory Drive bootstrap prompt
 

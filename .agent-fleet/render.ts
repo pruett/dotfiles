@@ -124,7 +124,7 @@ const sections: Record<string, () => string> = {
     "| Handle | Role | Registered / tested | Notes |",
     "|---|---|---|---|",
     ...bots.filter((b) => b.manual).flatMap((b) => [
-      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.relay)} | ${b.workerOnly ? "Nothing dispatches to it; its manual forbids `tools.relay.*`" : ""} |`,
+      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.relay)} | ${b.workerOnly ? "Nothing dispatches to it over Relay; only Bot-to-Bot" : ""} |`,
       ...(b.liveAs ? [`| \`${b.liveAs.handle}\` | ${b.role} (${b.liveAs.name}, until ${b.name} is proven) | ${yesNo(b.liveAs.relay)} | |`] : []),
     ]),
     ...legacy.filter((l) => l.relay?.registered).map((l) =>
@@ -154,10 +154,25 @@ for (const p of ["grokbot", "devin"] as Platform[]) {
     ...mine.filter((b) => b.liveAs).map((b) =>
       `| ${b.liveAs!.name} (until ${b.name} is proven) | \`${b.liveAs!.handle}\` | ${b.role} | [\`${b.liveAs!.manual}\`](../../.plugins/${p}/skills/${b.liveAs!.manual}/SKILL.md) |`),
   ].join("\n");
+  sections[`setup-${p}`] = () => [
+    "| Bot | Relay webhook | Schedules and triggers |",
+    "|---|---|---|",
+    ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Relay)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
+  ].join("\n");
   sections[`stubs-${p}`] = () => mine.filter((b) => b.stub).map((b) =>
     `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(b.stub!, b)}\n\`\`\``).join("\n\n");
   sections[`avatar-prompts-${p}`] = () => mine.map((b) => `### ${b.name} avatar\n\`\`\`text\n${avatar(b)}\n\`\`\``).join("\n\n");
 }
+
+sections["bot-to-bot"] = () => {
+  const devin = bots.filter((b) => b.platform === "devin" && b.manual);
+  const reaches = (b: Bot) => devin.filter((t) => t.usedBy?.includes(b.role)).map((t) => `**${t.name}**`);
+  return [
+    "| Bot | Who can use it (enable Bot-to-Bot) | What it can access (bots) |",
+    "|---|---|---|",
+    ...devin.map((b) => `| ${b.name} | ${["Kevin", ...(b.usedBy ?? []).map((r) => `**${bot(r).name}**`)].join(", ")} | ${reaches(b).join(", ") || "none"} |`),
+  ].join("\n");
+};
 
 function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
 function avatar(b: Bot) {

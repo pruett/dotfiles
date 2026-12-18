@@ -1,4 +1,4 @@
-# Grokbot setup (chief-of-staff, shaper)
+# Grokbot setup (chief-of-staff, shaper, scribe, analyst)
 
 The Grokbot half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Devin half
 is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name>/SKILL.md`.
@@ -8,6 +8,8 @@ is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name
 |---|---|---|---|
 | Franklin | `franklin-grok` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | [`bot-franklin`](../../.plugins/grokbot/skills/bot-franklin/SKILL.md) |
 | Socrates | `socrates-grok` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
+| Herodotus | `herodotus-grok` | Passive meeting notetaker (Roam): decisions, owners, action items | [`bot-herodotus`](../../.plugins/grokbot/skills/bot-herodotus/SKILL.md) |
+| Pythagoras | `pythagoras-grok` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | [`bot-pythagoras`](../../.plugins/grokbot/skills/bot-pythagoras/SKILL.md) |
 | Sampras (until Franklin is proven) | `sampras-grok` | chief-of-staff | [`bot-sampras`](../../.plugins/grokbot/skills/bot-sampras/SKILL.md) |
 | McEnroe (until Socrates is proven) | `mcenroe-grok` | shaper | [`bot-mcenroe`](../../.plugins/grokbot/skills/bot-mcenroe/SKILL.md) |
 <!-- /fleet:bots-grokbot -->
@@ -47,6 +49,22 @@ Mandatory first step on every trigger or relay wakeup: read and follow your manu
 Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `socrates-grok`.
 Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) before asking any question.
 ```
+
+### Herodotus (Grokbot instructions stub)
+```markdown
+You are Herodotus (`herodotus-grok`), Kevin's meeting scribe: you read his meetings after they happen and record decisions, owners and action items.
+Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-herodotus/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
+Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "herodotus-grok"`.
+Hard boundaries: never use Slack (not even to read); never join or speak in a meeting; never message a person; never write to Linear, Figma, Google Docs or Slack; skip 1:1s and private or HR meetings.
+```
+
+### Pythagoras (Grokbot instructions stub)
+```markdown
+You are Pythagoras (`pythagoras-grok`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.
+Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-pythagoras/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
+Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "pythagoras-grok"`.
+Hard boundaries: never use Slack (not even to read); read-only in Mixpanel; never invent causality ("unknown" and "inconclusive" are correct answers); never message a person.
+```
 <!-- /fleet:stubs-grokbot -->
 
 ## Avatar prompts
@@ -69,6 +87,20 @@ Square 1:1 avatar. Retro 16-bit console character portrait of Socrates, modeled 
 
 Socrates: bald domed head, wide snub nose, bushy curly gray beard, bulging curious eyes, wry questioning smile
 ```
+
+### Herodotus avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Herodotus, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, slight smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from sage at the top to green at the bottom. No text, no logos, no props.
+
+Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile
+```
+
+### Pythagoras avatar
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Pythagoras, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, serene expression, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from gold at the top to amber at the bottom. No text, no logos, no props.
+
+Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression
+```
 <!-- /fleet:avatar-prompts-grokbot -->
 
 ## Setup checklist (per bot)
@@ -85,13 +117,18 @@ Socrates: bald domed head, wide snub nose, bushy curly gray beard, bulging curio
 3. **Relay webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
    secret in Executor **Relay → Accounts** under the bot's handle (`franklin-grok` /
    `socrates-grok`). Check with `tools.relay.listAccounts({})`.
-4. **Schedules and triggers:**
-   - Franklin: Slack @mentions and relay wakeups now. The daily 8:45am ET Dawn Brief (weekdays)
-     only once Sampras's is turned off, so Kevin never gets two briefs or two ping budgets.
-   - Socrates: hourly sweep of Kevin's open Linear tickets (weekdays 8am–7pm ET); daily 8:30am ET
-     ranked list to the chief of staff (weekdays); relay wakeups. Mute both routines in Kevin's
-     chat so results go only to the chief of staff. Move these from McEnroe when Socrates takes
-     over; don't run both sweeps.
+4. **Relay webhook and schedules** (generated from `fleet.ts`). Mute scheduled routines in
+   Kevin's chat so results go only to the chief of staff. Never run a Giants schedule and its
+   tennis predecessor's at once: move it at cutover.
+
+<!-- fleet:setup-grokbot -->
+| Bot | Relay webhook | Schedules and triggers |
+|---|---|---|
+| Franklin | yes: `franklin-grok` | Slack @mentions<br>Relay wakeups<br>Weekdays 8:45am ET: Dawn Brief (turn on only when Sampras’s is turned off) |
+| Socrates | yes: `socrates-grok` | Relay wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep (move from McEnroe at cutover)<br>Weekdays 8:30am ET: ranked list to the chief of staff (move from McEnroe at cutover) |
+| Herodotus | yes: `herodotus-grok` | Relay wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
+| Pythagoras | yes: `pythagoras-grok` | Relay wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
+<!-- /fleet:setup-grokbot -->
 
 ## First-run check
 

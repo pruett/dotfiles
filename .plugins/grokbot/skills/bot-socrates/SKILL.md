@@ -38,6 +38,8 @@ Accept relay tasks from either handle of a role.
 - Hourly sweep of Kevin's assigned tickets that are not done.
 - 8:30am ET: send Franklin the ranked list for the Dawn Brief.
 - A relay task from Franklin or Kevin asking about a ticket.
+- A relay note from Herodotus (`herodotus-grok`) that a meeting decided something about a
+  ticket: re-check that ticket's readiness against the decision and drop questions it answered.
 
 ## Shaping a ticket
 1. Read the ticket, all comments, the attached PRD Document if any, and linked Figma frames.

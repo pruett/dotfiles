@@ -19,13 +19,13 @@ under their tennis names until each is recreated under its Giants name (`rollout
 | `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip and bootstrap passed | Federer `federer-devin` |
 | `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check passed | Alcaraz `alcaraz-devin` |
 | `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check passed | Djokovic `djokovic-devin` |
-| `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | — | V2 (first) | Planned |  |
-| `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin` | — | V2 | Planned |  |
-| `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | — | V2 | Planned |  |
-| `analyst` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | **Pythagoras** | `pythagoras-grok` | — | V2 | Planned (V1: chief of staff reads Mixpanel itself) |  |
-| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin` | — | V2 | Planned |  |
-| `merger` | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin` | — | V2 shadow → V3 bounded auto | Planned |  |
-| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin` | — | V3 | Planned |  |
+| `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | `bot-darwin` | V2 (first) | Manual and stub ready; bot not created |  |
+| `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin`¹ | `bot-edison` | V2 | Manual and stub ready; bot not created |  |
+| `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | `bot-herodotus` | V2 | Manual and stub ready; bot not created |  |
+| `analyst` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | **Pythagoras** | `pythagoras-grok` | `bot-pythagoras` | V2 | Manual and stub ready; bot not created |  |
+| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin`¹ | `bot-hammurabi` | V2 | Manual and stub ready; bot not created |  |
+| `merger` | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin`¹ | `bot-gutenberg` | V2 shadow → V3 bounded auto | Manual and stub ready; bot not created |  |
+| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin`¹ | `bot-euclid` | V3 | Manual and stub ready; bot not created |  |
 <!-- /fleet:roster -->
 
 Kevin is **Newton** ("If I have seen further, it is by standing on the shoulders of Giants"). No bot

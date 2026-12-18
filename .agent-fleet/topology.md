@@ -34,18 +34,24 @@ Roles, not names (see `roster.md`). The full design rationale is `council/FINAL_
 | chief-of-staff ↔ shaper, tech-lead | Relay `dispatchToBot` / `postUpdate` | Chief of staff owns priorities; tech lead owns technical sequencing |
 | shaper → tech-lead | Relay | Codebase probe before any PM question |
 | shaper → chief-of-staff | Relay | Spec Readiness Memos for Kevin's approval (V1 draft-only); 8:30am ranked list |
-| tech-lead → chief-of-staff | Relay | The 4 "needs Kevin" moments. Falls back to messaging Kevin only if `sampras-grok` isn't in Relay |
+| tech-lead → chief-of-staff | Relay | The 4 "needs Kevin" moments. Falls back to the tennis chief of staff, then Kevin, only if the chief of staff isn't in Relay |
 | tech-lead → builder, verifier | Devin Bot-to-Bot | One-way. Workers return results in the conversation the tech lead started |
 | verifier → builder | none | Send-backs go through the tech lead, which owns the 2-strike rule |
+| tech-lead → merger, prover, hill-climber, lintsmith | Devin Bot-to-Bot | Merger after verifier `done` (shadow decision); prover for `invariant` PRDs; hill-climber for metric tickets; lintsmith on a 3rd repeated critique |
+| fleet-coach → lintsmith | Devin Bot-to-Bot | Repeated critiques become rules |
+| fleet-coach → chief-of-staff | Relay | Regressions (daily) and Friday upgrade PRs |
+| fleet-coach ↔ tech-lead | Relay | Harness friction for the weekly retro |
+| scribe → shaper | Relay | Meeting decisions that change a ticket |
+| scribe → chief-of-staff | Relay | Kevin's action items, OKR evidence |
+| analyst → chief-of-staff | Relay | 8:15am pulse; PII or revenue-event incidents (exempt from the ping budget) |
+| analyst → tech-lead | Relay | Missing events or sample-ratio mismatches to fix |
+| tech-lead or merger → analyst | Relay | A merged analytics change: schedule T+2h and T+24h audits |
+| every bot → ledger | `tools.relay.appendLedger` (Relay hops are logged automatically) | Builder, verifier, hill-climber, lintsmith and prover don't call Relay; the tech lead logs for them |
 | local harnesses (`claude-local`, `codex-local`) → any | Relay | For tests and takeover |
 
 ## Devin Bot-to-Bot settings
 
-| Bot | Who can use it | What it can access (bots) |
-|---|---|---|
-| tech-lead | Kevin | builder, verifier (never the legacy Builder/Verifier) |
-| builder | Kevin, tech-lead | none |
-| verifier | Kevin, tech-lead | none |
+Generated from `usedBy` in `fleet.ts`: see the table in [`setup/devin.md`](setup/devin.md).
 
 ## Notification law (from the spec)
 

@@ -5,7 +5,9 @@ Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview
 ```
 .devin-plugin/plugin.json   manifest (only `name` is required)
 skills/sdlc-*/              7 SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
-skills/bot-*/               Devin bot operating manuals: Giants V1 fleet (`bot-aristotle`, `bot-archimedes`, `bot-turing`),
+skills/bot-*/               Devin bot operating manuals, generated from .agent-fleet/manuals/ by `dot agent-fleet render`:
+                            Giants fleet (`bot-aristotle`, `bot-archimedes`, `bot-turing`, `bot-darwin`, `bot-edison`,
+                            `bot-hammurabi`, `bot-gutenberg`, `bot-euclid`),
                             plus the tennis triad (`bot-federer`, `bot-alcaraz`, `bot-djokovic`) and legacy triad
                             (`bot-k2`, `bot-builder`, `bot-verifier`) kept until retirement
 ```
@@ -13,7 +15,7 @@ skills/bot-*/               Devin bot operating manuals: Giants V1 fleet (`bot-a
 Fleet roster, topology, Devin UI stubs, permissions and bootstrap prompts live in
 `.agent-fleet/` in `pruett/dotfiles` (setup: `.agent-fleet/setup/devin.md`).
 
-16 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
+21 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
 
 ## Sharing skills with `~/.agents/skills`
 

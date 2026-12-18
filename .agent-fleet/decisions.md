@@ -3,6 +3,12 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **Build the whole team now** (Kevin: "no stone left unturned"). All 7 Phase 2/3 manuals written
+  and the bots get created now, not after the V1 exit gate. The gates still apply to *autonomy*:
+  the merger runs in shadow mode behind a kill switch (`fleet/merger/autonomy` in `tools.memory`),
+  the prover and hill-climber only open PRs, the lintsmith's rules start as warnings.
+- **Bot-to-Bot, schedules and Relay webhooks are data** (`usedBy`, `schedules`, `wakeable` in
+  `fleet.ts`); the setup tables are generated.
 - **OKRs paused; Franklin gathers them.** SuppCo has a quarterly kickoff but no written OKRs (Kevin
   asked the head of product). The bots stop asking Kevin for them; the chief of staff collects OKR
   evidence into `tools.memory` and proposes a quarter's OKRs for Kevin's yes.
