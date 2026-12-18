@@ -13,7 +13,7 @@ Phases: plan, build, verify, review, learn (you are here).
 
 ## Inputs
 
-- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for the tech-lead bot's (Federer's or K2's) weekly
+- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for the tech-lead bot's (Aristotle's, Federer's or K2's) weekly
   portfolio sweep) the attached PRD Documents of all Linear tickets closed since the last sweep
   date in `learnings/weekly-sweep.md`. Each PRD Document's Log lists every phase's PRs,
   send-backs, mid-build plan edits, settled questions, and closing report.

@@ -1,7 +1,7 @@
 {
   "name": "dotfiles",
-  "version": "0.4.1",
-  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills, 3-bot manuals (Federer/Alcaraz/Djokovic), and curated engineering sub-skills",
+  "version": "0.5.0",
+  "description": "Personal Devin plugin from pruett/dotfiles: SDLC phase skills and bot manuals (Giants: Aristotle/Archimedes/Turing; tennis and legacy triads kept until retired)",
   "author": { "name": "Kevin Pruett" },
   "repository": "https://github.com/pruett/dotfiles"
 }
