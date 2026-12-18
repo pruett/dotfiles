@@ -5,8 +5,8 @@ lives here. Bots are named for the **Shoulders of Giants** theme ([`naming.md`](
 folder.
 
 **The fleet is code.** [`fleet.ts`](fleet.ts) is the one source for every bot's role, name,
-platform, Relay handle, predecessor, status, instructions stub and avatar. `dot fleet render` fans it
-out to the bot manuals and to every `<!-- fleet:NAME -->` section of these docs; `dot fleet check`
+platform, Relay handle, predecessor, status, instructions stub and avatar. `dot agent-fleet render` fans it
+out to the bot manuals and to every `<!-- fleet:NAME -->` section of these docs; `dot agent-fleet check`
 (also run in CI) fails if anything is out of date. Never edit generated text by hand. Prose
 outside the markers is still hand-written, and refers to bots by **role id** (`chief-of-staff`,
 `tech-lead`, `builder`, …).
@@ -15,7 +15,7 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 
 | File | What's in it |
 |---|---|
-| [`fleet.ts`](fleet.ts) | The fleet as data: edit this, then `dot fleet render` |
+| [`fleet.ts`](fleet.ts) | The fleet as data: edit this, then `dot agent-fleet render` |
 | [`manuals/`](manuals) | Manual templates per role (`{{tech-lead.name}}`, `{{shaper.ref}}`, `{{changeover: …}}`); `render.ts` writes them to `.plugins/<platform>/skills/bot-<name>/` |
 | [`roster.md`](roster.md) | All 12 roles: current name, platform, Relay handle, manual, phase, live status; legacy bots |
 | [`topology.md`](topology.md) | Who talks to whom (Relay, Devin Bot-to-Bot, Slack), the notification law |
@@ -43,7 +43,7 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 1. **Data** (a name, handle, status, Relay test, stub, avatar, a bot retiring): edit `fleet.ts`.
    **Behavior:** edit the role's template in `manuals/`. The tennis and legacy manuals are frozen
    hand-written files; they go away when their bots retire.
-2. Run `dot fleet render`, then log the decision in `decisions.md`.
+2. Run `dot agent-fleet render`, then log the decision in `decisions.md`.
 3. Commit and push to `main`: Grok bots read their manual from there. Devin manual changes also
    need `dot skills publish` (CI runs it on push) and the `SuppleCo/ai-tools` PR merged.
 

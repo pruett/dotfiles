@@ -37,8 +37,8 @@ Skills:
   skills update [...]     Update all lockfile-managed skills, or only the named ones
 
 Agent fleet (.agent-fleet/fleet.ts):
-  fleet render [--check]  Write bot manuals and fleet doc tables from fleet.ts;
-                          --check exits 1 if anything is out of date
+  agent-fleet render      Write bot manuals and fleet doc tables from fleet.ts
+  agent-fleet check       Exit 1 if they are out of date with fleet.ts (CI)
 
   edit                 Open the dotfiles repo in $EDITOR
   help                 Show this help

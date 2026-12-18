@@ -1,5 +1,5 @@
 // The agent fleet, as data. Every name, handle, status, stub and avatar lives here;
-// `dot fleet render` fans it out to the bot manuals (from manuals/<role>.md) and to the
+// `dot agent-fleet render` fans it out to the bot manuals (from manuals/<role>.md) and to the
 // generated sections of the markdown docs. Edit this file, never the generated output.
 
 export type Platform = "grokbot" | "devin";

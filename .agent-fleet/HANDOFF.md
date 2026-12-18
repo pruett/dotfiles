@@ -57,7 +57,7 @@ that has to be clicked in a UI.
    **Relay → Accounts**; you verify with `tools.relay.listAccounts({})` and run the round-trip test
    in `relay.md`, then report the bot's reply.
 6. **Keep the fleet true as you go:** status, Relay registration and test task ids go in
-   `fleet.ts`, then `dot fleet render`; prose in `rollout.md`, `decisions.md`, `open-issues.md`.
+   `fleet.ts`, then `dot agent-fleet render`; prose in `rollout.md`, `decisions.md`, `open-issues.md`.
    Commit and push.
 
 ## Still open after the rename

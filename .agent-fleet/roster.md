@@ -1,6 +1,6 @@
 # Roster
 
-The tables here are generated from [`fleet.ts`](fleet.ts) by `dot fleet render`: edit that file,
+The tables here are generated from [`fleet.ts`](fleet.ts) by `dot agent-fleet render`: edit that file,
 not the tables. A rename there reaches the manuals, stubs and docs at once; the bots' display names
 and Relay registrations are still changed by hand.
 
