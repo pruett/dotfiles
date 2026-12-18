@@ -6,7 +6,7 @@ is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name
 <!-- fleet:bots-grokbot -->
 | Bot | Display name | Handle | Role | Manual |
 |---|---|---|---|---|
-| Franklin | Franklin • Chief of Staff | `franklin-grok` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | [`bot-franklin`](../../.plugins/grokbot/skills/bot-franklin/SKILL.md) |
+| Franklin | Franklin • Wingman | `franklin-grok` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | [`bot-franklin`](../../.plugins/grokbot/skills/bot-franklin/SKILL.md) |
 | Socrates | Socrates • Shaper | `socrates-grok` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
 | Herodotus | Herodotus • Scribe | `herodotus-grok` | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | [`bot-herodotus`](../../.plugins/grokbot/skills/bot-herodotus/SKILL.md) |
 | Pythagoras | Pythagoras • Analyst | `pythagoras-grok` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | [`bot-pythagoras`](../../.plugins/grokbot/skills/bot-pythagoras/SKILL.md) |

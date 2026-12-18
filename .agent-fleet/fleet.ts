@@ -68,7 +68,7 @@ export interface LegacyBot {
 
 /** One-word job title per role, shown as the bot's display name: "<Name> • <Title>". Locked 2026-12-18. */
 export const titles: Record<string, string> = {
-  "chief-of-staff": "Chief of Staff", shaper: "Shaper", scribe: "Scribe", analyst: "Analyst",
+  "chief-of-staff": "Wingman", shaper: "Shaper", scribe: "Scribe", analyst: "Analyst",
   "tech-lead": "Lead", builder: "Builder", verifier: "Verifier", "fleet-coach": "Coach",
   "hill-climber": "Optimizer", lintsmith: "Lintsmith", merger: "Merger", prover: "Prover",
 };

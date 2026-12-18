@@ -81,5 +81,5 @@ shared ledger could be called the **Library of Alexandria**.
 ## Display names
 
 Each bot shows as `<Name> • <Title>`, with a one-word title per role (locked 2026-12-18, `titles` in
-`fleet.ts`): Lead, Builder, Verifier, Coach, Optimizer, Lintsmith, Merger, Prover on Devin; Chief of
-Staff, Shaper, Scribe, Analyst on Grokbot. Role ids (`tech-lead`, `hill-climber`, …) stay as they are.
+`fleet.ts`): Lead, Builder, Verifier, Coach, Optimizer, Lintsmith, Merger, Prover on Devin; Wingman,
+Shaper, Scribe, Analyst on Grokbot. Role ids (`tech-lead`, `hill-climber`, …) stay as they are.
