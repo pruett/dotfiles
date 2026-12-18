@@ -91,6 +91,10 @@ Take the steps in order. Each ends on a "done when".
         plugins/validate.mjs plugins/pruett` if Bun is unavailable) — must exit 0.
      4. Open a PR against `main` citing the miss, its two cases, and whether the fix is a generic
         upstream candidate for `pruett/dotfiles` or SuppCo-specific.
+     5. Do not merge it, even when its checks pass: it is a proposal. `plugins/pruett` publishes
+        from `pruett/dotfiles`; within the hour the change is backported there for review, and the
+        PR closes itself once it lands (or is turned down). The fix takes effect when the
+        `sync/dotfiles-pruett` PR merges.
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
      via `executor` first, with `authorAgent` set to your own handle, `federer-devin` or `k2-devin`).

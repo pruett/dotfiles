@@ -82,14 +82,15 @@ write_devin_sync_manifest() {
 
 # Clone $target_repo at $target_base into $clone_dir.
 # Uses GH_TOKEN over HTTPS when set (CI), otherwise gh repo clone (local SSH/HTTPS).
+# Full history: the last sync commit is the merge base for 3-way backports.
 clone_devin_target_repo() {
   local target_repo="$1" target_base="$2" clone_dir="$3"
   if [[ -n "${GH_TOKEN:-}" ]]; then
-    git clone --quiet --depth 1 --branch "$target_base" \
+    git clone --quiet --branch "$target_base" \
       "https://x-access-token:${GH_TOKEN}@github.com/${target_repo}.git" "$clone_dir"
   else
     command -v gh >/dev/null 2>&1 || fail "gh CLI is required (or set GH_TOKEN)"
-    gh repo clone "$target_repo" "$clone_dir" -- --quiet --depth 1 --branch "$target_base"
+    gh repo clone "$target_repo" "$clone_dir" -- --quiet --branch "$target_base"
   fi
 }
 
@@ -146,17 +147,53 @@ files_match_ignoring_notice() {
   cmp -s <(strip_render_notice "$a") <(strip_render_notice "$b")
 }
 
+# Write the version of plugin file $rel as last published (at the newest commit
+# in $repo_dir touching the sync manifest) to $out. A file the last publish did
+# not have gives an empty base. Returns 1 when there is no git history to use.
+devin_base_file() {
+  local repo_dir="$1" rel="$2" out="$3" sync_commit
+  git -C "$repo_dir" rev-parse --git-dir >/dev/null 2>&1 || return 1
+  sync_commit="$(git -C "$repo_dir" log -1 --format=%H -- "$devin_publish_path/$devin_publish_sync_file" 2>/dev/null)"
+  [[ -n "$sync_commit" ]] || return 1
+  if ! git -C "$repo_dir" show "$sync_commit:$devin_publish_path/$rel" >"$out" 2>/dev/null; then
+    : >"$out"
+  fi
+}
+
+# 3-way merge into $out: our dotfiles copy $ours, the last published $base and
+# the downstream $theirs. Missing $ours counts as empty. Returns 1 on conflict.
+merge_devin_file() {
+  local ours="$1" base="$2" theirs="$3" out="$4" ours_tmp=""
+  if [[ ! -f "$ours" ]]; then
+    ours_tmp="$(mktemp)"
+    ours="$ours_tmp"
+  fi
+  local rc=0
+  git merge-file -p "$ours" "$base" "$theirs" >"$out" 2>/dev/null || rc=1
+  [[ -n "$ours_tmp" ]] && rm -f "$ours_tmp"
+  return "$rc"
+}
+
 # Drop drift lines (from detect_devin_downstream_drift) that dotfiles already
-# reflects: a modified/added file whose staged copy matches downstream, or a
-# deleted file that is also absent from the stage. Keeps everything else.
+# has: a modified/added file whose staged copy matches downstream, or whose
+# 3-way merge (stage, last published, downstream) leaves the stage unchanged;
+# or a deleted file that is also absent from the stage. Keeps everything else.
 filter_backported_drift() {
-  local drift="$1" stage_dir="$2" dest_dir="$3"
-  local status rel
+  local drift="$1" stage_dir="$2" dest_dir="$3" repo_dir="${4:-}"
+  local status rel base merged
+  base="$(mktemp)"
+  merged="$(mktemp)"
   while IFS=$'\t' read -r status rel; do
     [[ -n "$status" ]] || continue
     case "$status" in
       modified|added)
         files_match_ignoring_notice "$stage_dir/$rel" "$dest_dir/$rel" && continue
+        if [[ -n "$repo_dir" && -f "$stage_dir/$rel" ]] \
+          && devin_base_file "$repo_dir" "$rel" "$base" \
+          && merge_devin_file "$stage_dir/$rel" "$base" "$dest_dir/$rel" "$merged" \
+          && files_match_ignoring_notice "$merged" "$stage_dir/$rel"; then
+          continue
+        fi
         ;;
       deleted)
         [[ -e "$stage_dir/$rel" ]] || continue
@@ -164,6 +201,7 @@ filter_backported_drift() {
     esac
     printf '%s\t%s\n' "$status" "$rel"
   done <<<"$drift"
+  rm -f "$base" "$merged"
 }
 
 # True when $stage_dir and $dest_dir have identical file contents (ignoring
@@ -275,7 +313,7 @@ HELP
 
   dest_dir="$repo_dir/$devin_publish_path"
   drift="$(detect_devin_downstream_drift "$dest_dir")"
-  drift="$(filter_backported_drift "$drift" "$stage_dir" "$dest_dir")"
+  drift="$(filter_backported_drift "$drift" "$stage_dir" "$dest_dir" "$repo_dir")"
   if [[ -n "$drift" && "$force" == false ]]; then
     warn "Downstream changes detected in $devin_publish_repo/$devin_publish_path since last sync:"
     while IFS=$'\t' read -r status rel; do
@@ -385,30 +423,26 @@ classify_devin_pull_path() {
   printf 'direct\n'
 }
 
-# Apply a downstream change to a .skills/ template. Added files are copied
-# (minus the render notice); modified files get the rendered->downstream diff
-# patched onto the template, so <!-- if:... --> blocks stay intact.
+# Apply a downstream change to a .skills/ template: a new file is copied (minus
+# the render notice); a changed file gets the base->downstream diff patched onto
+# the template, so <!-- if:... --> blocks and newer dotfiles edits stay intact.
 apply_devin_template_change() {
-  local status="$1" rel="$2" local_file="$3" downstream_file="$4"
+  local rel="$1" local_file="$2" base_file="$3" downstream_file="$4" expected_file="$5"
   local template="$repo_root/.skills/${rel#skills/}"
-  local patch_file
+  local patch_file rc=0
 
   if [[ ! -f "$template" ]]; then
-    [[ "$status" == "added" ]] || return 1
+    [[ ! -f "$local_file" ]] || return 1
     mkdir -p "$(dirname "$template")"
-    strip_render_notice "$downstream_file" >"$template"
+    strip_render_notice "$expected_file" >"$template"
     return 0
   fi
 
-  [[ -f "$local_file" ]] || return 1
   patch_file="$(mktemp)"
-  diff -u "$local_file" "$downstream_file" >"$patch_file" || true
-  if patch -s -N "$template" <"$patch_file" >/dev/null 2>&1; then
-    rm -f "$patch_file" "$template.orig" "$template.rej"
-    return 0
-  fi
+  diff -u "$base_file" "$downstream_file" >"$patch_file" || true
+  patch -s -N "$template" <"$patch_file" >/dev/null 2>&1 || rc=1
   rm -f "$patch_file" "$template.orig" "$template.rej"
-  return 1
+  return "$rc"
 }
 
 # dot skills pull [--apply] [--strict] [--target-dir <path>]
@@ -427,14 +461,14 @@ cmd_skills_pull() {
         cat <<'HELP'
 Usage: dot skills pull [--apply] [--strict] [--target-dir <path>]
 
-Inspect changes merged into SuppleCo/ai-tools (plugins/pruett) since the last
-'dot skills publish' that dotfiles does not have yet. Changes already
-backported into dotfiles are skipped.
+Show changes in SuppleCo/ai-tools (plugins/pruett) since the last
+'dot skills publish' that dotfiles does not have yet. --target-dir points at an
+ai-tools checkout, such as a proposal PR's merge ref.
 
-With --apply, copies plain files back into .plugins/devin/, and patches
-templated skills in .skills/<name>/ (then runs 'dot skills sync' and checks the
-render matches ai-tools; a patch that does not match is rolled back).
-Anything left over is listed for manual backport.
+With --apply, 3-way merges each change (dotfiles, last published, ai-tools)
+into dotfiles: plain files in .plugins/devin/ directly, templated skills by
+patching .skills/<name>/ and checking the 'dot skills sync' render matches the
+merge (a mismatch is rolled back). Anything left is listed for a manual backport.
 
 With --strict, exits 2 when anything still needs a manual backport.
 HELP
@@ -447,6 +481,7 @@ HELP
   command -v jq >/dev/null 2>&1 || fail "jq is required for 'dot skills pull'"
 
   local work_tmp repo_dir dest_dir stage_dir drift status rel kind local_file downstream_file
+  local base_file expected_file
   work_tmp="$(mktemp -d)"
   trap 'rm -rf "$work_tmp"; trap - RETURN' RETURN
 
@@ -471,7 +506,7 @@ HELP
     "$devin_publish_repo" "$devin_publish_base" "$devin_publish_path" "$devin_publish_name"
 
   drift="$(detect_devin_downstream_drift "$dest_dir")"
-  drift="$(filter_backported_drift "$drift" "$stage_dir" "$dest_dir")"
+  drift="$(filter_backported_drift "$drift" "$stage_dir" "$dest_dir" "$repo_dir")"
   if [[ -z "$drift" ]]; then
     info "No downstream changes in $devin_publish_repo/$devin_publish_path that dotfiles is missing."
     return 0
@@ -481,7 +516,7 @@ HELP
   local manual_count=0 applied_count=0
   local templates_tmp="$work_tmp/templates"
   local patched_rels=()
-  mkdir -p "$templates_tmp"
+  mkdir -p "$templates_tmp" "$work_tmp/base" "$work_tmp/expected"
   # Back up .skills/ so template patches that render wrong can be rolled back.
   [[ -d "$repo_root/.skills" ]] && cp -Rp "$repo_root/.skills" "$templates_tmp/skills"
 
@@ -495,6 +530,15 @@ HELP
     kind="$(classify_devin_pull_path "$rel")"
     local_file="$repo_root/.plugins/devin/$rel"
     downstream_file="$dest_dir/$rel"
+    base_file="$work_tmp/base/$rel"
+    expected_file="$work_tmp/expected/$rel"
+    mkdir -p "$(dirname "$base_file")" "$(dirname "$expected_file")"
+
+    # Base for the 3-way merge: the last published version, else (no history)
+    # the dotfiles copy, which makes it a plain 2-way overwrite.
+    if ! devin_base_file "$repo_dir" "$rel" "$base_file"; then
+      if [[ -f "$local_file" ]]; then cp "$local_file" "$base_file"; else : >"$base_file"; fi
+    fi
 
     printf '\n=== [%s] %s (%s) ===\n' "$status" "$rel" "$kind"
     if [[ "$status" == "deleted" ]]; then
@@ -503,61 +547,63 @@ HELP
       continue
     fi
 
-    if [[ -f "$local_file" ]]; then
-      diff -u --label "dotfiles/.plugins/devin/$rel" --label "ai-tools/$devin_publish_path/$rel" \
-        "$local_file" "$downstream_file" || true
-    else
-      printf '(new file downstream: %s)\n' "$rel"
+    diff -u --label "last-published/$rel" --label "ai-tools/$devin_publish_path/$rel" \
+      "$base_file" "$downstream_file" || true
+
+    [[ "$apply" == true ]] || continue
+
+    if ! merge_devin_file "$local_file" "$base_file" "$downstream_file" "$expected_file"; then
+      warn "Conflict: dotfiles changed $rel since the last publish too — backport it by hand."
+      manual_count=$((manual_count + 1))
+      continue
     fi
 
-    if [[ "$apply" == true ]]; then
-      case "$kind" in
-        direct)
-          mkdir -p "$(dirname "$local_file")"
-          cp -p "$downstream_file" "$local_file"
-          info "Applied to .plugins/devin/$rel"
-          applied_count=$((applied_count + 1))
-          ;;
-        template)
-          if apply_devin_template_change "$status" "$rel" "$local_file" "$downstream_file"; then
-            patched_rels+=("$rel")
-          else
-            warn "Could not patch .skills/${rel#skills/} — apply the diff above by hand and run 'dot skills sync'."
-            manual_count=$((manual_count + 1))
-          fi
-          ;;
-        shared)
-          warn "Skipping auto-apply for vendored skill $rel — update upstream or home/.agents/skills/${rel#skills/}."
+    case "$kind" in
+      direct)
+        mkdir -p "$(dirname "$local_file")"
+        cp "$expected_file" "$local_file"
+        info "Applied to .plugins/devin/$rel"
+        applied_count=$((applied_count + 1))
+        ;;
+      template)
+        if apply_devin_template_change "$rel" "$local_file" "$base_file" "$downstream_file" "$expected_file"; then
+          patched_rels+=("$rel")
+        else
+          warn "Could not patch .skills/${rel#skills/} — apply the diff above by hand and run 'dot skills sync'."
           manual_count=$((manual_count + 1))
-          ;;
-        manifest)
-          warn "Skipping manifest $rel (managed separately per target)."
-          manual_count=$((manual_count + 1))
-          ;;
-      esac
-    fi
+        fi
+        ;;
+      shared)
+        warn "Skipping auto-apply for vendored skill $rel — update upstream or home/.agents/skills/${rel#skills/}."
+        manual_count=$((manual_count + 1))
+        ;;
+      manifest)
+        warn "Skipping manifest $rel (managed separately per target)."
+        manual_count=$((manual_count + 1))
+        ;;
+    esac
   done <<<"$drift"
 
-  # Re-render patched templates and confirm each now matches ai-tools.
+  # Re-render patched templates and confirm each matches its 3-way merge.
   if [[ ${#patched_rels[@]} -gt 0 ]]; then
     sync_rendered_skills >/dev/null || fail "dot skills sync failed after patching templates"
-    local bad=()
+    local bad_count=0
     for rel in "${patched_rels[@]}"; do
-      if files_match_ignoring_notice "$repo_root/.plugins/devin/$rel" "$dest_dir/$rel"; then
-        info "Applied to .skills/${rel#skills/}"
-        applied_count=$((applied_count + 1))
-      else
-        bad+=("$rel")
-      fi
+      files_match_ignoring_notice "$repo_root/.plugins/devin/$rel" "$work_tmp/expected/$rel" \
+        || bad_count=$((bad_count + 1))
     done
-    if [[ ${#bad[@]} -gt 0 ]]; then
-      # Roll back every template patch and re-render, then report each as manual.
+    if [[ "$bad_count" -eq 0 ]]; then
+      for rel in "${patched_rels[@]}"; do
+        info "Applied to .skills/${rel#skills/}"
+      done
+      applied_count=$((applied_count + ${#patched_rels[@]}))
+    else
+      # Roll back every template patch and re-render; report each as manual.
       rm -rf "$repo_root/.skills"
       cp -Rp "$templates_tmp/skills" "$repo_root/.skills"
       sync_rendered_skills >/dev/null || fail "dot skills sync failed after rolling back templates"
-      applied_count=$((applied_count - ${#patched_rels[@]} + ${#bad[@]}))
       for rel in "${patched_rels[@]}"; do
-        warn "Rolled back .skills/${rel#skills/}: rendered output did not match ai-tools — apply the diff above by hand."
+        warn "Rolled back .skills/${rel#skills/}: render did not match the merge — apply the diff above by hand."
       done
       manual_count=$((manual_count + ${#patched_rels[@]}))
     fi

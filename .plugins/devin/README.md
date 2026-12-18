@@ -35,8 +35,13 @@ can open PRs back against it during `/sdlc-learn`:
 ```bash
 dot skills sync                 # render .skills/ templates into home/.agents/skills/ and .plugins/devin/skills/
 dot skills publish [--dry-run]  # open/update PR to SuppleCo/ai-tools (guards against clobbering Devin PRs)
-dot skills pull [--apply]       # inspect or backport Devin-authored PRs merged into SuppleCo/ai-tools
+dot skills pull [--apply]       # inspect or backport ai-tools changes dotfiles lacks (3-way merge)
 ```
+
+Devin's PRs to `plugins/pruett` are proposals and are not merged in `SuppleCo/ai-tools`.
+`.github/workflows/backport-devin-plugin.yml` runs hourly: for each open proposal it opens a
+`backport/ai-tools-<n>` PR here, and closes the proposal once dotfiles has the change (or once that
+PR is closed unmerged). Merging the backport PR publishes it through `sync/dotfiles-pruett`.
 
 Pushes to `pruett/dotfiles` `main` touching `.plugins/devin/**`, `.skills/**`, or `dot/lib/links.sh`
 also run `.github/workflows/publish-devin-plugin.yml` automatically (requires the `AI_TOOLS_PR_TOKEN`

@@ -1,13 +1,14 @@
-name: Backport ai-tools changes to dotfiles
+name: Backport ai-tools proposals to dotfiles
 
-# Reverse of publish-devin-plugin.yml: picks up edits merged into
-# SuppleCo/ai-tools/plugins/pruett (e.g. Devin PRs) and opens a PR here.
-# Merging that PR triggers publish-devin-plugin.yml, which then no longer sees
-# the backported files as conflicts.
+# Reverse of publish-devin-plugin.yml. SuppleCo/ai-tools plugins/pruett is
+# published from here; Devin proposes changes there as PRs that are never
+# merged in ai-tools. This turns each proposal (and anything merged there
+# anyway) into a dotfiles PR, and closes the proposal once dotfiles has it.
+# See .github/scripts/backport-ai-tools.sh.
 
 on:
   schedule:
-    - cron: "17 9 * * *" # daily, 09:17 UTC
+    - cron: "23 * * * *" # hourly
   workflow_dispatch:
 
 concurrency:
@@ -17,9 +18,6 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
-
-env:
-  BACKPORT_BRANCH: sync/ai-tools-backport
 
 jobs:
   backport:
@@ -32,70 +30,12 @@ jobs:
           AI_TOOLS_PR_TOKEN: ${{ secrets.AI_TOOLS_PR_TOKEN }}
         run: |
           if [ -z "$AI_TOOLS_PR_TOKEN" ]; then
-            echo "::error::Missing repository secret AI_TOOLS_PR_TOKEN (needs read access to SuppleCo/ai-tools)."
+            echo "::error::Missing repository secret AI_TOOLS_PR_TOKEN (Contents + Pull requests write on SuppleCo/ai-tools)."
             exit 1
           fi
 
-      - name: Pull and apply ai-tools changes
-        id: pull
+      - name: Backport proposals
         env:
-          GH_TOKEN: ${{ secrets.AI_TOOLS_PR_TOKEN }}
-        run: |
-          set +e
-          ./dot/bin/dot skills pull --apply --strict >pull.log 2>&1
-          rc=$?
-          set -e
-          cat pull.log
-          echo "rc=$rc" >>"$GITHUB_OUTPUT"
-          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
-            echo "::error::dot skills pull failed (exit $rc)"
-            exit "$rc"
-          fi
-          if [ -n "$(git status --porcelain -- . ':!pull.log')" ]; then
-            echo "changed=true" >>"$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >>"$GITHUB_OUTPUT"
-          fi
-
-      - name: Open or update backport PR
-        if: steps.pull.outputs.changed == 'true'
-        env:
+          AI_TOOLS_TOKEN: ${{ secrets.AI_TOOLS_PR_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BACKPORT_BRANCH"
-          git add -A -- . ':!pull.log'
-          git commit -q -m "chore(skills): backport SuppleCo/ai-tools plugins/pruett changes"
-          git push --quiet --force origin "HEAD:$BACKPORT_BRANCH"
-
-          {
-            echo "Automated backport of changes merged into \`SuppleCo/ai-tools\` \`plugins/pruett\`, from \`dot skills pull --apply\`."
-            echo
-            if [ "${{ steps.pull.outputs.rc }}" = "2" ]; then
-              echo "> [!WARNING]"
-              echo "> Some changes could not be applied automatically. Apply them by hand on this branch (see the log below), then run \`dot skills sync\`."
-              echo
-            fi
-            echo "<details><summary>dot skills pull log</summary>"
-            echo
-            echo '```diff'
-            head -c 50000 pull.log
-            echo '```'
-            echo "</details>"
-          } >pr-body.md
-
-          title="chore(skills): backport SuppleCo/ai-tools changes"
-          pr="$(gh pr list --head "$BACKPORT_BRANCH" --state open --json url --jq '.[0].url // empty')"
-          if [ -n "$pr" ]; then
-            gh pr edit "$pr" --title "$title" --body-file pr-body.md >/dev/null
-            echo "Updated $pr"
-          else
-            gh pr create --head "$BACKPORT_BRANCH" --base main --title "$title" --body-file pr-body.md
-          fi
-
-      - name: Fail when changes need a manual backport
-        if: steps.pull.outputs.rc == '2'
-        run: |
-          echo "::error::Some SuppleCo/ai-tools changes need a manual backport. See the log above or the backport PR."
-          exit 1
+        run: ./.github/scripts/backport-ai-tools.sh

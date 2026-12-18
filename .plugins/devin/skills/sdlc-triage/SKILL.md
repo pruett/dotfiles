@@ -63,3 +63,5 @@ All Jev questions, criteria, thresholds, and the decision truth table live in
 `plugins/pruett/skills/sdlc-triage/scripts/classify.mjs` in `SuppleCo/ai-tools`. To propose a
 classifier change from Devin Cloud, open a PR against `SuppleCo/ai-tools` and validate with
 `bun plugins/validate.mjs plugins/pruett` (or `bun run validate`; never push directly to `main`).
+The PR is a proposal: do not merge it. It is backported to `pruett/dotfiles` and closes itself once
+it lands.
