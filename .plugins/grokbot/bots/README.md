@@ -43,8 +43,8 @@ Hard boundaries (V1): draft only, never write to Linear or Figma; send every mem
 
 ## Setup checklist (per bot)
 
-1. **Create the bot** in Grokbot with its display name, avatar (prompts in
-   `~/Projects/olympus-fleet-council/AVATARS.md`), and the stub above as its instructions.
+1. **Create the bot** in Grokbot with its display name, avatar (style, prompt and finishing step in
+   `.plugins/fleet/AVATARS.md`), and the stub above as its instructions.
 2. **Executor MCP:** add `https://mcp.executor.sh/mcp` (or a scoped connection URL) as a custom
    Streamable HTTP MCP connector and authenticate. It reaches Slack, Linear, Mixpanel, Figma, Google
    Calendar, `memory`, and `relay`.

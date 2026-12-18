@@ -113,7 +113,7 @@ The old triad keeps running unchanged while the new one proves itself. Both load
 plugin, which carries both sets of manuals (`bot-k2`, `bot-builder`, `bot-verifier` stay until
 retirement), and the shared `sdlc-*` skills accept either tech lead (Federer or K2).
 
-1. **Create the 3 new bots** (Federer, Alcaraz, Djokovic) with the stubs, avatars, permissions and
+1. **Create the 3 new bots** (Federer, Alcaraz, Djokovic) with the stubs, avatars (`.plugins/fleet/AVATARS.md`), permissions and
    secrets above. Bot-to-Bot: Federer → Alcaraz/Djokovic only; never cross-wire to Builder/Verifier.
 2. **Relay:** register `federer-devin` with the *new* Federer's webhook. Leave `k2-devin` as is.
 3. **Bootstrap** Federer's Memory Drive with the prompt above. Copy over anything durable from K2's
