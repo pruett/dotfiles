@@ -46,7 +46,7 @@ Hard boundaries (V1): draft only, never write to Linear or Figma; send every mem
 ## Setup checklist (per bot)
 
 1. **Create the bot** in Grokbot with its display name, avatar (style, prompt and finishing step in
-   `.fleet/avatars/AVATARS.md`), and the stub above as its instructions.
+   `.agent-fleet/avatars/AVATARS.md`), and the stub above as its instructions.
 2. **Executor MCP:** add `https://mcp.executor.sh/mcp` (or a scoped connection URL) as a custom
    Streamable HTTP MCP connector and authenticate (shows in Grokbot as `user-Executor--pruett-work`).
    It reaches Linear, Mixpanel, Figma, Google Calendar, GitHub, `memory`, and `relay`.

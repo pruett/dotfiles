@@ -1,6 +1,6 @@
 # Roster
 
-The one place bot **names** live. Everything else in `.fleet/` refers to bots by **role id**, so a
+The one place bot **names** live. Everything else in `.agent-fleet/` refers to bots by **role id**, so a
 rename touches this table, the platform manuals, the Relay handles, and the bots' display names, and
 nothing else.
 

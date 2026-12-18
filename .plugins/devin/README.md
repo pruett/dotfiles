@@ -10,7 +10,7 @@ skills/bot-*/               Devin bot operating manuals: V1 fleet (`bot-federer`
 ```
 
 Fleet roster, topology, Devin UI stubs, permissions and bootstrap prompts live in
-`.fleet/` in `pruett/dotfiles` (setup: `.fleet/setup/devin.md`).
+`.agent-fleet/` in `pruett/dotfiles` (setup: `.agent-fleet/setup/devin.md`).
 
 13 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
 

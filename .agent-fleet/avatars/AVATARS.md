@@ -33,7 +33,7 @@ Downscale to 64×64 with box sampling, reduce to 12 colors with Bayer 4×4 order
 upscale to 1024×1024 with nearest-neighbor:
 
 ```sh
-python3 ~/.dotfiles/.fleet/avatars/pixelate.py generated.png djokovic.png   # needs Pillow
+python3 ~/.dotfiles/.agent-fleet/avatars/pixelate.py generated.png djokovic.png   # needs Pillow
 ```
 
 ## Roster

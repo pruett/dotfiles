@@ -3,7 +3,7 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
-- **One central home for fleet config: `.fleet/` in `pruett/dotfiles`.** Spread across two plugin
+- **One central home for fleet config: `.agent-fleet/` in `pruett/dotfiles`.** Spread across two plugin
   READMEs, a local-only council repo (`~/Projects/olympus-fleet-council`, no remote) and many chat
   sessions. Files key bots by role id so a rename touches only `roster.md`, manuals, handles and
   display names. Dot-directory so `dot link` doesn't stow it.
