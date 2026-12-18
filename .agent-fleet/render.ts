@@ -137,11 +137,11 @@ const sections: Record<string, () => string> = {
     ...bots.map((b) => `| ${b.name} | ${b.role} | ${b.why} |`),
   ].join("\n"),
   avatars: () => [
-    "| Bot | Role | Background (top → bottom) | Face |",
-    "|---|---|---|---|",
-    ...bots.map((b) => `| ${b.name} | ${b.role} | ${cap(b.avatar.colors[0])} → ${b.avatar.colors[1]} | ${b.avatar.face} |`),
+    "| Bot | Role | Background (top → bottom) | Face | Reference image |",
+    "|---|---|---|---|---|",
+    ...bots.map((b) => `| ${b.name} | ${b.role} | ${cap(b.avatar.colors[0])} → ${b.avatar.colors[1]} | ${b.avatar.face} | ${b.avatar.reference ? `[${b.avatar.reference.what}](${b.avatar.reference.image}) (${b.avatar.reference.license})` : ""} |`),
   ].join("\n"),
-  "avatar-prompt": () => "```text\n" + avatarPrompt.replace("{figure}", "[NAME]").replace("{expression}", "[EXPRESSION]")
+  "avatar-prompt": () => "```text\n" + avatarPrompt.replace("{reference}", "[REFERENCE URL]").replace("{what}", "[WHAT IT IS]").replace("{figure}", "[NAME]").replace("{expression}", "[EXPRESSION]")
     .replace("{colorA}", "[COLOR A]").replace("{colorB}", "[COLOR B]").replace("{face}", "[FACE]") + "\n```",
 };
 
@@ -176,7 +176,8 @@ sections["bot-to-bot"] = () => {
 
 function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
 function avatar(b: Bot) {
-  return avatarPrompt.replace("{figure}", b.avatar.figure).replace("{expression}", b.avatar.expression)
+  return avatarPrompt.replace("{reference}", b.avatar.reference?.image ?? "(none: use his best-known portraits)")
+    .replace("{what}", (b.avatar.reference?.what ?? "portrait").toLowerCase()).replace("{figure}", b.avatar.figure).replace("{expression}", b.avatar.expression)
     .replace("{colorA}", b.avatar.colors[0]).replace("{colorB}", b.avatar.colors[1]).replace("{face}", b.avatar.face);
 }
 
