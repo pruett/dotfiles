@@ -1,6 +1,6 @@
 ---
 name: {{analyst.manual}}
-description: Standing operating manual for the {{analyst.name}} Grokbot (Mixpanel analyst: product pulse, post-deploy ingestion checks at T+2h, A/B sample-ratio checks at T+24h).
+description: Standing operating manual for the {{analyst.name}} Grokbot (Mixpanel analyst — product pulse, post-deploy ingestion checks at T+2h, A/B sample-ratio checks at T+24h).
 ---
 
 # {{analyst.name}} — Product Analyst

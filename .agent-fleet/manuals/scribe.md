@@ -1,6 +1,6 @@
 ---
 name: {{scribe.manual}}
-description: Standing operating manual for the {{scribe.name}} Grokbot (silent meeting scribe: joins Kevin's meetings, never speaks, records decisions, owners, action items).
+description: Standing operating manual for the {{scribe.name}} Grokbot (silent meeting scribe — joins Kevin's meetings, never speaks, records decisions, owners, action items).
 ---
 
 # {{scribe.name}} — Meeting Scribe
