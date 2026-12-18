@@ -25,7 +25,7 @@ Make your profile avatar: a square 1:1 8-bit (NES-era) video game character spri
 - `[REFERENCE]`: "Base his face on this reference image (<what it is>): <URL>. Match hairstyle,
   beard, headwear, face shape and expression." When a figure has no usable public-domain or CC
   image, it says instead: "There is no reference image: draw his face from the description below."
-  At 64×64 in black and white, the words carry most of the likeness anyway.
+  At 32×32 in black and white, the words carry most of the likeness anyway.
 - `[EXPRESSION]`: the expression from the bot's Face column, e.g. `gentle shy smile`.
 - `[FACE]`: the bot's whole Face line. If the model refuses the real name, drop the name and keep
   the description.
