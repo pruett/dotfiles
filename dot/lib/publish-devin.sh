@@ -385,7 +385,9 @@ BODY
     --state open --json url --jq '.[0].url // empty')"
 
   if [[ -n "$existing_pr" ]]; then
-    gh pr edit "$existing_pr" --repo "$devin_publish_repo" --title "$pr_title" --body "$pr_body" >/dev/null
+    # REST, not 'gh pr edit': that also queries org fields a repo-scoped token cannot read.
+    gh api -X PATCH "repos/$devin_publish_repo/pulls/${existing_pr##*/}" \
+      -f title="$pr_title" -f body="$pr_body" >/dev/null
     info "Updated sync PR: $existing_pr"
   else
     existing_pr="$(gh pr create --repo "$devin_publish_repo" \

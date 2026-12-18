@@ -79,7 +79,8 @@ backport() {
   local pr
   pr="$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')"
   if [[ -n "$pr" ]]; then
-    gh pr edit "$pr" --title "$title" --body-file "$work/body.md" >/dev/null
+    gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/${pr##*/}" \
+      -f title="$title" -F body=@"$work/body.md" >/dev/null
     echo "Updated $pr" >&2
     echo pr
   else
