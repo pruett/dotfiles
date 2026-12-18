@@ -196,8 +196,8 @@ export const bots: Bot[] = [
     manual: true,
     avatar: {
       figure: "Archimedes",
-      face: "Archimedes: wild gray hair and beard, wide excited eyes, big \"Eureka!\" grin",
-      expression: "big \"Eureka!\" grin", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Domenico-Fetti_Archimedes_1620.jpg", license: "Public domain", what: "Domenico Fetti, 1620" },
+      face: "Archimedes: curly hair bound by a thin headband, full curly beard, strong straight nose, wide excited eyes, big \"Eureka!\" grin",
+      expression: "big \"Eureka!\" grin", reference: { image: "https://math.nyu.edu/Archimedes/Pictures/profile_noname_xlarge.gif", license: "Old engraving via NYU's Archimedes Home Page; license not verified", what: "Engraved bust in profile" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Builder: the task implementation bot.",
