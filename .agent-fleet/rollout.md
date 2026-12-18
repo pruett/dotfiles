@@ -16,7 +16,8 @@ see `roster.md`.
 | OKRs stored in `tools.memory` (scope `work`) | ⬜ next |
 | First real low-risk ticket end to end (tech-lead → builder → verifier → Kevin merges) | ⬜ |
 | Naming theme re-decided: Shoulders of Giants (`naming.md`) | ✅ |
-| Giants manuals for the 5 V1 roles (plugin v0.5.0) and setup stubs | ✅ |
+| Giants manuals for the 5 V1 roles and setup stubs; plugin v0.5.0 merged (`SuppleCo/ai-tools` PR #30) | ✅ |
+| Fleet as code: `.agent-fleet/fleet.ts`, `dot agent-fleet render` | ✅ |
 | Recreate the V1 bots under Giants names side by side | ⬜ next |
 | Phase 2 and 3 manuals | ⬜ |
 
