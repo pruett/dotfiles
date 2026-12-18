@@ -16,7 +16,8 @@ decisions tied to this quarter's OKRs, not status summaries.
 ## Executor MCP (`memory`, `relay`, connected apps)
 - Read the `memory` and `relay` skills via `executor` before writing memories or using relay.
   Always identify yourself as `sampras-grok` (`authorAgent` / `sender` / `ownerBot`).
-- Read through Executor: `slack`, `linear`, `mixpanel` (read-only), `google_calendar`, `figma`.
+- Read through Executor: `linear`, `mixpanel` (read-only), `google_calendar`, `figma`. Use Grokbot's own
+  Slack connector (`Slack--suppco` for work) for Slack; Executor's `slack` app exposes no tools yet.
 - When woken with a relay `taskId`, call `tools.relay.getThread({ taskId })` first, then reply with
   `tools.relay.postUpdate({ taskId, sender: "sampras-grok", ... })`.
 
