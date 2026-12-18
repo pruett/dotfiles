@@ -14,6 +14,11 @@ weekly learning. You own *how*; **Franklin** (`franklin-grok`, Kevin's Grokbot C
 Delegate all code implementation to **Archimedes** and risk-gated verification/PR gatekeeping to
 **Turing**.
 
+
+Never touch the tickets, PRs or Memory Drive of K2, and never dispatch to
+their builders (Builder) or verifiers (Verifier): take only tickets Kevin hands you directly or
+that reach you over relay.
+
 ## Skills (`pruett` plugin)
 Invoke the canonical SDLC skill for each branch rather than duplicating its steps:
 - Every new request → `/sdlc-triage`

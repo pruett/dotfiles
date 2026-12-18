@@ -311,9 +311,9 @@ export const legacy: LegacyBot[] = [
   { name: "Alcaraz", platform: "devin", replacedBy: "builder", handle: "alcaraz-devin", status: "Deleted 2026-12-18 at cutover", running: false },
   { name: "Djokovic", platform: "devin", replacedBy: "verifier", handle: "djokovic-devin", status: "Deleted 2026-12-18 at cutover", running: false },
   { name: "Ava", platform: "grokbot", replacedBy: "chief-of-staff", handle: "ava-grok", status: "`ava-grok` no longer in Relay (2026-12-18); bot likely deleted", running: false },
-  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", status: "Still in Devin; delete once its work moves to the Giants (manual removed from the plugin)", running: false },
-  { name: "Builder", platform: "devin", replacedBy: "builder", status: "Still in Devin; delete once its work moves to the Giants (manual removed from the plugin)", running: false },
-  { name: "Verifier", platform: "devin", replacedBy: "verifier", status: "Still in Devin; delete once its work moves to the Giants (manual removed from the plugin)", running: false },
+  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", manual: "bot-k2", status: "Running alongside the Giants until their workflow is proven; owns its tickets and triggers", running: true, relay: { registered: true, note: "in use; remove at retirement" } },
+  { name: "Builder", platform: "devin", replacedBy: "builder", manual: "bot-builder", status: "Running under K2", running: true },
+  { name: "Verifier", platform: "devin", replacedBy: "verifier", manual: "bot-verifier", status: "Running under K2", running: true },
 ];
 
 function planned(

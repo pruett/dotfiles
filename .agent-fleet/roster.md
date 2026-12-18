@@ -50,9 +50,9 @@ The tennis-named V1 bots become legacy too once their Giants replacements are li
 | Alcaraz (Devin) | `builder` | `alcaraz-devin` | none in repo | Deleted 2026-12-18 at cutover |
 | Djokovic (Devin) | `verifier` | `djokovic-devin` | none in repo | Deleted 2026-12-18 at cutover |
 | Ava (Grokbot) | `chief-of-staff` | `ava-grok` | none in repo | `ava-grok` no longer in Relay (2026-12-18); bot likely deleted |
-| K2 (Devin) | `tech-lead` | `k2-devin` | none in repo | Still in Devin; delete once its work moves to the Giants (manual removed from the plugin) |
-| Builder (Devin) | `builder` | — | none in repo | Still in Devin; delete once its work moves to the Giants (manual removed from the plugin) |
-| Verifier (Devin) | `verifier` | — | none in repo | Still in Devin; delete once its work moves to the Giants (manual removed from the plugin) |
+| K2 (Devin) | `tech-lead` | `k2-devin` | `.plugins/devin/skills/bot-k2` | Running alongside the Giants until their workflow is proven; owns its tickets and triggers |
+| Builder (Devin) | `builder` | — | `.plugins/devin/skills/bot-builder` | Running under K2 |
+| Verifier (Devin) | `verifier` | — | `.plugins/devin/skills/bot-verifier` | Running under K2 |
 <!-- /fleet:legacy -->
 
 ## Naming history

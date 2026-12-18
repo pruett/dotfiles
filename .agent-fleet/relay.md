@@ -23,6 +23,7 @@ woken by another platform needs an incoming webhook registered here.
 | `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `euclid-devin` | prover | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
+| `k2-devin` | legacy tech-lead (K2) | in use; remove at retirement | |
 | `claude-local` | local harness | no webhook | Dispatches and takes over tasks |
 | `codex-local` | local harness | no webhook | Dispatches and takes over tasks |
 <!-- /fleet:relay-handles -->

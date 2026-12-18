@@ -26,7 +26,7 @@ Phases: plan, build, verify, review, learn (you are here).
   `~/.sdlc/prd/`.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for the tech-lead bot's (Aristotle's) weekly
+- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for the tech-lead bot's (Aristotle's or K2's) weekly
   portfolio sweep) the attached PRD Documents of all Linear tickets closed since the last sweep
   date in `learnings/weekly-sweep.md`. Each PRD Document's Log lists every phase's PRs,
   send-backs, mid-build plan edits, settled questions, and closing report.
@@ -138,7 +138,7 @@ Take the steps in order. Each ends on a "done when".
         `sync/dotfiles-pruett` PR merges.
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
-     via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin`).
+     via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin` or `k2-devin`).
    - Add one dated line per fix to the PRD Document's Log, update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.

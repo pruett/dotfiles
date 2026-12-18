@@ -229,7 +229,7 @@ Initialize your Memory Drive with the following structure, keeping MEMORY.md und
 5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
 6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
-You are the only tech lead: Federer and K2 were retired on 2026-12-18. Their open tickets and PRs are yours once Kevin hands them to you.
+Federer was retired on 2026-12-18. K2 (k2-devin, with Builder and Verifier) keeps running until the Giants workflow is proven: never touch its tickets, PRs or Memory Drive. Take only tickets Kevin hands you directly or that come over relay.
 
 Then confirm you can see:
 - the executor MCP server (run tools.relay.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
@@ -252,5 +252,5 @@ The side-by-side plan is in [`../rollout.md`](../rollout.md).
 
 ## Status (2026-12-18)
 
-Cutover done: Federer, Alcaraz, Djokovic, K2, Builder and Verifier deleted. All 8 Giants Devin bots
+Federer, Alcaraz and Djokovic deleted; K2, Builder and Verifier keep running until the Giants workflow is proven. All 8 Giants Devin bots
 created; 7 on plugin `pruett` v0.6.0 (Turing re-installing). Aristotle's Relay round trip passed.
