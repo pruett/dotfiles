@@ -66,6 +66,13 @@ export interface LegacyBot {
   relay?: Relay;
 }
 
+/** One-word job title per role, shown as the bot's display name: "<Name> • <Title>". Locked 2026-12-18. */
+export const titles: Record<string, string> = {
+  "chief-of-staff": "Chief of Staff", shaper: "Shaper", scribe: "Scribe", analyst: "Analyst",
+  "tech-lead": "Lead", builder: "Builder", verifier: "Verifier", "fleet-coach": "Coach",
+  "hill-climber": "Optimizer", lintsmith: "Lintsmith", merger: "Merger", prover: "Prover",
+};
+
 /** The shared avatar prompt each bot runs on itself (avatars/AVATARS.md); {figure}, {reference}, {expression}, {face}. */
 export const avatarPrompt =
   "Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of {figure}. {reference} Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.\n\n{face}";
@@ -168,7 +175,7 @@ export const bots: Bot[] = [
       expression: "composed confident expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg", license: "Public domain", what: "Marble bust after Lysippos, Palazzo Altemps" },
     },
     stub: [
-      "You are {{self.name}} (`{{self.handle}}`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via relay.",
+      "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via relay.",
       devinLoad("new thread or trigger", "stop and tell Kevin"),
       "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
       "Hard boundaries: delegate code to **{{builder.name}}** and verification to **{{verifier.name}}**; never touch other tech leads' tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.",
@@ -228,7 +235,7 @@ export const bots: Bot[] = [
     {
       status: ready, wakeable: true, schedules: ["Relay wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
       stub: [
-        "You are {{self.name}} (`{{self.handle}}`), the fleet coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
+        "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or relay wakeup", "stop and tell Kevin"),
         "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
         "Hard boundaries: change the fleet only through PRs; never merge, edit a bot's live settings, or weaken a hard boundary; never message a person (reports go to {{chief-of-staff.name}}).",
@@ -240,7 +247,7 @@ export const bots: Bot[] = [
     {
       status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
-        "You are {{self.name}} (`{{self.handle}}`), the hill-climber: you build eval harnesses for a product component and improve it one measured PR at a time.",
+        "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
         "Hard boundaries: never push to the default branch, merge PRs, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
       ),
     }),

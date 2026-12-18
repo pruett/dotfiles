@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -107,10 +107,10 @@ const yesNo = (r: { registered: boolean; tested?: string; note?: string }) =>
 
 const sections: Record<string, () => string> = {
   roster: () => [
-    "| Role id | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |",
-    "|---|---|---|---|---|---|---|---|---|",
+    "| Role id | Title | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |",
+    "|---|---|---|---|---|---|---|---|---|---|",
     ...bots.map((b) =>
-      `| \`${b.role}\` | ${b.summary} | ${platformLabel[b.platform]} | **${b.name}** | \`${handle(b)}\`${b.workerOnly ? "¹" : ""} | ${b.manual ? `\`${manualName(b)}\`` : "—"} | ${b.phase} | ${b.status} | ${b.liveAs ? `${b.liveAs.name} \`${b.liveAs.handle}\`` : ""} |`),
+      `| \`${b.role}\` | ${titles[b.role]} | ${b.summary} | ${platformLabel[b.platform]} | **${b.name}** | \`${handle(b)}\`${b.workerOnly ? "¹" : ""} | ${b.manual ? `\`${manualName(b)}\`` : "—"} | ${b.phase} | ${b.status} | ${b.liveAs ? `${b.liveAs.name} \`${b.liveAs.handle}\`` : ""} |`),
   ].join("\n"),
   legacy: () => [
     "| Old bot | Replaced by | Relay handle | Manual | Status |",
@@ -148,11 +148,11 @@ const sections: Record<string, () => string> = {
 for (const p of ["grokbot", "devin"] as Platform[]) {
   const mine = bots.filter((b) => b.platform === p && b.manual);
   sections[`bots-${p}`] = () => [
-    "| Bot | Handle | Role | Manual |",
-    "|---|---|---|---|",
-    ...mine.map((b) => `| ${b.name} | \`${handle(b)}\` | ${b.summary} | [\`${manualName(b)}\`](../../${manualPath(b)}) |`),
+    "| Bot | Display name | Handle | Role | Manual |",
+    "|---|---|---|---|---|",
+    ...mine.map((b) => `| ${b.name} | ${b.name} • ${titles[b.role]} | \`${handle(b)}\` | ${b.summary} | [\`${manualName(b)}\`](../../${manualPath(b)}) |`),
     ...mine.filter((b) => b.liveAs).map((b) =>
-      `| ${b.liveAs!.name} (until ${b.name} is proven) | \`${b.liveAs!.handle}\` | ${b.role} | [\`${b.liveAs!.manual}\`](../../.plugins/${p}/skills/${b.liveAs!.manual}/SKILL.md) |`),
+      `| ${b.liveAs!.name} (until ${b.name} is proven) | | \`${b.liveAs!.handle}\` | ${b.role} | [\`${b.liveAs!.manual}\`](../../.plugins/${p}/skills/${b.liveAs!.manual}/SKILL.md) |`),
   ].join("\n");
   sections[`setup-${p}`] = () => [
     "| Bot | Relay webhook | Schedules and triggers |",
