@@ -177,7 +177,7 @@ sections["bot-to-bot"] = () => {
 function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
 function avatar(b: Bot) {
   return avatarPrompt.replace("{reference}", b.avatar.reference?.image ?? "(none: use his best-known portraits)")
-    .replace("{what}", (b.avatar.reference?.what ?? "portrait").toLowerCase()).replace("{figure}", b.avatar.figure).replace("{expression}", b.avatar.expression)
+    .replace("{what}", b.avatar.reference?.what ?? "portrait").replace("{figure}", b.avatar.figure).replace("{expression}", b.avatar.expression)
     .replace("{colorA}", b.avatar.colors[0]).replace("{colorB}", b.avatar.colors[1]).replace("{face}", b.avatar.face);
 }
 
