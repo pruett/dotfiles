@@ -8,13 +8,15 @@ Standing setup for the 3-bot Devin Enterprise architecture (Fusion model). One t
 Health sub-org (SuppCo `org-55c927aacc88411392a8b728edfd4ff1`; clone the same stubs for
 Engineering `org-a94de963e237474b80860f8ebaf8546c`).
 
-## Plugin-backed instructions (auto-updating via `SuppleCo/ai-tools`)
+## Plugin-backed instructions (via `SuppleCo/ai-tools`)
 
 The canonical operating manuals stem from `pruett/dotfiles` and publish into the `pruett` plugin
 (`SuppleCo/ai-tools#plugins/pruett`) via `dot skills publish` / GitHub Actions. Because the plugin
 lives in `SuppleCo/ai-tools`, Devin bots can also open PRs back against `plugins/pruett/` during
-`/sdlc-learn`. Merges to `SuppleCo/ai-tools` `main` update all three bots automatically without
-editing Devin UI text boxes:
+`/sdlc-learn`. Manual changes need no edits to Devin UI text boxes, but they are **not**
+automatic: each bot keeps its own copy of the plugin. After a plugin PR merges, re-index the plugin
+in **Customize → Plugins → Personal** and then on **every bot**, and check each shows the new version
+(`version` in `.plugins/devin/.devin-plugin/plugin.json`):
 
 <!-- fleet:bots-devin -->
 | Bot | Handle | Role | Manual |
@@ -165,7 +167,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 
 1. **Plugin (Personal scope — never Org scope):** Install `SuppleCo/ai-tools` subpath
    `plugins/pruett` under **Customize → Plugins → Personal** so it stays isolated to Kevin's
-   sessions and bots (auto-updates on merges to `SuppleCo/ai-tools` `main`). The plugin bundles
+   sessions and bots. Re-index it on each bot after every plugin merge (see above). The plugin bundles
    `.mcp.json` pointing at the `executor` MCP server (`org/pruett-work`), which reads
    `EXECUTOR_PAT` from each bot's Secrets — mint **one** Executor PAT and paste that same value
    into each bot's Secrets (Devin isolates bot secrets per bot).
