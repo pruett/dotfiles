@@ -15,7 +15,7 @@ woken by another platform needs an incoming webhook registered here.
 | `sampras-grok` | chief-of-staff (Sampras, until Franklin is proven) | ✅ `tsk_3aa3aee668` | |
 | `socrates-grok` | shaper | not registered |  |
 | `mcenroe-grok` | shaper (McEnroe, until Socrates is proven) | ✅ `tsk_004b6997f7` | |
-| `aristotle-devin` | tech-lead | not registered |  |
+| `aristotle-devin` | tech-lead | ✅ `tsk_75a3911cb4` |  |
 | `federer-devin` | tech-lead (Federer, until Aristotle is proven) | ✅ `tsk_48c4f56a96` | |
 | `archimedes-devin` | builder | not registered | Nothing dispatches to it; its manual forbids `tools.relay.*` |
 | `alcaraz-devin` | builder (Alcaraz, until Archimedes is proven) | not tested; nothing should dispatch to it | |
