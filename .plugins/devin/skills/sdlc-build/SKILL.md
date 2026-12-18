@@ -28,6 +28,9 @@ Phases: plan, build (you are here), verify, review, learn.
 Work in the row's repo on a dedicated branch cut from the row's `base`, never on the default
 branch. On a send-back, check out and push new commits onto the existing PR branch.
 
+When Figma is a design source, follow [Figma access](figma-access.md) before implementing
+design-dependent work.
+
 ## Goal and completion criteria
 
 Deliver a minimal, well-tested PR covering every acceptance item of the task row. Preserve causal

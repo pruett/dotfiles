@@ -45,6 +45,9 @@ Work in the row's repo on a dedicated branch cut from the row's `base`, never on
 branch. On a send-back, check out and push new commits onto the existing PR branch.
 <!-- endif -->
 
+When Figma is a design source, follow [Figma access](figma-access.md) before implementing
+design-dependent work.
+
 ## Goal and completion criteria
 
 Deliver a minimal, well-tested PR covering every acceptance item of the task row. Preserve causal

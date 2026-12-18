@@ -28,6 +28,9 @@ You verify the slice, not only this row. When the task's slice has rows in other
 their PRs at their heads beside this one. An item that needs a row with no PR yet is `waiting`,
 naming that row; `waiting` is not a failure, and verifying that row proves it later.
 
+When Figma is a design source, follow [Figma access](../sdlc-build/figma-access.md) before
+verifying design-dependent items.
+
 ## Goal and completion criteria
 
 Produce trustworthy runtime evidence and adjudicate every CI check and review thread so the PR is
