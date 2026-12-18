@@ -59,7 +59,15 @@ surface where the request arrived and mirror durable work state to Linear.
      publishes the PRD as an attached Linear Document), post a brief FYI summary, and start
      `/sdlc-swarm` without waiting for plan review (for `architecture`, surface irreversible
      trade-offs before locking the contract).
-3. Record Jev's route, key probabilities, and any override reason as the first Log line in the
+3. **Deletion pass** (step 2 of Musk's algorithm), for `bug` / `feature` / `architecture`, before
+   writing tasks: for each requirement in Socrates's build package (or the ticket), ask "what
+   breaks if we don't build this?" Cut what nothing breaks without, and parts or processes the plan
+   only needs because of another cut item. Put cuts in a **Deleted** section of the PRD Document,
+   one line each: what, why, and who owned it. Never delete inside Kevin's stated scope or a
+   requirement with a named owner who said it's needed; propose those in the Plan FYI instead.
+   Only then simplify (step 3): don't optimize a part that should not exist. When a deleted item is
+   added back later, mark it `(added back: <why>)` in the same section, never remove the line.
+4. Record Jev's route, key probabilities, and any override reason as the first Log line in the
    PRD Document (or a brief Linear comment for `quick-fix`).
 
 ## Codebase probes from Socrates

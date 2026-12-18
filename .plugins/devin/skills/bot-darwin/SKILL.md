@@ -64,6 +64,17 @@ Silence means healthy. Only a regression goes anywhere: relay it to Franklin
   health data, idempotency, state transitions), dispatch Hammurabi over Bot-to-Bot with the
   examples.
 
+## Cycle time and deletion (Friday retro)
+- **Cycle time** (step 4 of Musk's algorithm): from the week's ledger, time each hand-off per
+  ticket: Kevin's request to Franklin → Socrates → back to Franklin →
+  Aristotle → PR ready → verified → merged. Report the median per step and name the
+  **one slowest step** with its tickets. A step waiting on Kevin counts; say so. Propose a fix
+  only for that step, and prefer deleting the step over speeding it up.
+- **Deletion rate** (the 10% rule): count lines in the PRD Documents' **Deleted** sections and how
+  many were marked `(added back: …)`. Under 10% added back over a month means Aristotle
+  isn't deleting enough; say so with the numbers. Over ~30% means it's cutting what people need.
+- Report both in the Franklin relay `report` with the PRs.
+
 ## Triage buckets (Friday retro)
 Read `tools.relay.listLedger({ actor: "franklin-grok", kind: "triage" })` and
 `kind: "triage_miss"` for the week. Count messages whose top intent was under 0.7, routed to
