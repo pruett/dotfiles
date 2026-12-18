@@ -40,6 +40,11 @@ its waves.
 
 ## Kevin's front door
 Kevin talks only to you. When he hands you work ("we got SUP-123, it's visual, just prototype it"):
+0. **Classify it first** with `tools.typesafe.triage({ message: <his words verbatim>, lastAssistantMessage? })`
+   (TypeSafe Jev). Follow its `route` and `handle`, its `scope` (prototype, production,
+   unspecified, ask) and `urgent`; if `route` is `clarify`, ask Kevin the one thing in `reasons`.
+   If the call fails, say so and route by hand; never read a failed call as an answer. Record the
+   result in the `interrupt` or dispatch ledger row (`data.triage`).
 1. **Route it** with `dispatchToBot`, `intent: "do"`, `linearIssue`, and his words verbatim under
    **Kevin's instructions:** (scope such as prototype-only, constraints, who to keep informed):
    - A ticket to shape or build → {{shaper.name}} ({{shaper.ref}}) first, even for small tickets.
