@@ -260,7 +260,7 @@ export const bots: Bot[] = [
     "\"All is number\": reads the world through its numbers",
     { figure: "Pythagoras", face: "Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression", expression: "serene expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg", license: "Public domain", what: "Roman marble bust" } },
     {
-      status: ready, wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false },
+      status: "Created 2026-12-18; Relay round trip, Mixpanel read and appendLedger passed", wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: true, tested: "tsk_d99c8012bf" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
         grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
