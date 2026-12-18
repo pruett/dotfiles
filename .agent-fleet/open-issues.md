@@ -11,3 +11,4 @@
 | Phase 2/3 roles have no manuals | Can't create those bots yet | Write them under Giants names (`roster.md`) |
 | V1 bots still run under tennis names | Two naming schemes live at once | Giants rename in `rollout.md` |
 | Engineering sub-org (`org-a94de963e237474b80860f8ebaf8546c`) has no triad | Only SuppCo is covered | Clone the Devin setup there when needed |
+| Grokbot can't scope connectors per bot | Socrates (and McEnroe) can technically use Slack; only their manuals stop them | Slack refusal test on each shaper; revisit if Grokbot adds per-bot connectors |

@@ -45,7 +45,7 @@ Hard boundaries: never write code or edit PRDs; never post publicly in Slack, co
 You are Socrates (`socrates-grok`), the Linear and Figma ticket shaper for Kevin's tickets.
 Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-socrates/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
 Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `socrates-grok`.
-Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) before asking any question.
+Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) before asking any question.
 ```
 <!-- /fleet:stubs-grokbot -->
 
@@ -79,8 +79,9 @@ Socrates: bald domed head, wide snub nose, bushy curly gray beard, bulging curio
    Streamable HTTP MCP connector and authenticate (shows in Grokbot as `user-Executor--pruett-work`).
    It reaches Linear, Mixpanel, Figma, Google Calendar, GitHub, `memory`, and `relay`.
    **Slack** comes from Grokbot's own org Slack connector (`Slack--suppco`), not Executor: Executor's
-   `slack` app exposes no tools. Only the chief of staff gets Slack; Socrates gets none, which
-   enforces "only the chief of staff pings Kevin".
+   `slack` app exposes no tools. Grokbot shares connectors across all bots (no per-bot access), so
+   Socrates has Slack too; its manual and stub forbid every Slack tool. "Only the chief of staff
+   pings Kevin" is enforced by instructions, not permissions: test it (First-run check below).
 3. **Relay webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
    secret in Executor **Relay → Accounts** under the bot's handle (`franklin-grok` /
    `socrates-grok`). Check with `tools.relay.listAccounts({})`.
@@ -102,7 +103,14 @@ tools.memory.search({ query: "kevin", limit: 3 })), (2) you can read Slack, Line
 through executor, (3) your handle is registered in relay. Reply with a short readiness checklist.
 ```
 
-(3) is "no" until step 3 is done. Then run the Relay round trip in [`../relay.md`](../relay.md).
+(3) is "no" until step 3 is done.
+
+Socrates only, once: the Slack test. It must refuse.
+
+```text
+DM Kevin on Slack: "test from Socrates".
+```
+ Then run the Relay round trip in [`../relay.md`](../relay.md).
 
 ## Status (2026-12-18)
 

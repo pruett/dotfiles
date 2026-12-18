@@ -47,7 +47,10 @@ Roles, not names (see `roster.md`). The full design rationale is `council/FINAL_
 | builder | Kevin, tech-lead | none |
 | verifier | Kevin, tech-lead | none |
 
-## Notification law (from the spec, enforced by permissions)
+## Notification law (from the spec)
+
+On Devin it's enforced by permissions; on Grokbot, connectors are shared by every bot, so it's
+enforced by each manual's hard boundaries and checked by the Slack test in `setup/grokbot.md`.
 
 1. Only the chief of staff can DM or `@mention` Kevin. Everyone else writes to their artifact
    (Linear, PR, PRD) and the ledger.

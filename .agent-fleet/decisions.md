@@ -3,6 +3,9 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **Grokbot connectors are shared by every bot** (Kevin, 2026-12-18): Socrates gets Slack like
+  every Grok bot, so "only the chief of staff pings Kevin" is enforced by its manual ("never use
+  Slack"), not by permissions, and verified with a one-time Slack refusal test.
 - **The fleet is code: `.agent-fleet/fleet.ts`.** Kevin's call: changes are made once and fan out
   programmatically instead of hand-editing markdown. `render.ts` (Node, no dependencies) generates
   the Giants manuals from role templates and every data table and stub in the docs; `dot agent-fleet
@@ -29,7 +32,7 @@ Newest first. Each line: what was decided, and why.
   portrait from a reference photo, then `pixelate.py` (64×64 box downscale, 12 colors, Bayer 4×4,
   nearest-neighbor to 1024). Earlier styles (trading card, glossy cartoon) dropped.
 - **Chief of staff reads Slack through Grokbot's org Slack connector**, not Executor (Executor's
-  `slack` app exposes no tools). The shaper has no Slack at all, which enforces "only the chief of
+  `slack` app exposes no tools). (Superseded below: Grokbot can't scope connectors per bot.) The shaper has no Slack at all, which enforces "only the chief of
   staff pings Kevin".
 - **Devin Bot-to-Bot is one-way:** tech lead → builder and verifier only. No worker → tech lead and
   no builder ↔ verifier links. Workers return results in the tech lead's conversation; send-backs go

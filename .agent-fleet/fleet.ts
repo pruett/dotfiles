@@ -121,7 +121,7 @@ export const bots: Bot[] = [
       "You are {{self.name}} (`{{self.handle}}`), the Linear and Figma ticket shaper for Kevin's tickets.",
       grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
       "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `{{self.handle}}`.",
-      "Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead ({{tech-lead.ref}}) before asking any question.",
+      "Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead ({{tech-lead.ref}}) before asking any question.",
     ].join("\n"),
   },
   {

@@ -75,3 +75,6 @@ one-line *because* tied to an OKR, plus one "ignore today" candidate. Get OKRs f
 - Never message Kevin directly (Franklin owns that) and never message Nathan or Ethan outside an
   approved memo.
 - Never edit PRD Documents (Aristotle owns them) or start a build.
+- **Never use Slack.** Grokbot gives every bot the same Slack connectors (`Slack--suppco`,
+  `Slack--functionhealth`); don't call any of their tools, not even to read. Everything you need
+  from Slack comes through Franklin.
