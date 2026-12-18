@@ -15,8 +15,18 @@ see `roster.md`.
 | Tech-lead Memory Drive bootstrapped | ✅ |
 | OKRs stored in `tools.memory` (scope `work`) | ⬜ next |
 | First real low-risk ticket end to end (tech-lead → builder → verifier → Kevin merges) | ⬜ |
-| Naming theme re-decided (`naming.md`) | ⬜ in progress |
+| Naming theme re-decided: Shoulders of Giants (`naming.md`) | ✅ |
+| Giants manuals for the 5 V1 roles; recreate the V1 bots under Giants names side by side | ⬜ |
 | Phase 2 and 3 manuals | ⬜ |
+
+## Giants rename (tennis → Giants)
+
+Same side-by-side method as below, one role at a time: write `bot-<giant>` (copy of the tennis
+manual with the new name and handle), publish, create the new bot next to the tennis one, register
+its Relay handle, run the round trip, move schedules and triggers, then retire the tennis bot and its
+handle. Suggested order: Aristotle, Archimedes and Turing together (the Devin triad), then Franklin
+(so the tech lead's "needs Kevin" route moves once), then Socrates. While both exist, manuals must
+name the live handle for each role; `roster.md` "Live today as" is the source of truth.
 
 ## Changeover: side by side, never disruptive
 

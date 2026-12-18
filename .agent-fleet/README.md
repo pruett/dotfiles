@@ -1,7 +1,7 @@
 # Agent fleet
 
 Everything about Kevin's cross-platform agent fleet (Grokbot + Devin, bridged by Executor and Relay)
-lives here. If it's about the fleet and it isn't a bot's own operating manual, it belongs in this
+lives here. Bots are named for the **Shoulders of Giants** theme ([`naming.md`](naming.md)). If it's about the fleet and it isn't a bot's own operating manual, it belongs in this
 folder.
 
 Files refer to bots by **role id** (`chief-of-staff`, `tech-lead`, `builder`, â€¦); names live only in
@@ -18,7 +18,7 @@ Files refer to bots by **role id** (`chief-of-staff`, `tech-lead`, `builder`, â€
 | [`setup/grokbot.md`](setup/grokbot.md) | Grokbot instruction stubs, connectors, schedules, first-run check |
 | [`setup/devin.md`](setup/devin.md) | Devin instruction stubs, plugin, secrets, Bot-to-Bot, tech-lead bootstrap |
 | [`avatars/`](avatars/AVATARS.md) | The one avatar style, prompt, per-bot faces, and `pixelate.py` |
-| [`naming.md`](naming.md) | Naming theme criteria and candidates (under review) |
+| [`naming.md`](naming.md) | The **Shoulders of Giants** theme: rules for naming new bots, why each name, the bench |
 | [`decisions.md`](decisions.md) | Dated log of what was decided and why |
 | [`open-issues.md`](open-issues.md) | Known problems and their fixes |
 | [`council/`](council/FINAL_FLEET_SPEC.md) | The original 5-agent design council: brief, debate, and the full spec |

@@ -3,12 +3,19 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **Naming theme locked: Shoulders of Giants.** Every bot is a real historical man who founded or
+  defined the field matching its job; all male (Kevin's call); same theme on every platform. Kevin
+  is Newton. Roster: Franklin (chief-of-staff), Socrates (shaper), Herodotus (scribe), Pythagoras
+  (analyst, chosen over Galileo), Aristotle (tech-lead), Archimedes (builder), Turing (verifier),
+  Darwin (fleet-coach), Edison (hill-climber), Hammurabi (lintsmith), Gutenberg (merger), Euclid
+  (prover). Rules for future names in `naming.md`. Chosen over Greek mythology, the Odyssey, an
+  Odyssey + Giants hybrid, Arthurian, Norse and a dozen others because the names say the job and
+  read as professional.
 - **One central home for fleet config: `.agent-fleet/` in `pruett/dotfiles`.** Spread across two plugin
   READMEs, a local-only council repo (`~/Projects/olympus-fleet-council`, no remote) and many chat
   sessions. Files key bots by role id so a rename touches only `roster.md`, manuals, handles and
   display names. Dot-directory so `dot link` doesn't stow it.
-- **Re-evaluating the naming theme.** Tennis names may not read as professional enough; looking for
-  something timeless from the Western canon (`naming.md`).
+- **Re-evaluated the naming theme** (tennis names didn't read as professional enough).
 - **Avatars: one style for every bot on every platform** (`avatars/AVATARS.md`): a 16-bit pixel
   portrait from a reference photo, then `pixelate.py` (64×64 box downscale, 12 colors, Bayer 4×4,
   nearest-neighbor to 1024). Earlier styles (trading card, glossy cartoon) dropped.

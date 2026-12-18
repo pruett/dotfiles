@@ -1,51 +1,77 @@
-# Naming
+# Naming: Shoulders of Giants
 
-Status: **under review** (2026-12-18). Current names are tennis players (`roster.md`).
+**Theme locked 2026-12-18.** Every bot in the fleet, on every platform, is named after a giant: a
+real man who founded or defined the field that matches the bot's job. Kevin is **Newton**, who wrote
+"If I have seen further, it is by standing on the shoulders of Giants": the bots are the giants, and
+Kevin stands on them.
 
-## What a theme must do
+Current assignments are in [`roster.md`](roster.md).
 
-1. **The name says the job.** This is why Greek mythology was dropped on 2026-12-17: Kevin couldn't
-   tell what Metis, Kairos or Ananke did. Tennis fixed recognition but reads as less professional.
-2. **Timeless and from the Western canon**, with enough depth for 12+ distinct figures.
-3. **Professional** in a Slack thread with PMs and leadership.
-4. **No collisions** with tools in the stack (the council already retired Apollo, Prometheus, Atlas;
-   Hermes collides with React Native's Hermes engine) or with each other when spoken aloud (the
-   chief-of-staff brief will be voiced in V3).
-5. **Room to grow** past 12 without reaching for obscure figures.
+## Rules for naming a new bot (or renaming one)
 
-## Candidates (role → name)
+1. **A real historical man.** No mythical or fictional figures, and only male figures (Kevin's
+   call, 2026-12-18). Any era, any field.
+2. **The name says the job.** Someone who knows the figure should guess what the bot does: the one
+   thing he's famous for is the bot's one job. This is the rule the Greek names failed.
+3. **Recognizable.** Prefer names a PM would know without a gloss. If a name needs a one-line
+   explanation, put it in the roster's role column.
+4. **One name per bot, never reused.** Not Newton (Kevin). Not a name a retired bot used.
+5. **Easy to say and spell.** It becomes a Relay handle (`<name>-<platform>`, lowercase ASCII, no
+   accents) and will be spoken in the V3 voice brief. Avoid names that sound like another bot's.
+6. **No collisions with tools in the stack** (the reason the council dropped Apollo, Prometheus,
+   Atlas and Hermes).
+7. **Same theme on every platform.** Grokbot and Devin bots are not split by theme.
 
-| Role id | Classical thinkers | Greek mythology (council) | Arthurian legend | Norse mythology |
-|---|---|---|---|---|
-| `chief-of-staff` | **Cicero**: statesman, orator, the great letter-writer | Hermes: herald of the gods | **Kay**: Arthur's seneschal, literally the chief of staff | Heimdall: watchman who sounds the horn |
-| `shaper` | **Socrates**: the Socratic method, sharp questions | Metis: counsel | **Percival**: the knight who must ask the right question | Huginn: Odin's raven of thought |
-| `scribe` | **Herodotus**: the first historian | Clio: muse of history | Taliesin: the bard who records | Muninn: Odin's raven of memory |
-| `analyst` | **Pythagoras**: everything is number | Helios: the sun that sees all | Lady of the Lake: sees what's below | Mímir: the well of knowledge |
-| `tech-lead` | **Aristotle**: systematizer, logic, tutor of Alexander | Athena: craft and strategy | **Merlin**: the advisor who designs the plan | Odin: (Kevin's role) |
-| `builder` | **Archimedes**: engineer, "Eureka" | Hephaestus: the smith | Lancelot: the champion who does the deeds | Brokkr: the dwarf smith |
-| `verifier` | **Diogenes**: searched with a lantern for one honest man | Argus: the hundred-eyed watchman | **Galahad**: the pure knight, nothing false passes | Forseti: god of justice |
-| `fleet-coach` | **Plato**: founded the Academy, taught Aristotle | Chiron: trainer of heroes | Ector: raised and trained Arthur | Bragi: the skald |
-| `hill-climber` | **Eratosthenes**: measured the Earth by experiment | Daedalus: inventor | Gawain: tests himself and returns better | Sindri: forges, then improves |
-| `lintsmith` | **Solon**: the lawgiver who wrote the rules down | Talos: bronze automaton patrolling the coast | Gareth: the kitchen knight who does the unglamorous work | Tyr: god of law |
-| `merger` | **Cato**: the Censor, the gate that says no | Kairos: the opportune moment | **Bedivere**/Excalibur: knows when to return the sword | Heimdall at Bifröst: guards the bridge |
-| `prover` | **Euclid**: axioms and proofs | Ananke: necessity | — (the theme runs out) | Norns: weave what must be |
+After choosing, add the bot to `roster.md`, its face and background to `avatars/AVATARS.md`, and a
+line to `decisions.md`.
 
-## Assessment
+## Why each name
 
-| Theme | Name says the job | Professional | Recognizable | Collisions / risks |
-|---|---|---|---|---|
-| **Classical thinkers** (recommended) | Strong: Socrates questions, Archimedes builds, Euclid proves, Herodotus records | Strong: these are the founders of the fields | High for 9 of 12; Eratosthenes, Solon, Cato need a one-line gloss | Few; real people, so no "god" grandiosity |
-| Greek mythology | Weak for half (Metis, Kairos, Ananke, Talos) | Strong | Mixed | Hermes (RN engine), Apollo/Atlas taken; the reason it was dropped |
-| Arthurian legend | Good for Kay, Merlin, Percival, Galahad; thin past that | Medium: romantic, playful | Medium | Fewer than 12 strong fits |
-| Norse mythology | Good for Heimdall, Huginn, Muninn | Medium: reads as Marvel | Low beyond Odin/Thor/Loki | Odin taken by Kevin; obscure figures |
+| Name | Role | The one thing he's known for |
+|---|---|---|
+| Franklin | chief-of-staff | Diplomat and America's first Postmaster General: every message to Kevin goes through him |
+| Socrates | shaper | The Socratic method: asks questions until the idea holds up |
+| Herodotus | scribe | The first historian: records what happened and who decided it |
+| Pythagoras | analyst | "All is number": reads the world through its numbers |
+| Aristotle | tech-lead | The great systematizer and tutor of Alexander: designs the plan, teaches the builders |
+| Archimedes | builder | The engineer: "Give me a lever and I'll move the world" |
+| Turing | verifier | The Turing test: is it really what it claims to be? |
+| Darwin | fleet-coach | Selection: the fleet keeps what works and drops what doesn't |
+| Edison | hill-climber | Tried thousands of filaments before one worked |
+| Hammurabi | lintsmith | Wrote the first code of laws in stone |
+| Gutenberg | merger | The press that released work to the world |
+| Euclid | prover | Axioms and proofs |
 
-Other ideas considered and set aside: Shakespeare characters (memorable, but many are flawed or
-tragic), constellations (professional but carry no job meaning), Roman office titles (Consul,
-Praetor, Censor: functional but titles, not names), Renaissance polymaths (too few with distinct
-fields).
+## Bench (unused names that fit, for future bots or swaps)
 
-## Rename cost (whatever is chosen)
+| Name | Would fit |
+|---|---|
+| Cicero | chief of staff, comms, speechwriting |
+| Galileo | observability, monitoring ("measure what is measurable") |
+| da Vinci | design, prototyping, Figma |
+| Solon | rules, policy, permissions |
+| Gödel | formal limits, proofs |
+| Plato | teaching, onboarding docs |
+| Linnaeus | taxonomy, naming, tagging, triage |
+| Babbage | infrastructure, build machines |
+| Pepys | diary, daily logs |
+| Bayes | experiments, A/B testing |
+| Herschel | discovery, search |
+| Hippocrates | incident response ("first, do no harm"), health checks |
 
-Per bot: manual folder `bot-<name>`, Relay handle `<name>-<platform>`, display name, avatar, and the
-stub text. Bots are recreated side by side per `rollout.md`, not renamed in place. Phase 2/3 bots
-are written directly under the new names.
+## Themes considered and set aside (2026-12-18)
+
+- **Greek mythology** (the council's original): half the names (Metis, Kairos, Ananke) didn't say
+  the job; Hermes collides with React Native's engine.
+- **Tennis players** (2026-12-17): recognizable, but not professional enough.
+- **Classical thinkers only:** the seed of this theme; widened to any era so it never runs out.
+- **Homer's *Odyssey*** and an Odyssey + Giants hybrid (Grokbot as Homeric characters, Devin as
+  Giants): liked, but one theme across platforms is simpler.
+- **Arthurian legend, Norse mythology:** great top 4 (Kay, Merlin, Galahad, Percival; Heimdall,
+  Huginn, Muninn) but obscure past that.
+- **Also explored:** Roman offices, Starfleet, Asimov's robots, *The West Wing*, Ocean's Eleven,
+  MI6, Matrix, Dune, Hitchhiker's Guide, Middle-earth, Hogwarts, ships of exploration, NASA
+  missions, Bletchley Park, Tarot, *Alice in Wonderland*.
+
+Ideas worth keeping from those: Asimov's Three Laws as a framing for each bot's hard boundaries; the
+shared ledger could be called the **Library of Alexandria**.

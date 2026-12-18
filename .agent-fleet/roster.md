@@ -8,28 +8,36 @@ Relay handles follow `<name>-<platform>`. Status as of 2026-12-18.
 
 ## The 12 roles
 
-| Role id | Role | Platform | Current name | Relay handle | Manual | Phase | Status |
-|---|---|---|---|---|---|---|---|
-| `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | Sampras | `sampras-grok` | `.plugins/grokbot/skills/bot-sampras` | V1 | **Live**, Relay tested |
-| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | McEnroe | `mcenroe-grok` | `.plugins/grokbot/skills/bot-mcenroe` | V1 | **Live**, Relay tested |
-| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | Federer | `federer-devin` | `.plugins/devin/skills/bot-federer` | V1 | **Live**, Relay tested |
-| `builder` | Implements one task, opens the PR | Devin | Alcaraz | `alcaraz-devin`¹ | `.plugins/devin/skills/bot-alcaraz` | V1 | **Live** |
-| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | Djokovic | `djokovic-devin`¹ | `.plugins/devin/skills/bot-djokovic` | V1 | **Live** |
-| `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | Agassi | `agassi-devin` | — | V2 (first) | Planned |
-| `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | Nadal | `nadal-devin` | — | V2 | Planned |
-| `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | Murray | `murray-grok` | — | V2 | Planned |
-| `analyst` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | Năstase | `nastase-grok` | — | V2 | Planned (V1: Sampras reads Mixpanel itself) |
-| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | Roddick | `roddick-devin` | — | V2 | Planned |
-| `merger` | Merge queue, deploy window, canary and rollback | Devin | Laver | `laver-devin` | — | V2 shadow → V3 bounded auto | Planned |
-| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | Borg | `borg-devin` | — | V3 | Planned |
+Theme: **Shoulders of Giants** (locked 2026-12-18; rules in `naming.md`). The V1 bots are still live
+under their tennis names until each is recreated under its Giants name (`rollout.md`).
 
-¹ Registered in Relay, but nothing should dispatch to it: only the tech lead gives it work, and its
-manual forbids `tools.relay.*`, so it can't reply over Relay.
+| Role id | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |
+|---|---|---|---|---|---|---|---|---|
+| `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` (to write) | V1 | Live as Sampras, Relay tested | Sampras `sampras-grok` |
+| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` (to write) | V1 | Live as McEnroe, Relay tested | McEnroe `mcenroe-grok` |
+| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` (to write) | V1 | Live as Federer, Relay tested | Federer `federer-devin` |
+| `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` (to write) | V1 | Live as Alcaraz | Alcaraz `alcaraz-devin` |
+| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` (to write) | V1 | Live as Djokovic | Djokovic `djokovic-devin` |
+| `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | — | V2 (first) | Planned | |
+| `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin` | — | V2 | Planned | |
+| `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | — | V2 | Planned | |
+| `analyst` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | **Pythagoras** | `pythagoras-grok` | — | V2 | Planned (V1: chief of staff reads Mixpanel itself) | |
+| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin` | — | V2 | Planned | |
+| `merger` | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin` | — | V2 shadow → V3 bounded auto | Planned | |
+| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin` | — | V3 | Planned | |
+
+Kevin is **Newton** ("If I have seen further, it is by standing on the shoulders of Giants"). No bot
+takes that name.
+
+¹ Register in Relay only if wanted; nothing should dispatch to it: only the tech lead gives it work,
+and its manual forbids `tools.relay.*`, so it can't reply over Relay.
 
 Not a bot: **Mnemosyne**, the shared append-only ledger in Executor (`tools.memory.*` +
 `tools.relay.*` history).
 
 ## Legacy bots (running in parallel until retired; see `rollout.md`)
+
+The tennis-named V1 bots become legacy too once their Giants replacements are live.
 
 | Old bot | Replaced by | Relay handle | Manual | Status |
 |---|---|---|---|---|
@@ -38,8 +46,7 @@ Not a bot: **Mnemosyne**, the shared append-only ledger in Executor (`tools.memo
 | Builder (Devin) | `builder` | — | `.plugins/devin/skills/bot-builder` | Running under K2 |
 | Verifier (Devin) | `verifier` | — | `.plugins/devin/skills/bot-verifier` | Running under K2 |
 
-## Naming
+## Naming history
 
-Current theme: tennis players, locked 2026-12-17 (Kevin wanted names he recognizes). Under review on
-2026-12-18 for something more professional and timeless; options in `naming.md`. The original Greek
-mapping is in `council/FINAL_FLEET_SPEC.md` §0.
+Greek mythology (council, 2026-12-17) → tennis players (2026-12-17) → **Shoulders of Giants**
+(2026-12-18). Why each changed: `naming.md` and `decisions.md`.
