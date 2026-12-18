@@ -23,9 +23,9 @@ under their tennis names until each is recreated under its Giants name (`rollout
 | `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin`¹ | `bot-edison` | V2 | Manual and stub ready; bot not created |  |
 | `scribe` | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | `bot-herodotus` | V2 | Created 2026-12-18; Relay round trip and appendLedger passed; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then |  |
 | `analyst` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | **Pythagoras** | `pythagoras-grok` | `bot-pythagoras` | V2 | Created 2026-12-18; Relay round trip, Mixpanel read and appendLedger passed |  |
-| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin`¹ | `bot-hammurabi` | V2 | Manual and stub ready; bot not created |  |
-| `merger` | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin`¹ | `bot-gutenberg` | V2 shadow → V3 bounded auto | Manual and stub ready; bot not created |  |
-| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin`¹ | `bot-euclid` | V3 | Manual and stub ready; bot not created |  |
+| `lintsmith` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin`¹ | `bot-hammurabi` | V2 | Created 2026-12-18; manual loads from the pruett plugin (0.6.0) |  |
+| `merger` | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin`¹ | `bot-gutenberg` | V2 shadow → V3 bounded auto | Created 2026-12-18; manual loads from the pruett plugin (0.6.0) |  |
+| `prover` | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin`¹ | `bot-euclid` | V3 | Created 2026-12-18; manual loads from the pruett plugin (0.6.0) |  |
 <!-- /fleet:roster -->
 
 Kevin is **Newton** ("If I have seen further, it is by standing on the shoulders of Giants"). No bot
