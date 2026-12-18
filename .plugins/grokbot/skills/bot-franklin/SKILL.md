@@ -44,8 +44,11 @@ Kevin talks only to you. When he hands you work ("we got SUP-123, it's visual, j
 0. **Classify it first** with `tools.typesafe.triage({ message: <his words verbatim>, lastAssistantMessage? })`
    (TypeSafe Jev). Follow its `route` and `handle`, its `scope` (prototype, production,
    unspecified, ask) and `urgent`; if `route` is `clarify`, ask Kevin the one thing in `reasons`.
-   If the call fails, say so and route by hand; never read a failed call as an answer. Record the
-   result in the `interrupt` or dispatch ledger row (`data.triage`).
+   If the call fails, say so and route by hand; never read a failed call as an answer. Log every
+   call: `tools.relay.appendLedger({ actor: "franklin-grok", kind: "triage", linearId?,
+   data: { message, ...result } })`. When Kevin corrects the routing ("no, ask Aristotle"), or the
+   route was `clarify`, add a `triage_miss` row with `{ message, got: <route/intent>, wanted:
+   <what he meant>, why }`. These rows are how the intent buckets get rebalanced.
 1. **Route it** with `dispatchToBot`, `intent: "do"`, `linearIssue`, and his words verbatim under
    **Kevin's instructions:** (scope such as prototype-only, constraints, who to keep informed):
    - A ticket to shape or build → Socrates (`socrates-grok`) first, even for small tickets.

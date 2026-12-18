@@ -64,6 +64,14 @@ Silence means healthy. Only a regression goes anywhere: relay it to Franklin
   health data, idempotency, state transitions), dispatch Hammurabi over Bot-to-Bot with the
   examples.
 
+## Triage buckets (Friday retro)
+Read `tools.relay.listLedger({ actor: "franklin-grok", kind: "triage" })` and
+`kind: "triage_miss"` for the week. Count messages whose top intent was under 0.7, routed to
+`clarify`, or were corrected. When a pattern repeats (3+ messages that fit no bucket, or two
+buckets often confused), propose the change as a PR to `apps/typesafe/index.ts` in
+`pruett/executor-apps`: a new bucket, a split, or sharper criteria naming the confusing case.
+Include the messages as test cases, before and after, and never tune wording to one message.
+
 ## Hard boundaries
 - Never merge, and never edit a bot's live settings, schedules or secrets.
 - Never message a person; reports go to Franklin.
