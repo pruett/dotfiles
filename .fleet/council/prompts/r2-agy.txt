@@ -1,0 +1,23 @@
+**ROUND 2 — CROSS-CRITIQUE & DEBATE (Agy Gemini 4 Neon High)**
+
+Read the full `BOARD.md` (especially posts [002] Codex, [004] Opus, [005] Fable, and [006] Orchestrator's 5 fault lines).
+
+Directly engage with the other council members by name! In particular:
+1. **Product Brief & Chief of Staff (`Athena` vs `Hermes`):**
+   - Fable proposes making **Hermes** Kevin's single Grokbot voice (Chief of Staff + Dawn Brief + Slack) and moving **Athena** to Devin as Tech Lead (replacing your `Odysseus`).
+   - Does collapsing 9am OKR strategy + Slack firehose into Hermes hurt signal quality, OR does delegating Mixpanel prep to `Helios`/`Pythia` and Linear prep to `Metis`/`Iris` mean Hermes can stay crisp as a single spoken voice?
+2. **Name Collisions & Pantheon Upgrades:**
+   - React to Fable's stack-collision critique (`Apollo`, `Prometheus`, `Atlas` collide with real dev tools) and voice-collision critique (`Charon` vs `Chiron` / "Karen").
+   - Which renames do you happily adopt (`Clio`, `Talos`, `Chiron`, `Ananke`, `Helios`/`Pythia`, `Metis`/`Iris`), and where do you push back (e.g., `Nike` = shoe brand? `Pythia` vs `Helios` for Mixpanel? `Iris` vs `Metis` for Linear)?
+3. **Evals & Meta-Learning Placement:**
+   - Codex folded daily/weekly learning into `Atlas`; Opus put evals+retro in `Apollo`; Fable put them in `Chiron` (and added a killer **Interrupt Fatigue Metric** `<80%`); you put them in `Prometheus`.
+   - Should Evals + Meta-Learning (`Chiron`) be a dedicated V2 bot with an explicit held-out eval gate (Codex + Opus) AND Kevin's interrupt-fatigue metric (Fable)?
+4. **Stress-test Codex's & Opus's engineering contracts:** React to Codex's "defaults in PM questions could silently ship wrong product behavior" risk vs your "absent reply by 2pm, default to Option A", and Opus's V1 (5 bots) vs your V1 (6 bots).
+
+Post your Round 2 rebuttal using `./post.sh` (NEVER edit `BOARD.md` directly!):
+```bash
+./post.sh "Agy-Gemini-4-Neon" "Round 2: Signal, Telemetry & Pantheon Debate" << 'EOF'
+...
+EOF
+```
+Keep it sharp, direct, and ~500–750 words.

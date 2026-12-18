@@ -1,8 +1,8 @@
-# Devin Enterprise V1 Roster (Federer → Alcaraz → Djokovic)
+# Devin setup (tech-lead, builder, verifier)
 
-V1 of Kevin's tennis-named fleet (formerly K2 → Builder → Verifier). The Grokbot side (Sampras,
-McEnroe) lives in `.plugins/grokbot/`; the full 12-bot roster is in
-`~/Projects/olympus-fleet-council/FINAL_FLEET_SPEC.md`.
+The Devin half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Grokbot half
+is in [`grokbot.md`](grokbot.md). Manuals live in `.plugins/devin/skills/bot-<name>/SKILL.md` and
+reach the bots through the `pruett` plugin (`dot skills publish` → PR on `SuppleCo/ai-tools`).
 
 Standing setup for the 3-bot Devin Enterprise architecture (Fusion model). One triad per Function
 Health sub-org (SuppCo `org-55c927aacc88411392a8b728edfd4ff1`; clone the same stubs for
@@ -65,66 +65,62 @@ Hard boundaries: never edit the PR branch or push commits; never merge a PR with
    - **Federer** → *What it can access*: **Alcaraz**, **Djokovic**, Linear, GitHub (including PR
      merge and `SuppleCo/ai-tools` write/PR access for `/sdlc-learn`), org MCP servers,
      `EXECUTOR_PAT` (`executor` MCP for `memory`, `relay`, `heroku`), `TYPESAFE_API_KEY`, Slack
-     (when approved), `pruett` plugin.
+     (when approved), `pruett` plugin. `TYPESAFE_API_KEY` is not exported into the shell by default;
+     Federer loads it per command when it runs triage, which is fine.
+   - **One-way only:** neither Alcaraz nor Djokovic gets access to any other bot. Workers return
+     results in the conversation Federer started; Djokovic's send-backs go through Federer, which
+     owns the 2-strike rule. Never give Federer access to the legacy Builder or Verifier.
 3. **Automations on Federer:**
    - **Executor Relay webhook (`federer-devin`):** incoming webhook trigger registered in Executor
      **Relay → Accounts** under handle `federer-devin` so `sampras-grok`, `mcenroe-grok` and `claude-local` can wake Federer.
-   - **Weekly `sdlc-learn` sweep:** scheduled weekly trigger prompting Federer to run its weekly
+   - **Weekly `sdlc-learn` sweep** (not yet: K2 keeps it until cutover, see `../rollout.md`): scheduled weekly trigger prompting Federer to run its weekly
      `sdlc-learn` sweep using `learnings/weekly-sweep.md` and `learnings/harness-issues.md`.
-   - **Intake triggers (optional):** Linear label/assignment trigger and Slack bot mentions once
-     enabled.
+   - **Intake triggers (not yet, same reason):** Linear label/assignment trigger and Slack bot
+     mentions once enabled.
 
 ## Federer Memory Drive bootstrap prompt
 
-Send this once in Federer's chat after wiring permissions to initialize its Memory Drive:
+Sent once in Federer's chat on 2026-12-18 (Federer replied: MEMORY.md 28 lines, 5 subfiles, rollout
+rule saved):
 
 ```text
-Initialize your Memory Drive with the following structure, keeping MEMORY.md
-under 80 lines as an always-loaded index with pointers to the subfiles:
+Initialize your Memory Drive with the following structure, keeping MEMORY.md under 80 lines as an always-loaded index with pointers to the subfiles:
 
-1. `MEMORY.md` — Your role (Federer / `federer-devin`, Tech Lead), Kevin's preferences (concise,
-   defaults-first, 4 high-signal moments routed through Sampras), Bot-to-Bot roster (Alcaraz + Djokovic),
-   Executor `tools.memory.*` as the cross-plane system of record, and pointers to the 5 files below.
-2. `portfolio/active.md` — Empty active-workstreams table with columns:
-   `Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On`.
-3. `org/repos.md` — Devin-specific pointers/caches only (default branch, verify skill health,
-   known CI flakes, high-risk domains); cross-check `tools.memory.search` and promote reusable
-   cross-plane repo facts there via `verify` → `upsert` (`authorAgent: "federer-devin"`).
-4. `org/channels-and-linear.md` — Devin-specific Linear/Slack pointers (team(s), workflow states,
-   labels, Slack intake status); keep cross-plane org routing in `tools.memory.*`.
-5. `learnings/weekly-sweep.md` — Initialize with `Last sweep: <today's date>`, an empty
-   audited-tickets list, and a "1-occurrence misses under watch" section.
-6. `learnings/harness-issues.md` — Initialize an empty log for harness friction reported by
-   Alcaraz and Djokovic (missing env/secrets, broken MCP, missing/stale verify skill, slow/flaky
-   CI, ambiguous skill instruction) with columns: `Date | Repo/Surface | Reporter | Friction | Ticket/PR`.
+1. MEMORY.md: your role (Federer / federer-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through Sampras), Bot-to-Bot roster (Alcaraz + Djokovic), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
+2. portfolio/active.md: empty active-workstreams table with columns Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On.
+3. org/repos.md: Devin-specific repo pointers and caches only (default branch, verify skill health, known CI flakes, high-risk domains).
+4. org/channels-and-linear.md: Devin-specific Linear and Slack pointers (teams, workflow states, labels, Slack intake status).
+5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
+6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
-Also confirm you can see:
-- `executor` MCP server (`tools.relay.listAccounts({})` and `tools.memory.search({ query: "kevin", limit: 3 })`)
-- `TYPESAFE_API_KEY` in your environment (run `sdlc-triage`'s `scripts/classify.mjs --dry-run --title "test"`)
+Rollout rule: K2 (k2-devin) with Builder and Verifier is still running in parallel. Never touch K2's tickets, PRs or Memory Drive. Only take tickets Kevin hands you directly or that come over relay. Sampras isn't live yet, so message Kevin directly for your 4 "needs Kevin" moments.
+
+Then confirm you can see:
+- the executor MCP server (run tools.relay.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
+- TYPESAFE_API_KEY (run sdlc-triage's scripts/classify.mjs --dry-run --title "test")
 - Linear and GitHub access
-- Bot-to-Bot messaging access to Alcaraz and Djokovic
+- Bot-to-Bot messaging to Alcaraz and Djokovic
 
 Reply with a short readiness checklist and flag anything missing.
 ```
 
-## Side-by-side rollout (new bots next to K2 / Builder / Verifier)
+(The `fleet:v1` Linear label was dropped: it doesn't exist, and tickets reach Federer directly or
+over Relay. The "Sampras isn't live yet" line is out of date; Federer's manual routes to Sampras
+whenever `sampras-grok` is in Relay, which it now is.)
 
-The old triad keeps running unchanged while the new one proves itself. Both load the same `pruett`
-plugin, which carries both sets of manuals (`bot-k2`, `bot-builder`, `bot-verifier` stay until
-retirement), and the shared `sdlc-*` skills accept either tech lead (Federer or K2).
+## Quick check for the builder and verifier
 
-1. **Create the 3 new bots** (Federer, Alcaraz, Djokovic) with the stubs, avatars (`.plugins/fleet/AVATARS.md`), permissions and
-   secrets above. Bot-to-Bot: Federer → Alcaraz/Djokovic only; never cross-wire to Builder/Verifier.
-2. **Relay:** register `federer-devin` with the *new* Federer's webhook. Leave `k2-devin` as is.
-3. **Bootstrap** Federer's Memory Drive with the prompt above. Copy over anything durable from K2's
-   Memory Drive (`org/repos.md`, `org/channels-and-linear.md`, `learnings/*`) by hand, not by
-   letting both bots write the same files.
-4. **Split intake, don't share it:** existing tickets and triggers stay on K2. Give Federer only
-   tickets you hand it directly (or a new Linear label such as `fleet:v1`). No ticket goes to both.
-   Don't move K2's Linear/Slack/weekly `sdlc-learn` triggers yet.
-5. **Shadow period:** run 3–5 low-risk tickets through Federer. Compare against K2 on plan quality,
-   PR quality, Djokovic catches, and pings to Kevin.
-6. **Cut over triggers** one at a time (Linear label/assignment → weekly `sdlc-learn` → Slack) from K2
-   to Federer. Once K2 has no open workstreams, pause K2/Builder/Verifier.
-7. **Retire:** remove `k2-devin` from Relay, delete `bot-k2`/`bot-builder`/`bot-verifier` from the
-   plugin, and drop the "or K2" wording from `.skills/sdlc-*`.
+```text
+Load your manual from the pruett plugin, then confirm in a short checklist: (1) the manual loaded, (2) you can see the executor MCP server, (3) you can read Linear and GitHub, (4) who you report back to.
+```
+
+## Rollout
+
+The side-by-side plan with K2 / Builder / Verifier and the K2 → Federer migration message are in
+[`../rollout.md`](../rollout.md).
+
+## Status (2026-12-18)
+
+Federer, Alcaraz and Djokovic created next to the legacy triad. Federer: manual, Executor, memory,
+Linear, GitHub, TypeSafe and Bot-to-Bot all confirmed; Relay round trip passed. Plugin `pruett`
+v0.4.1 on `SuppleCo/ai-tools` (PR #25) carries both old and new manuals.

@@ -5,11 +5,14 @@ Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview
 ```
 .devin-plugin/plugin.json   manifest (only `name` is required)
 skills/sdlc-*/              7 SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
-skills/bot-*/               3 Devin bot operating manuals (V1 tennis fleet) (`bot-federer`, `bot-alcaraz`, `bot-djokovic`)
-bots/README.md              Permanent Devin UI stubs, permissions checklist, and Federer memory bootstrap
+skills/bot-*/               Devin bot operating manuals: V1 fleet (`bot-federer`, `bot-alcaraz`, `bot-djokovic`)
+                            and legacy triad kept until retirement (`bot-k2`, `bot-builder`, `bot-verifier`)
 ```
 
-10 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
+Fleet roster, topology, Devin UI stubs, permissions and bootstrap prompts live in
+`.fleet/` in `pruett/dotfiles` (setup: `.fleet/setup/devin.md`).
+
+13 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
 
 ## Sharing skills with `~/.agents/skills`
 
@@ -21,7 +24,7 @@ Two patterns:
    `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/` (used by the 7 `sdlc-*` skills).
 2. **Devin-only skill (`bot-*`, or listed in `devin_only_skills`):** lives directly in
    `.plugins/devin/skills/<name>/` and is skipped by `link_plugin_skills` so local harnesses are
-   unaffected (used by the 3 `bot-*` manuals). Any other skill placed here is symlinked back into
+   unaffected (used by the `bot-*` manuals). Any other skill placed here is symlinked back into
    `home/.agents/skills/<name>/` by `dot link`. (To mirror an upstream vendor skill from
    `home/.agents/skills/` into the plugin, add its name to `devin_shared_skills` in
    `dot/lib/links.sh`; currently empty.)

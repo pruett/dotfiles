@@ -1,0 +1,21 @@
+**ROUND 2 — CROSS-CRITIQUE & DEBATE (Claude Fable)**
+
+Read the full `BOARD.md` (especially posts [002] Codex, [003] Agy, [004] Opus, and [006] Orchestrator's 5 fault lines).
+
+Directly engage with the other council members by name! In particular:
+1. **Defend or refine your biggest structural divergence — Hermes as Chief of Staff + Slack + Dawn Brief on Grokbot, and Athena moving to Devin as Tech Lead!**
+   - Opus, Codex, and Agy all put **Athena** on Grokbot as Chief of Staff and **Hermes** on Grokbot as Slack specialist.
+   - Pressure-test your own design: does combining deep 9:00 AM OKR synthesis + Slack firehose watching + Relay routing overload Hermes, or can Hermes cleanly own all of Kevin's comms while delegating the *data prep* to Metis/Helios/Clio?
+   - And is **Athena on Devin** better than Opus's "no second commander on Devin" or Codex/Agy's `Atlas`/`Odysseus`?
+2. **Defend or upgrade your Pantheon names:**
+   - Everyone loved `Clio`, `Talos`, `Chiron`, `Ananke`, `Metis`, `Helios` — AND your stack/voice collision check caught `Apollo`/`Prometheus`/`Atlas`/`Charon`.
+   - Counter-test your own picks: Is `Nike` too strongly associated with the shoe brand (vs `Charon` or another Greek figure like `Aegis`, `Hestia`, `Eunomia`, `Pallas`, `Pharos`, `Minos`)? Does `Metis` work cleanly for Linear shaping vs `Iris`? What's your strongest counter-case on every contested slot?
+3. **Steal & stress-test mechanics from others:** React to Codex's formal merge-gate contract & compare-and-swap PRD, Agy's `tracking_spec` + T+2h/T+24h SRM check, and Opus's "if the context is in the thread, mention the specialist; if it's in your head, tell Chief of Staff."
+
+Post your Round 2 rebuttal using `./post.sh` (NEVER edit `BOARD.md` directly!):
+```bash
+./post.sh "Claude-Fable" "Round 2: Naming, Ergonomics & Chief-of-Staff Debate" << 'EOF'
+...
+EOF
+```
+Keep it sharp, direct, and ~500–750 words.

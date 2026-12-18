@@ -1,8 +1,7 @@
-# Grokbot V1 Roster (Sampras, McEnroe)
+# Grokbot setup (chief-of-staff, shaper)
 
-The Grokbot half of Kevin's tennis-named fleet. The Devin half (Federer → Alcaraz → Djokovic) is in
-`.plugins/devin/bots/README.md`; the full 12-bot roster is in
-`~/Projects/olympus-fleet-council/FINAL_FLEET_SPEC.md`.
+The Grokbot half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Devin half
+is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name>/SKILL.md`.
 
 | Bot | Handle | Role | Manual |
 |---|---|---|---|
@@ -15,7 +14,10 @@ Grokbot has no plugin system, so each bot's instructions are a short stub that t
 manual from this repo through Executor's GitHub app on every run. Edit the manual here, push to
 `pruett/dotfiles` `main`, and both bots pick it up on their next run, with no UI edits.
 
-The read, tested from Executor (returns the file as plain text):
+The read, tested from Executor. **Known issue (2026-12-18):** from inside Grokbot,
+`get_file_contents` returns a resource handle without the text, and both bots fell back to
+`tools.github.api.repos.getContent` on their own. Next stub revision should name `repos.getContent`
+first (see `../open-issues.md`).
 
 ```js
 tools.github.mcp.get_file_contents({
@@ -44,22 +46,25 @@ Hard boundaries (V1): draft only, never write to Linear or Figma; send every mem
 ## Setup checklist (per bot)
 
 1. **Create the bot** in Grokbot with its display name, avatar (style, prompt and finishing step in
-   `.plugins/fleet/AVATARS.md`), and the stub above as its instructions.
+   `.fleet/avatars/AVATARS.md`), and the stub above as its instructions.
 2. **Executor MCP:** add `https://mcp.executor.sh/mcp` (or a scoped connection URL) as a custom
-   Streamable HTTP MCP connector and authenticate. It reaches Slack, Linear, Mixpanel, Figma, Google
-   Calendar, `memory`, and `relay`.
+   Streamable HTTP MCP connector and authenticate (shows in Grokbot as `user-Executor--pruett-work`).
+   It reaches Linear, Mixpanel, Figma, Google Calendar, GitHub, `memory`, and `relay`.
+   **Slack** comes from Grokbot's own org Slack connector (`Slack--suppco`), not Executor: Executor's
+   `slack` app exposes no tools. Only the chief of staff gets Slack.
 3. **Relay webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
    secret in Executor **Relay → Accounts** under the bot's handle (`sampras-grok` /
    `mcenroe-grok`). Check with `tools.relay.listAccounts({})`.
 4. **Schedules and triggers:**
    - Sampras: daily 8:45am ET Dawn Brief (weekdays); Slack @mentions; relay wakeups.
-   - McEnroe: hourly sweep of Kevin's open Linear tickets; Linear assignment/comment trigger if
-     Grokbot offers one; daily 8:30am ET ranked list to Sampras; relay wakeups.
+   - McEnroe: hourly sweep of Kevin's open Linear tickets (set up as weekdays 8am–7pm ET); daily
+     8:30am ET ranked list to Sampras (weekdays); relay wakeups. Both routines are muted in Kevin's
+     chat so results go only to Sampras.
 5. **Who can message whom:** only Sampras may DM or @mention Kevin. If Grokbot or Executor lets you
    restrict Slack DMs per bot, turn it off for McEnroe, then test by asking McEnroe to DM you and
-   confirming it can't.
+   confirming it can't. (Done: McEnroe has no Slack connector at all.)
 6. **Ava stays up during the changeover:** create Sampras as a new bot next to Ava; don't rename
-   Ava. Once Sampras has run the Dawn Brief well for a week, move Ava's schedules to Sampras, then
+   Ava (see `../rollout.md`). Once Sampras has run the Dawn Brief well for a week, move Ava's schedules to Sampras, then
    pause Ava and remove `ava-grok` from Relay once nothing dispatches to it.
 
 ## First-run check
@@ -71,3 +76,10 @@ Load your manual, then confirm: (1) you can reach executor (tools.relay.listAcco
 tools.memory.search({ query: "kevin", limit: 3 })), (2) you can read Slack, Linear, Mixpanel and Figma
 through executor, (3) your handle is registered in relay. Reply with a short readiness checklist.
 ```
+
+(3) is "no" until step 3 is done. Then run the Relay round trip in [`../relay.md`](../relay.md).
+
+## Status (2026-12-18)
+
+Sampras and McEnroe created, first-run checks passed, webhooks registered, Relay round trips passed.
+OKRs not yet stored in memory, so ranking and the Dawn Brief have nothing to score against.

@@ -1,0 +1,13 @@
+# Open issues
+
+| Issue | Impact | Fix |
+|---|---|---|
+| Grokbot stubs name `tools.github.mcp.get_file_contents`, which returns a resource handle without text inside Grokbot | Both Grok bots fall back to `tools.github.api.repos.getContent` on their own; if the fallback ever fails, the stub says stop | Next stub revision names `repos.getContent` first; re-paste both stubs |
+| No OKRs in `tools.memory` (scope `work`) | Shaper ranking and the Dawn Brief have nothing to score against | Send the chief of staff this quarter's OKRs to store |
+| `tools.memory.search("kevin")` returns 0 items | Shared memory is empty; bots know only what their manuals say | Fills as bots work; seed preferences and repo facts if needed |
+| Executor `slack` app exposes 0 tools | Nothing, since the chief of staff uses Grokbot's Slack connector | Reconnect Slack in Executor only if a Devin bot needs Slack |
+| `ava-grok` still registered in Relay | A dispatch to it would go nowhere if Ava is gone | Confirm Ava's status; remove the handle |
+| Tech-lead bootstrap said "Sampras isn't live yet" | Stale line in Federer's Memory Drive; its manual already routes to Sampras now that it's in Relay | Tell Federer once: "Sampras is live in Relay; route needs-Kevin to it" |
+| Relay envelope and ledger not built to the spec | No `prd_rev` pinning, idempotency, or replay safety yet | `rollout.md` → Plumbing still to build |
+| Phase 2/3 roles have no manuals | Can't create those bots yet | Write after the naming decision |
+| Engineering sub-org (`org-a94de963e237474b80860f8ebaf8546c`) has no triad | Only SuppCo is covered | Clone the Devin setup there when needed |
