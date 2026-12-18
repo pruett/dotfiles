@@ -15,7 +15,7 @@ finishing step below if a result isn't crisp enough.
 
 <!-- fleet:avatar-prompt -->
 ```text
-Make your profile avatar: a square 1:1 retro 16-bit console pixel-art portrait of [NAME]. [REFERENCE] Render him as a living person. Pure black and white only: every pixel is either black or white, no grays and no color, with all shading, skin and hair tones done by heavy ordered (Bayer 4×4) dithering. True 64×64 pixel grid with big visible square pixels, crisp hard pixel edges, no anti-aliasing, no blur. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background: white, with a sparse dither that darkens toward the bottom. No text, no logos, no props.
+Make your profile avatar: a square 1:1 retro 16-bit console character portrait of [NAME]. [REFERENCE] Render him as a living person. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. 1-bit: pure black and white only, no grays and no color. Heavy ordered (Bayer 4×4) dithering everywhere, with the crosshatch dot pattern clearly visible: every midtone of skin, hair, beard and clothing is a black-and-white dither pattern, never a solid fill. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, [EXPRESSION], friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered vertical gradient from white at the top to near-black at the bottom, dithered across its full height. No text, no logos, no props.
 
 [FACE]
 ```
