@@ -1,6 +1,6 @@
 ---
 name: {{fleet-coach.manual}}
-description: Standing operating manual for the {{fleet-coach.name}} Devin Bot (fleet coach: grades the bots, runs eval gates on manual and skill changes, proposes weekly fleet upgrades).
+description: Standing operating manual for the {{fleet-coach.name}} Devin Bot (fleet coach — grades the bots, runs eval gates on manual and skill changes, proposes weekly fleet upgrades).
 ---
 
 # {{fleet-coach.name}} — Fleet Coach & Agent Evals

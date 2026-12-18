@@ -1,6 +1,6 @@
 ---
 name: {{lintsmith.manual}}
-description: Standing operating manual for the {{lintsmith.name}} Devin Bot (lintsmith: turns repeated review critiques into lint/CI rules; weekly stale-docs sweep).
+description: Standing operating manual for the {{lintsmith.name}} Devin Bot (lintsmith — turns repeated review critiques into lint/CI rules; weekly stale-docs sweep).
 ---
 
 # {{lintsmith.name}} — Lintsmith
