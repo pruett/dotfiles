@@ -36,7 +36,7 @@ Compute and append one `eval_result` row (`data.kind: "daily"`):
   merge, PRs merged with stale `prd_rev` or `head_sha` (should be 0).
 - **Relay health:** failed webhook deliveries, tasks stuck in `dispatched` over 2 hours.
 Silence means healthy. Only a regression goes anywhere: relay it to Franklin
-(`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) as one line with the number and its source.
+(`franklin-grok`) as one line with the number and its source.
 
 ## 2. Eval suites and gates
 - For each bot keep a held-out suite in `SuppleCo/ai-tools` under `evals/<role>/`: real cases

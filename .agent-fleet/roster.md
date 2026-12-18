@@ -14,11 +14,11 @@ under their tennis names until each is recreated under its Giants name (`rollout
 <!-- fleet:roster -->
 | Role id | Title | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |
 |---|---|---|---|---|---|---|---|---|---|
-| `chief-of-staff` | Wingman | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Created 2026-12-18; Relay round trip passed; Dawn Brief stays on Sampras until proven | Sampras `sampras-grok` |
-| `shaper` | Shaper | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Created 2026-12-18; Relay round trip and Slack refusal test passed; sweeps stay on McEnroe until proven | McEnroe `mcenroe-grok` |
-| `tech-lead` | Lead | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip and bootstrap passed | Federer `federer-devin` |
-| `builder` | Builder | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check passed | Alcaraz `alcaraz-devin` |
-| `verifier` | Verifier | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check passed | Djokovic `djokovic-devin` |
+| `chief-of-staff` | Wingman | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Live 2026-12-18; Relay round trip passed; owns the Dawn Brief |  |
+| `shaper` | Shaper | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Live 2026-12-18; Relay round trip and Slack refusal test passed; owns the ticket sweeps |  |
+| `tech-lead` | Lead | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip and bootstrap passed |  |
+| `builder` | Builder | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check passed |  |
+| `verifier` | Verifier | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check passed |  |
 | `fleet-coach` | Coach | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | `bot-darwin` | V2 (first) | Manual and stub ready; bot not created |  |
 | `hill-climber` | Optimizer | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin`¹ | `bot-edison` | V2 | Manual and stub ready; bot not created |  |
 | `scribe` | Scribe | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | `bot-herodotus` | V2 | Created 2026-12-18; Relay round trip and appendLedger passed; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then |  |
@@ -44,15 +44,15 @@ The tennis-named V1 bots become legacy too once their Giants replacements are li
 <!-- fleet:legacy -->
 | Old bot | Replaced by | Relay handle | Manual | Status |
 |---|---|---|---|---|
-| Sampras (Grokbot) | `chief-of-staff` | `sampras-grok` | `.plugins/grokbot/skills/bot-sampras` | Running until Franklin is proven |
-| McEnroe (Grokbot) | `shaper` | `mcenroe-grok` | `.plugins/grokbot/skills/bot-mcenroe` | Running until Socrates is proven |
-| Federer (Devin) | `tech-lead` | `federer-devin` | `.plugins/devin/skills/bot-federer` | Running until Aristotle is proven |
-| Alcaraz (Devin) | `builder` | `alcaraz-devin` | `.plugins/devin/skills/bot-alcaraz` | Running until Archimedes is proven |
-| Djokovic (Devin) | `verifier` | `djokovic-devin` | `.plugins/devin/skills/bot-djokovic` | Running until Turing is proven |
+| Sampras (Grokbot) | `chief-of-staff` | `sampras-grok` | none in repo | Deleted 2026-12-18 at cutover |
+| McEnroe (Grokbot) | `shaper` | `mcenroe-grok` | none in repo | Deleted 2026-12-18 at cutover |
+| Federer (Devin) | `tech-lead` | `federer-devin` | none in repo | Deleted 2026-12-18 at cutover |
+| Alcaraz (Devin) | `builder` | `alcaraz-devin` | none in repo | Deleted 2026-12-18 at cutover |
+| Djokovic (Devin) | `verifier` | `djokovic-devin` | none in repo | Deleted 2026-12-18 at cutover |
 | Ava (Grokbot) | `chief-of-staff` | `ava-grok` | none in repo | `ava-grok` no longer in Relay (2026-12-18); bot likely deleted |
-| K2 (Devin) | `tech-lead` | `k2-devin` | `.plugins/devin/skills/bot-k2` | Running; owns existing tickets and triggers |
-| Builder (Devin) | `builder` | — | `.plugins/devin/skills/bot-builder` | Running under K2 |
-| Verifier (Devin) | `verifier` | — | `.plugins/devin/skills/bot-verifier` | Running under K2 |
+| K2 (Devin) | `tech-lead` | `k2-devin` | none in repo | Deleted 2026-12-18 at cutover |
+| Builder (Devin) | `builder` | — | none in repo | Deleted 2026-12-18 at cutover |
+| Verifier (Devin) | `verifier` | — | none in repo | Deleted 2026-12-18 at cutover |
 <!-- /fleet:legacy -->
 
 ## Naming history

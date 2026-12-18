@@ -1,5 +1,9 @@
 # Handoff: get the Giants fleet up and running
 
+> **2026-12-18: cutover done.** Kevin deleted every tennis and legacy bot (Sampras, McEnroe, Federer,
+> Alcaraz, Djokovic, K2, Builder, Verifier). The Giants fleet is the only fleet; tennis references
+> below are history. Live state: `roster.md` (generated from `fleet.ts`).
+
 You're picking up a long-running workstream with Kevin: building his cross-platform agent fleet
 (Grokbot + Devin, bridged by Executor and its Relay app). The previous session (Claude Code,
 2026-12-18) centralized everything in `~/.dotfiles/.agent-fleet/` and locked the naming theme. Your

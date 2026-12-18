@@ -1,5 +1,9 @@
 # Rollout
 
+> **2026-12-18: cutover done.** Kevin deleted every tennis and legacy bot (Sampras, McEnroe, Federer,
+> Alcaraz, Djokovic, K2, Builder, Verifier). The Giants fleet is the only fleet; tennis references
+> below are history. Live state: `roster.md` (generated from `fleet.ts`).
+
 Two tracks: the **phases** that grow the fleet from 5 to 12 bots (from the spec §5), and the
 **changeover** from the legacy bots (Ava, K2, Builder, Verifier) to the V1 bots. Roles, not names;
 see `roster.md`.

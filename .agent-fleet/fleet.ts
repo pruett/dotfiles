@@ -111,15 +111,14 @@ const devinWorker = (intro: string, boundaries: string) => [
 export const bots: Bot[] = [
   {
     role: "chief-of-staff",
-    wakeable: true, schedules: ["Slack @mentions", "Relay wakeups", "Weekdays 8:45am ET: Dawn Brief (turn on only when Sampras\u2019s is turned off)"],
+    wakeable: true, schedules: ["Slack @mentions", "Relay wakeups", "Weekdays 8:45am ET: Dawn Brief"],
     summary: "Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin",
     platform: "grokbot",
     name: "Franklin",
     phase: "V1",
     why: "Diplomat and America's first Postmaster General: every message to Kevin goes through him",
-    status: "Created 2026-12-18; Relay round trip passed; Dawn Brief stays on Sampras until proven",
+    status: "Live 2026-12-18; Relay round trip passed; owns the Dawn Brief",
     relay: { registered: true, tested: "tsk_1834970f37" },
-    liveAs: { name: "Sampras", handle: "sampras-grok", manual: "bot-sampras", relay: { registered: true, tested: "tsk_3aa3aee668" } },
     manual: true,
     avatar: {
       figure: "Benjamin Franklin",
@@ -135,15 +134,14 @@ export const bots: Bot[] = [
   },
   {
     role: "shaper",
-    wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 8am\u20137pm ET: ticket sweep (move from McEnroe at cutover)", "Weekdays 8:30am ET: ranked list to the chief of staff (move from McEnroe at cutover)"],
+    wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 8am\u20137pm ET: ticket sweep", "Weekdays 8:30am ET: ranked list to the chief of staff"],
     summary: "Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only)",
     platform: "grokbot",
     name: "Socrates",
     phase: "V1",
     why: "The Socratic method: asks questions until the idea holds up",
-    status: "Created 2026-12-18; Relay round trip and Slack refusal test passed; sweeps stay on McEnroe until proven",
+    status: "Live 2026-12-18; Relay round trip and Slack refusal test passed; owns the ticket sweeps",
     relay: { registered: true, tested: "tsk_d4d2a08ec6" },
-    liveAs: { name: "McEnroe", handle: "mcenroe-grok", manual: "bot-mcenroe", relay: { registered: true, tested: "tsk_004b6997f7" } },
     manual: true,
     avatar: {
       figure: "Socrates",
@@ -159,7 +157,7 @@ export const bots: Bot[] = [
   },
   {
     role: "tech-lead",
-    wakeable: true, schedules: ["Relay wakeups", "Weekly sdlc-learn sweep (move from K2 at cutover)", "Linear assignment trigger (move from K2 at cutover)"],
+    wakeable: true, schedules: ["Relay wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
@@ -167,7 +165,6 @@ export const bots: Bot[] = [
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
     status: "Created 2026-12-18; Relay round trip and bootstrap passed",
     relay: { registered: true, tested: "tsk_20dc7e190a" },
-    liveAs: { name: "Federer", handle: "federer-devin", manual: "bot-federer", relay: { registered: true, tested: "tsk_48c4f56a96" } },
     manual: true,
     avatar: {
       figure: "Aristotle",
@@ -191,7 +188,6 @@ export const bots: Bot[] = [
     why: "The engineer: \"Give me a lever and I'll move the world\"",
     status: "Created 2026-12-18; quick check passed",
     relay: { registered: false, note: "Can't reply over Relay by design; nothing should dispatch to it" },
-    liveAs: { name: "Alcaraz", handle: "alcaraz-devin", manual: "bot-alcaraz", relay: { registered: true, note: "not tested; nothing should dispatch to it" } },
     workerOnly: true,
     manual: true,
     avatar: {
@@ -215,7 +211,6 @@ export const bots: Bot[] = [
     why: "The Turing test: is it really what it claims to be?",
     status: "Created 2026-12-18; quick check passed",
     relay: { registered: false, note: "Same as builder" },
-    liveAs: { name: "Djokovic", handle: "djokovic-devin", manual: "bot-djokovic", relay: { registered: true, note: "not tested; nothing should dispatch to it" } },
     workerOnly: true,
     manual: true,
     avatar: {
@@ -310,10 +305,15 @@ export const bots: Bot[] = [
 ];
 
 export const legacy: LegacyBot[] = [
+  { name: "Sampras", platform: "grokbot", replacedBy: "chief-of-staff", handle: "sampras-grok", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "McEnroe", platform: "grokbot", replacedBy: "shaper", handle: "mcenroe-grok", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "Federer", platform: "devin", replacedBy: "tech-lead", handle: "federer-devin", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "Alcaraz", platform: "devin", replacedBy: "builder", handle: "alcaraz-devin", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "Djokovic", platform: "devin", replacedBy: "verifier", handle: "djokovic-devin", status: "Deleted 2026-12-18 at cutover", running: false },
   { name: "Ava", platform: "grokbot", replacedBy: "chief-of-staff", handle: "ava-grok", status: "`ava-grok` no longer in Relay (2026-12-18); bot likely deleted", running: false },
-  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", manual: "bot-k2", status: "Running; owns existing tickets and triggers", running: true, relay: { registered: true, note: "in use; remove at retirement" } },
-  { name: "Builder", platform: "devin", replacedBy: "builder", manual: "bot-builder", status: "Running under K2", running: true },
-  { name: "Verifier", platform: "devin", replacedBy: "verifier", manual: "bot-verifier", status: "Running under K2", running: true },
+  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "Builder", platform: "devin", replacedBy: "builder", status: "Deleted 2026-12-18 at cutover", running: false },
+  { name: "Verifier", platform: "devin", replacedBy: "verifier", status: "Deleted 2026-12-18 at cutover", running: false },
 ];
 
 function planned(

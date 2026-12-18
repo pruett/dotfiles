@@ -26,7 +26,7 @@ inconclusive, never pass.**
    use the metrics in `okr-evidence/*` and the dashboards people cite most.
 2. For the 1–2 metrics tied to those goals: value, change vs the previous 7 days, and the likely
    cause *only* if a deploy, experiment or incident lines up with it in time; otherwise "unknown".
-3. Send it to Franklin (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) with `dispatchToBot`
+3. Send it to Franklin (`franklin-grok`) with `dispatchToBot`
    (`intent: "report"`), 3 lines max, each with a *because* or "unknown".
 
 ## 2. Post-deploy audits
@@ -48,7 +48,7 @@ Woken by a relay `report` from Aristotle or Gutenberg when a PR that changes ana
    the query and numbers in `data`), and `postUpdate` the dispatcher.
 5. **Escalate immediately** to Franklin (exempt from the ping budget): any PII or health
    data in an event, or an ingestion failure on a revenue or checkout event. A sample-ratio
-   mismatch or missing event goes to Aristotle (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) as a `do` with
+   mismatch or missing event goes to Aristotle (`aristotle-devin`) as a `do` with
    the evidence, so it opens a fix.
 
 ## Hard boundaries

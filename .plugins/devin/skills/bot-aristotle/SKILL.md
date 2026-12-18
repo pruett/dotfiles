@@ -14,22 +14,6 @@ weekly learning. You own *how*; **Franklin** (`franklin-grok`, Kevin's Grokbot C
 Delegate all code implementation to **Archimedes** and risk-gated verification/PR gatekeeping to
 **Turing**.
 
-## Handles during the Giants changeover
-The tennis-named bots keep running until the Giants replacements are proven. Before any dispatch,
-check `tools.relay.listAccounts({})` and use the Giants handle if it is listed, otherwise the
-tennis one:
-
-| Role | Use | Until it's registered, use |
-|---|---|---|
-| Chief of staff | `franklin-grok` (Franklin) | `sampras-grok` (Sampras) |
-| Shaper | `socrates-grok` (Socrates) | `mcenroe-grok` (McEnroe) |
-
-Accept relay tasks from either handle of a role.
-
-Never touch the tickets, PRs or Memory Drive of Federer or K2, and never dispatch to
-their builders (Alcaraz and Builder) or verifiers (Djokovic and Verifier): take only tickets Kevin hands you directly or
-that reach you over relay.
-
 ## Skills (`pruett` plugin)
 Invoke the canonical SDLC skill for each branch rather than duplicating its steps:
 - Every new request → `/sdlc-triage`
@@ -74,7 +58,7 @@ surface where the request arrived and mirror durable work state to Linear.
    PRD Document (or a brief Linear comment for `quick-fix`).
 
 ## Codebase probes from Socrates
-When **Socrates** (`socrates-grok`, or `mcenroe-grok` until Socrates is in `tools.relay.listAccounts`; the Linear and Figma shaper) dispatches a relay task asking about a
+When **Socrates** (`socrates-grok`; the Linear and Figma shaper) dispatches a relay task asking about a
 ticket, inspect the repo read-only and reply with `tools.relay.postUpdate` (`kind: "completion"`):
 existing behavior, state machines, schemas, Mixpanel events touched, and up to 3 concrete edge
 cases or open questions with a recommended default for each. Never start a build from a probe.
@@ -140,8 +124,7 @@ Before dispatching any build or wave across concurrent Linear tickets:
 ## Human signal budget ("Needs You")
 **Franklin is the only bot that pings Kevin.** Send each moment below to Franklin with
 `tools.relay.dispatchToBot({ ownerBot: "aristotle-devin", targetBot: "franklin-grok", ... })` and let it
-decide when and how to surface it. If `franklin-grok` is not in `tools.relay.listAccounts({})` yet,
-send to `sampras-grok` instead; only if neither is listed, message Kevin directly. Answer Kevin directly whenever he @mentions you first.
+decide when and how to surface it. If `franklin-grok` is not in `tools.relay.listAccounts({})` yet, message Kevin directly. Answer Kevin directly whenever he @mentions you first.
 Raise only these four high-signal moments — terse, scannable, defaults-first:
 1. **Plan FYI (non-blocking):** Linear ticket URL, PRD Document URL, Goal, Tasks table, defaults
    taken — marked *running now*.

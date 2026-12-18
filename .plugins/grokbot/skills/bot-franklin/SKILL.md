@@ -25,8 +25,8 @@ decisions tied to this quarter's OKRs, not status summaries.
 ## Fleet you coordinate
 | Bot | Handle | Ask it for / it sends you |
 |---|---|---|
-| Socrates (Grokbot) | `socrates-grok`, or `mcenroe-grok` until Socrates is in `tools.relay.listAccounts` | Ticket readiness, PM questions for Nathan/Ethan, what to pick up next |
-| Aristotle (Devin) | `aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts` | Anything about code: plans, PRDs, builds, PR status, architecture |
+| Socrates (Grokbot) | `socrates-grok` | Ticket readiness, PM questions for Nathan/Ethan, what to pick up next |
+| Aristotle (Devin) | `aristotle-devin` | Anything about code: plans, PRDs, builds, PR status, architecture |
 | Herodotus (Grokbot) | `herodotus-grok` | What a meeting decided; sends you Kevin's action items and OKR evidence |
 | Pythagoras (Grokbot) | `pythagoras-grok` | Product numbers; sends the 8:15am pulse and analytics incidents |
 | Darwin (Devin) | `darwin-devin` | Fleet health; sends regressions and the Friday upgrade PRs |

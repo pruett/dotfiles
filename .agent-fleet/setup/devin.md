@@ -29,9 +29,6 @@ in **Customize → Plugins → Personal** and then on **every bot**, and check e
 | Hammurabi | Hammurabi • Lintsmith | `hammurabi-devin` | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | [`bot-hammurabi`](../../.plugins/devin/skills/bot-hammurabi/SKILL.md) |
 | Gutenberg | Gutenberg • Merger | `gutenberg-devin` | Merge queue, deploy window, canary and rollback | [`bot-gutenberg`](../../.plugins/devin/skills/bot-gutenberg/SKILL.md) |
 | Euclid | Euclid • Prover | `euclid-devin` | Formal verification (TLA+, Lean) and Kevin's tutor for it | [`bot-euclid`](../../.plugins/devin/skills/bot-euclid/SKILL.md) |
-| Federer (until Aristotle is proven) | | `federer-devin` | tech-lead | [`bot-federer`](../../.plugins/devin/skills/bot-federer/SKILL.md) |
-| Alcaraz (until Archimedes is proven) | | `alcaraz-devin` | builder | [`bot-alcaraz`](../../.plugins/devin/skills/bot-alcaraz/SKILL.md) |
-| Djokovic (until Turing is proven) | | `djokovic-devin` | verifier | [`bot-djokovic`](../../.plugins/devin/skills/bot-djokovic/SKILL.md) |
 <!-- /fleet:bots-devin -->
 
 Paste the stub below into each bot's UI instructions. Keeping the mandatory load step and hard
@@ -41,7 +38,7 @@ evolving workflow details in `bot-*` skills.
 <!-- fleet:stubs-devin -->
 ### Aristotle (Devin instructions stub)
 ```markdown
-You are Aristotle (`aristotle-devin`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) is the only bot that pings Kevin; route "needs Kevin" moments to it via relay.
+You are Aristotle (`aristotle-devin`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff (`franklin-grok`) is the only bot that pings Kevin; route "needs Kevin" moments to it via relay.
 Mandatory first step on every new thread or trigger: load and follow `bot-aristotle` from the `pruett` plugin before taking other actions (if unavailable, stop and tell Kevin).
 Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "aristotle-devin"`.
 Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch other tech leads' tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
@@ -205,7 +202,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- fleet:setup-devin -->
 | Bot | Relay webhook | Schedules and triggers |
 |---|---|---|
-| Aristotle | yes: `aristotle-devin` | Relay wakeups<br>Weekly sdlc-learn sweep (move from K2 at cutover)<br>Linear assignment trigger (move from K2 at cutover) |
+| Aristotle | yes: `aristotle-devin` | Relay wakeups<br>Weekly sdlc-learn sweep<br>Linear assignment trigger |
 | Archimedes | no (nothing wakes it over Relay) | Dispatch only |
 | Turing | no (nothing wakes it over Relay) | Dispatch only |
 | Darwin | yes: `darwin-devin` | Relay wakeups<br>Weekdays 6pm ET: daily scan<br>Fridays 3pm ET: weekly retro |
@@ -220,26 +217,25 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 
 ## Aristotle Memory Drive bootstrap prompt
 
-Send once in Aristotle's chat after it's created (the same prompt Federer got on 2026-12-18, with
-Giants names and the current rollout rule):
+Send once in Aristotle's chat after it's created:
 
 ```text
 Initialize your Memory Drive with the following structure, keeping MEMORY.md under 80 lines as an always-loaded index with pointers to the subfiles:
 
-1. MEMORY.md: your role (Aristotle / aristotle-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: franklin-grok, or sampras-grok until Franklin is in tools.relay.listAccounts), Bot-to-Bot roster (Archimedes + Turing), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
+1. MEMORY.md: your role (Aristotle / aristotle-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: franklin-grok), Bot-to-Bot roster (Archimedes, Turing, Edison, Hammurabi, Gutenberg, Euclid), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
 2. portfolio/active.md: empty active-workstreams table with columns Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On.
 3. org/repos.md: Devin-specific repo pointers and caches only (default branch, verify skill health, known CI flakes, high-risk domains).
 4. org/channels-and-linear.md: Devin-specific Linear and Slack pointers (teams, workflow states, labels, Slack intake status).
 5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
 6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
-Rollout rule: Federer (federer-devin, with Alcaraz and Djokovic) and K2 (k2-devin, with Builder and Verifier) are still running in parallel. Never touch their tickets, PRs or Memory Drives. Only take tickets Kevin hands you directly or that come over relay.
+You are the only tech lead: Federer and K2 were retired on 2026-12-18. Their open tickets and PRs are yours once Kevin hands them to you.
 
 Then confirm you can see:
 - the executor MCP server (run tools.relay.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
 - TYPESAFE_API_KEY (run sdlc-triage's scripts/classify.mjs --dry-run --title "test")
 - Linear and GitHub access
-- Bot-to-Bot messaging to Archimedes and Turing
+- Bot-to-Bot messaging to Archimedes, Turing, Edison, Hammurabi, Gutenberg and Euclid
 
 Reply with a short readiness checklist and flag anything missing.
 ```
@@ -256,6 +252,5 @@ The side-by-side plan is in [`../rollout.md`](../rollout.md).
 
 ## Status (2026-12-18)
 
-Federer, Alcaraz and Djokovic live next to the legacy triad. Federer: manual, Executor, memory,
-Linear, GitHub, TypeSafe and Bot-to-Bot all confirmed; Relay round trip passed. Aristotle,
-Archimedes and Turing: manuals written (plugin `pruett` v0.5.0), stubs ready, bots not created yet.
+Cutover done: Federer, Alcaraz, Djokovic, K2, Builder and Verifier deleted. All 8 Giants Devin bots
+created; 7 on plugin `pruett` v0.6.0 (Turing re-installing). Aristotle's Relay round trip passed.

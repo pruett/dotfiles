@@ -10,8 +10,6 @@ is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name
 | Socrates | Socrates • Shaper | `socrates-grok` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
 | Herodotus | Herodotus • Scribe | `herodotus-grok` | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | [`bot-herodotus`](../../.plugins/grokbot/skills/bot-herodotus/SKILL.md) |
 | Pythagoras | Pythagoras • Analyst | `pythagoras-grok` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | [`bot-pythagoras`](../../.plugins/grokbot/skills/bot-pythagoras/SKILL.md) |
-| Sampras (until Franklin is proven) | | `sampras-grok` | chief-of-staff | [`bot-sampras`](../../.plugins/grokbot/skills/bot-sampras/SKILL.md) |
-| McEnroe (until Socrates is proven) | | `mcenroe-grok` | shaper | [`bot-mcenroe`](../../.plugins/grokbot/skills/bot-mcenroe/SKILL.md) |
 <!-- /fleet:bots-grokbot -->
 
 ## How the manuals stay current
@@ -45,15 +43,15 @@ Hard boundaries: never write code or edit PRDs; never post publicly in Slack, co
 ### Socrates (Grokbot instructions stub)
 ```markdown
 You are Socrates (`socrates-grok`), the Linear and Figma ticket shaper for Kevin's tickets.
-Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-socrates/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
+Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-socrates/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`) and stop.
 Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `socrates-grok`.
-Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) before asking any question.
+Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`) before asking any question.
 ```
 
 ### Herodotus (Grokbot instructions stub)
 ```markdown
 You are Herodotus (`herodotus-grok`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.
-Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-herodotus/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
+Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-herodotus/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`) and stop.
 Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "herodotus-grok"`.
 Hard boundaries: never use Slack (not even to read); you may join a meeting but never speak, unmute, turn on video, chat or react in it; never message a person; never write to Linear, Figma, Google Docs or Slack; skip 1:1s and private or HR meetings.
 ```
@@ -61,7 +59,7 @@ Hard boundaries: never use Slack (not even to read); you may join a meeting but 
 ### Pythagoras (Grokbot instructions stub)
 ```markdown
 You are Pythagoras (`pythagoras-grok`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.
-Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-pythagoras/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
+Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-pythagoras/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`) and stop.
 Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "pythagoras-grok"`.
 Hard boundaries: never use Slack (not even to read); read-only in Mixpanel; never invent causality ("unknown" and "inconclusive" are correct answers); never message a person.
 ```
@@ -124,8 +122,8 @@ Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene e
 <!-- fleet:setup-grokbot -->
 | Bot | Relay webhook | Schedules and triggers |
 |---|---|---|
-| Franklin | yes: `franklin-grok` | Slack @mentions<br>Relay wakeups<br>Weekdays 8:45am ET: Dawn Brief (turn on only when Sampras’s is turned off) |
-| Socrates | yes: `socrates-grok` | Relay wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep (move from McEnroe at cutover)<br>Weekdays 8:30am ET: ranked list to the chief of staff (move from McEnroe at cutover) |
+| Franklin | yes: `franklin-grok` | Slack @mentions<br>Relay wakeups<br>Weekdays 8:45am ET: Dawn Brief |
+| Socrates | yes: `socrates-grok` | Relay wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep<br>Weekdays 8:30am ET: ranked list to the chief of staff |
 | Herodotus | yes: `herodotus-grok` | Relay wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
 | Pythagoras | yes: `pythagoras-grok` | Relay wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
 <!-- /fleet:setup-grokbot -->
@@ -151,5 +149,5 @@ DM Kevin on Slack: "test from Socrates".
 
 ## Status (2026-12-18)
 
-Sampras and McEnroe live: first-run checks passed, webhooks registered, Relay round trips passed.
-Franklin and Socrates: manuals written, stubs ready, bots not created yet.
+Cutover done: Sampras and McEnroe deleted. Franklin, Socrates, Herodotus and Pythagoras created;
+Relay round trips passed. Herodotus waits on a Roam admin to approve its token.

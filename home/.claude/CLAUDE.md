@@ -10,4 +10,4 @@
 # Pointers
 
 - Skills are authored in `~/.dotfiles/home/.agents/skills/<name>/SKILL.md` (see `~/.dotfiles/home/.agents/README.md`); for generated `sdlc-*` skills, edit `~/.dotfiles/.skills/<name>/SKILL.md` and run `dot skills sync`. After adding or renaming a skill, run `dot link`. Commit a SKILL.md before rewriting it.
-- My Executor apps live on the `executor` MCP server (`tools.memory.*`, `tools.relay.*`, `tools.heroku.*`, and auth-once apps; source in `~/Projects/personal/executor-apps`). Use handle `claude-local` (`<nickname>-<platform>`, alongside `ava-grok` and `k2-devin`), and read the `memory` / `relay` skills via `executor` before writing memories or dispatching tasks.
+- My Executor apps live on the `executor` MCP server (`tools.memory.*`, `tools.relay.*`, `tools.heroku.*`, and auth-once apps; source in `~/Projects/personal/executor-apps`). Use handle `claude-local` (`<nickname>-<platform>`, alongside `franklin-grok` and `aristotle-devin`), and read the `memory` / `relay` skills via `executor` before writing memories or dispatching tasks.

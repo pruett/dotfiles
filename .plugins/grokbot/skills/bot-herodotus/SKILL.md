@@ -44,10 +44,10 @@ other bots.
      `meetings/<yyyy-mm-dd>/<slug>`), with the Roam link.
    - Goals and metrics as `okr_evidence` ledger rows and in memory under
      `okr-evidence/<yyyy-qN>/<slug>`, then a one-line relay note to Franklin
-     (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) so it can build the quarter's OKRs.
+     (`franklin-grok`) so it can build the quarter's OKRs.
 4. Route:
    - A decision that changes a ticket's scope or acceptance → relay to Socrates
-     (`socrates-grok`, or `mcenroe-grok` until Socrates is in `tools.relay.listAccounts`) with the ticket id, the decision and the quote.
+     (`socrates-grok`) with the ticket id, the decision and the quote.
    - An action item owned by Kevin, or a decision Kevin should know about but wasn't in the room
      for → relay to Franklin; it decides whether it goes in the Dawn Brief.
    - Nothing else. Silence means the meeting was recorded.

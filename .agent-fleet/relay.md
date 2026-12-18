@@ -12,15 +12,10 @@ woken by another platform needs an incoming webhook registered here.
 | Handle | Role | Registered / tested | Notes |
 |---|---|---|---|
 | `franklin-grok` | chief-of-staff | ✅ `tsk_1834970f37` |  |
-| `sampras-grok` | chief-of-staff (Sampras, until Franklin is proven) | ✅ `tsk_3aa3aee668` | |
 | `socrates-grok` | shaper | ✅ `tsk_d4d2a08ec6` |  |
-| `mcenroe-grok` | shaper (McEnroe, until Socrates is proven) | ✅ `tsk_004b6997f7` | |
 | `aristotle-devin` | tech-lead | ✅ `tsk_20dc7e190a` |  |
-| `federer-devin` | tech-lead (Federer, until Aristotle is proven) | ✅ `tsk_48c4f56a96` | |
 | `archimedes-devin` | builder | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `alcaraz-devin` | builder (Alcaraz, until Archimedes is proven) | not tested; nothing should dispatch to it | |
 | `turing-devin` | verifier | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `djokovic-devin` | verifier (Djokovic, until Turing is proven) | not tested; nothing should dispatch to it | |
 | `darwin-devin` | fleet-coach | not registered |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
@@ -28,7 +23,6 @@ woken by another platform needs an incoming webhook registered here.
 | `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `euclid-devin` | prover | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `k2-devin` | legacy tech-lead (K2) | in use; remove at retirement | |
 | `claude-local` | local harness | no webhook | Dispatches and takes over tasks |
 | `codex-local` | local harness | no webhook | Dispatches and takes over tasks |
 <!-- /fleet:relay-handles -->
