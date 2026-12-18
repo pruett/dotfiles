@@ -6,6 +6,8 @@ woken by another platform needs an incoming webhook registered here.
 
 ## Registered handles (2026-12-18)
 
+`ava-grok` is no longer registered (gone from `listAccounts` on 2026-12-18).
+
 | Handle | Role | Webhook tested | Notes |
 |---|---|---|---|
 | `sampras-grok` | chief-of-staff | ✅ `tsk_3aa3aee668`, replied in-thread | |
@@ -14,7 +16,6 @@ woken by another platform needs an incoming webhook registered here.
 | `alcaraz-devin` | builder | not tested | Can't reply over Relay by design; nothing should dispatch to it |
 | `djokovic-devin` | verifier | not tested | Same as builder |
 | `k2-devin` | legacy tech lead | in use | Remove at retirement |
-| `ava-grok` | legacy chief of staff | — | Remove once Ava is confirmed deleted or retired |
 
 Devin org linked for ad-hoc sessions: `suppco` (`org-55c927aacc88411392a8b728edfd4ff1`).
 

@@ -16,34 +16,67 @@ lives in `SuppleCo/ai-tools`, Devin bots can also open PRs back against `plugins
 `/sdlc-learn`. Merges to `SuppleCo/ai-tools` `main` update all three bots automatically without
 editing Devin UI text boxes:
 
-- [`bot-federer`](../skills/bot-federer/SKILL.md) — Tech Lead and PRD keeper: intake router, planner, multi-workstream orchestrator
-- [`bot-alcaraz`](../skills/bot-alcaraz/SKILL.md) — Task implementation worker (`/sdlc-build`)
-- [`bot-djokovic`](../skills/bot-djokovic/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
+- [`bot-aristotle`](../../.plugins/devin/skills/bot-aristotle/SKILL.md) — Tech Lead and PRD keeper: intake router, planner, multi-workstream orchestrator
+- [`bot-archimedes`](../../.plugins/devin/skills/bot-archimedes/SKILL.md) — Task implementation worker (`/sdlc-build`)
+- [`bot-turing`](../../.plugins/devin/skills/bot-turing/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
+
+Still live until the Giants triad is proven (`../rollout.md`): Federer, Alcaraz and Djokovic
+([`bot-federer`](../../.plugins/devin/skills/bot-federer/SKILL.md),
+[`bot-alcaraz`](../../.plugins/devin/skills/bot-alcaraz/SKILL.md),
+[`bot-djokovic`](../../.plugins/devin/skills/bot-djokovic/SKILL.md)), and the legacy K2 triad.
+The tennis stubs are in git history (`03710e4:.agent-fleet/setup/devin.md`).
 
 Paste the stub below into each bot's UI instructions. Keeping the mandatory load step and hard
 boundaries in the UI stub guarantees safe behavior even if a skill load hiccups, while keeping all
 evolving workflow details in `bot-*` skills.
 
-### Federer (Devin UI stub)
+### Aristotle (Devin UI stub)
 ```markdown
-You are Federer (`federer-devin`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator (formerly K2). Sampras (`sampras-grok`) is Kevin's Chief of Staff and the only bot that pings him; route "needs Kevin" moments to Sampras via relay.
-Mandatory first step on every new thread or trigger: load and follow `bot-federer` from the `pruett` plugin before taking other actions (if unavailable, stop and tell Kevin).
-Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "federer-devin"`.
-Hard boundaries: delegate code to **Alcaraz** and verification to **Djokovic**; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
+You are Aristotle (`aristotle-devin`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator (successor to Federer and K2). Franklin (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) is Kevin's Chief of Staff and the only bot that pings him; route "needs Kevin" moments to it via relay.
+Mandatory first step on every new thread or trigger: load and follow `bot-aristotle` from the `pruett` plugin before taking other actions (if unavailable, stop and tell Kevin).
+Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "aristotle-devin"`.
+Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch Federer's or K2's tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
 ```
 
-### Alcaraz (Devin UI stub)
+### Archimedes (Devin UI stub)
 ```markdown
-You are Alcaraz (`alcaraz-devin`), the Builder: the task implementation bot.
-Mandatory first step on every dispatch: load and follow `bot-alcaraz` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+You are Archimedes (`archimedes-devin`), the Builder: the task implementation bot.
+Mandatory first step on every dispatch: load and follow `bot-archimedes` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
 Hard boundaries: never push to the default branch, merge PRs, call `tools.relay.*`, or run reserved `Gate:` actions.
 ```
 
-### Djokovic (Devin UI stub)
+### Turing (Devin UI stub)
 ```markdown
-You are Djokovic (`djokovic-devin`), the Verifier: post-build QA and PR gatekeeper.
-Mandatory first step on every dispatch: load and follow `bot-djokovic` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
-Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; never call `tools.relay.*`; return `send-back` only to **Federer**.
+You are Turing (`turing-devin`), the Verifier: post-build QA and PR gatekeeper.
+Mandatory first step on every dispatch: load and follow `bot-turing` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
+Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; never call `tools.relay.*`; return `send-back` only to **Aristotle**.
+```
+
+### Avatar prompts
+
+Attach a front-facing reference image to the image model, paste the prompt, then run
+`python3 ~/.dotfiles/.agent-fleet/avatars/pixelate.py generated.png <name>.png`. Style and rules:
+[`../avatars/AVATARS.md`](../avatars/AVATARS.md).
+
+#### Aristotle
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Aristotle, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, composed confident expression, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from sky blue at the top to indigo at the bottom. No text, no logos, no props.
+
+Aristotle: short curly hair, close-trimmed beard, furrowed thoughtful brow, composed confident expression
+```
+
+#### Archimedes
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Archimedes, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, big "Eureka!" grin, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from peach at the top to orange at the bottom. No text, no logos, no props.
+
+Archimedes: wild gray hair and beard, wide excited eyes, big "Eureka!" grin
+```
+
+#### Turing
+```text
+Square 1:1 avatar. Retro 16-bit console character portrait of Alan Turing, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, gentle shy smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from ice blue at the top to violet at the bottom. No text, no logos, no props.
+
+Alan Turing: dark side-parted hair, clean-shaven, thick eyebrows, gentle shy smile
 ```
 
 ## Devin UI setup checklist (per sub-org)
@@ -55,58 +88,57 @@ Hard boundaries: never edit the PR branch or push commits; never merge a PR with
    `EXECUTOR_PAT` from each bot's Secrets — mint **one** Executor PAT and paste that same value
    into each bot's Secrets (Devin isolates bot secrets per bot).
 2. **Bot-to-Bot permissions:**
-   - **Alcaraz** → *Who can use it*: allow **Federer** (enable Bot-to-Bot messaging) + Kevin.
+   - **Archimedes** → *Who can use it*: allow **Aristotle** (enable Bot-to-Bot messaging) + Kevin.
      *What it can access*: target repos (push/PR), **Linear** (read + `update_document` on attached
      PRD Documents), build/test env, `EXECUTOR_PAT` (for read-only `executor` MCP), `pruett` plugin.
-   - **Djokovic** → *Who can use it*: allow **Federer** (enable Bot-to-Bot messaging) + Kevin.
+   - **Turing** → *Who can use it*: allow **Aristotle** (enable Bot-to-Bot messaging) + Kevin.
      *What it can access*: target repos (read/comment/resolve threads and merge on Kevin's explicit
      approval), **Linear** (read attached PRD Documents), staging/QA browser logins, read-only DB
      access, `EXECUTOR_PAT` (for read-only `executor` MCP), `pruett` plugin.
-   - **Federer** → *What it can access*: **Alcaraz**, **Djokovic**, Linear, GitHub (including PR
+   - **Aristotle** → *What it can access*: **Archimedes**, **Turing**, Linear, GitHub (including PR
      merge and `SuppleCo/ai-tools` write/PR access for `/sdlc-learn`), org MCP servers,
      `EXECUTOR_PAT` (`executor` MCP for `memory`, `relay`, `heroku`), `TYPESAFE_API_KEY`, Slack
      (when approved), `pruett` plugin. `TYPESAFE_API_KEY` is not exported into the shell by default;
-     Federer loads it per command when it runs triage, which is fine.
-   - **One-way only:** neither Alcaraz nor Djokovic gets access to any other bot. Workers return
-     results in the conversation Federer started; Djokovic's send-backs go through Federer, which
-     owns the 2-strike rule. Never give Federer access to the legacy Builder or Verifier.
-3. **Automations on Federer:**
-   - **Executor Relay webhook (`federer-devin`):** incoming webhook trigger registered in Executor
-     **Relay → Accounts** under handle `federer-devin` so `sampras-grok`, `mcenroe-grok` and `claude-local` can wake Federer.
-   - **Weekly `sdlc-learn` sweep** (not yet: K2 keeps it until cutover, see `../rollout.md`): scheduled weekly trigger prompting Federer to run its weekly
-     `sdlc-learn` sweep using `learnings/weekly-sweep.md` and `learnings/harness-issues.md`.
+     Aristotle loads it per command when it runs triage, which is fine.
+   - **One-way only:** neither Archimedes nor Turing gets access to any other bot. Workers return
+     results in the conversation Aristotle started; Turing's send-backs go through Aristotle, which
+     owns the 2-strike rule. Never give Aristotle access to Alcaraz, Djokovic, or the legacy
+     Builder and Verifier, and never give Federer access to Archimedes or Turing.
+3. **Automations on Aristotle:**
+   - **Executor Relay webhook (`aristotle-devin`):** incoming webhook trigger registered in Executor
+     **Relay → Accounts** under handle `aristotle-devin` so the chief of staff, the shaper and
+     `claude-local` can wake Aristotle.
+   - **Weekly `sdlc-learn` sweep** (not yet: K2 keeps it until cutover, see `../rollout.md`):
+     scheduled weekly trigger prompting Aristotle to run its weekly `sdlc-learn` sweep using
+     `learnings/weekly-sweep.md` and `learnings/harness-issues.md`.
    - **Intake triggers (not yet, same reason):** Linear label/assignment trigger and Slack bot
      mentions once enabled.
 
-## Federer Memory Drive bootstrap prompt
+## Aristotle Memory Drive bootstrap prompt
 
-Sent once in Federer's chat on 2026-12-18 (Federer replied: MEMORY.md 28 lines, 5 subfiles, rollout
-rule saved):
+Send once in Aristotle's chat after it's created (the same prompt Federer got on 2026-12-18, with
+Giants names and the current rollout rule):
 
 ```text
 Initialize your Memory Drive with the following structure, keeping MEMORY.md under 80 lines as an always-loaded index with pointers to the subfiles:
 
-1. MEMORY.md: your role (Federer / federer-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through Sampras), Bot-to-Bot roster (Alcaraz + Djokovic), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
+1. MEMORY.md: your role (Aristotle / aristotle-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: franklin-grok, or sampras-grok until Franklin is in tools.relay.listAccounts), Bot-to-Bot roster (Archimedes + Turing), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
 2. portfolio/active.md: empty active-workstreams table with columns Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On.
 3. org/repos.md: Devin-specific repo pointers and caches only (default branch, verify skill health, known CI flakes, high-risk domains).
 4. org/channels-and-linear.md: Devin-specific Linear and Slack pointers (teams, workflow states, labels, Slack intake status).
 5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
 6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
-Rollout rule: K2 (k2-devin) with Builder and Verifier is still running in parallel. Never touch K2's tickets, PRs or Memory Drive. Only take tickets Kevin hands you directly or that come over relay. Sampras isn't live yet, so message Kevin directly for your 4 "needs Kevin" moments.
+Rollout rule: Federer (federer-devin, with Alcaraz and Djokovic) and K2 (k2-devin, with Builder and Verifier) are still running in parallel. Never touch their tickets, PRs or Memory Drives. Only take tickets Kevin hands you directly or that come over relay.
 
 Then confirm you can see:
 - the executor MCP server (run tools.relay.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
 - TYPESAFE_API_KEY (run sdlc-triage's scripts/classify.mjs --dry-run --title "test")
 - Linear and GitHub access
-- Bot-to-Bot messaging to Alcaraz and Djokovic
+- Bot-to-Bot messaging to Archimedes and Turing
 
 Reply with a short readiness checklist and flag anything missing.
 ```
-
-(The `fleet:v1` Linear label was dropped: it doesn't exist, and tickets reach Federer directly or
-over Relay. The "Sampras isn't live yet" line is out of date; Federer's manual routes to Sampras
-whenever `sampras-grok` is in Relay, which it now is.)
 
 ## Quick check for the builder and verifier
 
@@ -116,11 +148,10 @@ Load your manual from the pruett plugin, then confirm in a short checklist: (1) 
 
 ## Rollout
 
-The side-by-side plan with K2 / Builder / Verifier and the K2 → Federer migration message are in
-[`../rollout.md`](../rollout.md).
+The side-by-side plan is in [`../rollout.md`](../rollout.md).
 
 ## Status (2026-12-18)
 
-Federer, Alcaraz and Djokovic created next to the legacy triad. Federer: manual, Executor, memory,
-Linear, GitHub, TypeSafe and Bot-to-Bot all confirmed; Relay round trip passed. Plugin `pruett`
-v0.4.1 on `SuppleCo/ai-tools` (PR #25) carries both old and new manuals.
+Federer, Alcaraz and Djokovic live next to the legacy triad. Federer: manual, Executor, memory,
+Linear, GitHub, TypeSafe and Bot-to-Bot all confirmed; Relay round trip passed. Aristotle,
+Archimedes and Turing: manuals written (plugin `pruett` v0.5.0), stubs ready, bots not created yet.
