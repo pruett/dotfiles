@@ -23,7 +23,7 @@ woken by another platform needs an incoming webhook registered here.
 | `djokovic-devin` | verifier (Djokovic, until Turing is proven) | not tested; nothing should dispatch to it | |
 | `darwin-devin` | fleet-coach | not registered |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `herodotus-grok` | scribe | not registered |  |
+| `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
 | `pythagoras-grok` | analyst | not registered |  |
 | `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
