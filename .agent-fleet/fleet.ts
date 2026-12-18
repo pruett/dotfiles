@@ -83,8 +83,8 @@ export const bots: Bot[] = [
     name: "Franklin",
     phase: "V1",
     why: "Diplomat and America's first Postmaster General: every message to Kevin goes through him",
-    status: "Manual and stub ready; bot not created",
-    relay: { registered: false },
+    status: "Created 2026-12-18; Relay round trip passed; Dawn Brief stays on Sampras until proven",
+    relay: { registered: true, tested: "tsk_1834970f37" },
     liveAs: { name: "Sampras", handle: "sampras-grok", manual: "bot-sampras", relay: { registered: true, tested: "tsk_3aa3aee668" } },
     manual: true,
     avatar: {

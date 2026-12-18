@@ -11,7 +11,7 @@ woken by another platform needs an incoming webhook registered here.
 <!-- fleet:relay-handles -->
 | Handle | Role | Registered / tested | Notes |
 |---|---|---|---|
-| `franklin-grok` | chief-of-staff | not registered |  |
+| `franklin-grok` | chief-of-staff | ✅ `tsk_1834970f37` |  |
 | `sampras-grok` | chief-of-staff (Sampras, until Franklin is proven) | ✅ `tsk_3aa3aee668` | |
 | `socrates-grok` | shaper | not registered |  |
 | `mcenroe-grok` | shaper (McEnroe, until Socrates is proven) | ✅ `tsk_004b6997f7` | |
