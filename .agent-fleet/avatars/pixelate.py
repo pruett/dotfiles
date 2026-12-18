@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Lock an AI-generated avatar to the fleet's pixel grid.
 
-Downscale to 64x64 (box), reduce to 12 colors with Bayer 4x4 ordered dithering,
+Downscale to 64x64 (box), reduce to black and white with Bayer 4x4 ordered dithering,
 upscale to 1024x1024 (nearest-neighbor). See AVATARS.md next to this file.
 
-Usage: python3 pixelate.py INPUT OUTPUT [--grid 64] [--colors 12] [--size 1024]
+Usage: python3 pixelate.py INPUT OUTPUT [--grid 64] [--colors 2] [--size 1024]
+(--colors 2, the default, is pure black and white; more colors use a median-cut palette.)
 Needs Pillow (`pip install pillow`).
 """
 import argparse
@@ -16,9 +17,15 @@ BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 def pixelate(src, grid, colors, size, spread):
     small = Image.open(src).convert("RGB").resize((grid, grid), Image.BOX)
-    pal_img = small.quantize(colors, method=Image.Quantize.MEDIANCUT)
-    flat = pal_img.getpalette()[: colors * 3]
-    palette = [tuple(flat[i : i + 3]) for i in range(0, len(flat), 3)]
+    if colors == 2:
+        small = small.convert("L").convert("RGB")
+        palette = [(0, 0, 0), (255, 255, 255)]
+    else:
+        pal_img = small.quantize(colors, method=Image.Quantize.MEDIANCUT)
+        flat = pal_img.getpalette()[: colors * 3]
+        palette = [tuple(flat[i : i + 3]) for i in range(0, len(flat), 3)]
+    if spread is None:
+        spread = 255 if colors == 2 else 48
 
     out = Image.new("RGB", (grid, grid))
     px, dst = small.load(), out.load()
@@ -39,9 +46,9 @@ def main():
     ap.add_argument("input")
     ap.add_argument("output")
     ap.add_argument("--grid", type=int, default=64)
-    ap.add_argument("--colors", type=int, default=12)
+    ap.add_argument("--colors", type=int, default=2)
     ap.add_argument("--size", type=int, default=1024)
-    ap.add_argument("--spread", type=float, default=48, help="dither strength (0 = none)")
+    ap.add_argument("--spread", type=float, default=None, help="dither strength (0 = none; default 255 for black and white, 48 otherwise)")
     a = ap.parse_args()
     pixelate(a.input, a.grid, a.colors, a.size, a.spread).save(a.output)
 

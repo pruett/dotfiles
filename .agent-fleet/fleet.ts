@@ -40,7 +40,7 @@ export interface Bot {
   /** Has a manual template at manuals/<role>.md. */
   manual?: boolean;
   avatar: {
-    figure: string; face: string; expression: string; colors: [string, string];
+    figure: string; face: string; expression: string;
     /** Public-domain or CC reference portrait (Wikimedia Commons) the bot models its avatar on. */
     reference?: { image: string; license: string; what: string };
   };
@@ -66,9 +66,15 @@ export interface LegacyBot {
   relay?: Relay;
 }
 
-/** The shared avatar prompt each bot runs on itself (avatars/AVATARS.md); {figure}, {expression}, {colorA}, {colorB}, {face}. */
+/** The shared avatar prompt each bot runs on itself (avatars/AVATARS.md); {figure}, {reference}, {expression}, {face}. */
 export const avatarPrompt =
-  "Make your profile avatar: a square 1:1 retro 16-bit console pixel-art portrait of {figure}. Base his face on this reference image ({what}): {reference}. Match hairstyle, beard, headwear, face shape and expression, and render him as a living person. True 64×64 pixel grid with big visible square pixels, a strict 12-color palette, heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background, crisp hard pixel edges, no anti-aliasing, no blur, no smooth gradients. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background: a dithered vertical gradient from {colorA} at the top to {colorB} at the bottom. No text, no logos, no props.\n\n{face}";
+  "Make your profile avatar: a square 1:1 retro 16-bit console pixel-art portrait of {figure}. {reference} Render him as a living person. Pure black and white only: every pixel is either black or white, no grays and no color, with all shading, skin and hair tones done by heavy ordered (Bayer 4×4) dithering. True 64×64 pixel grid with big visible square pixels, crisp hard pixel edges, no anti-aliasing, no blur. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background: white, with a sparse dither that darkens toward the bottom. No text, no logos, no props.\n\n{face}";
+
+/** The {reference} sentence: the reference image when there is one, otherwise words only. */
+export const referenceLine = (r?: { image: string; what: string }) =>
+  r
+    ? `Base his face on this reference image (${r.what}): ${r.image}. Match hairstyle, beard, headwear, face shape and expression.`
+    : "There is no reference image: draw his face from the description below.";
 
 export const kevin = { name: "Kevin", alias: "Newton" };
 
@@ -111,8 +117,7 @@ export const bots: Bot[] = [
     avatar: {
       figure: "Benjamin Franklin",
       face: "Benjamin Franklin (older): balding crown with long gray hair to the shoulders, small round spectacles, soft round face, kind amused half-smile",
-      expression: "kind amused half-smile",
-      colors: ["mint", "teal"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg", license: "Public domain", what: "Joseph Siffrein Duplessis, c. 1785" },
+      expression: "kind amused half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg", license: "Public domain", what: "Joseph Siffrein Duplessis, c. 1785" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), Kevin's Chief of Staff and the only bot that proactively messages him.",
@@ -136,8 +141,7 @@ export const bots: Bot[] = [
     avatar: {
       figure: "Socrates",
       face: "Socrates: bald domed head, wide snub nose, bushy curly gray beard, bulging curious eyes, wry questioning smile",
-      expression: "wry questioning smile",
-      colors: ["coral", "red"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg", license: "Public domain", what: "Marble bust, Louvre" },
+      expression: "wry questioning smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg", license: "Public domain", what: "Marble bust, Louvre" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Linear and Figma ticket shaper for Kevin's tickets.",
@@ -161,8 +165,7 @@ export const bots: Bot[] = [
     avatar: {
       figure: "Aristotle",
       face: "Aristotle: short curly hair, close-trimmed beard, furrowed thoughtful brow, composed confident expression",
-      expression: "composed confident expression",
-      colors: ["sky blue", "indigo"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg", license: "Public domain", what: "Marble bust after Lysippos, Palazzo Altemps" },
+      expression: "composed confident expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg", license: "Public domain", what: "Marble bust after Lysippos, Palazzo Altemps" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via relay.",
@@ -187,8 +190,7 @@ export const bots: Bot[] = [
     avatar: {
       figure: "Archimedes",
       face: "Archimedes: wild gray hair and beard, wide excited eyes, big \"Eureka!\" grin",
-      expression: "big \"Eureka!\" grin",
-      colors: ["peach", "orange"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Domenico-Fetti_Archimedes_1620.jpg", license: "Public domain", what: "Domenico Fetti, 1620" },
+      expression: "big \"Eureka!\" grin", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Domenico-Fetti_Archimedes_1620.jpg", license: "Public domain", what: "Domenico Fetti, 1620" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Builder: the task implementation bot.",
@@ -212,8 +214,7 @@ export const bots: Bot[] = [
     avatar: {
       figure: "Alan Turing",
       face: "Alan Turing: dark side-parted hair, clean-shaven, thick eyebrows, gentle shy smile",
-      expression: "gentle shy smile",
-      colors: ["ice blue", "violet"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Alan_turing_header.jpg", license: "Public domain", what: "Photograph, 1951" },
+      expression: "gentle shy smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Alan_turing_header.jpg", license: "Public domain", what: "Photograph, 1951" },
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Verifier: post-build QA and PR gatekeeper.",
@@ -223,7 +224,7 @@ export const bots: Bot[] = [
   },
   planned("fleet-coach", "devin", "Darwin", "V2 (first)", "Fleet meta-learning and agent evals: grades and improves the bots themselves",
     "Selection: the fleet keeps what works and drops what doesn't",
-    { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", colors: ["lime", "green"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
+    { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
       status: ready, wakeable: true, schedules: ["Relay wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
       stub: [
@@ -235,7 +236,7 @@ export const bots: Bot[] = [
     }),
   planned("hill-climber", "devin", "Edison", "V2", "Codebase/product eval harnesses; hill-climbs components against metrics",
     "Tried thousands of filaments before one worked",
-    { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", colors: ["tangerine", "red"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
+    { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
     {
       status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
@@ -245,7 +246,7 @@ export const bots: Bot[] = [
     }),
   planned("scribe", "grokbot", "Herodotus", "V2", "Passive meeting notetaker (Roam): decisions, owners, action items",
     "The first historian: records what happened and who decided it",
-    { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", colors: ["sage", "green"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
+    { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
     {
       status: ready, wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: false },
       stub: [
@@ -257,7 +258,7 @@ export const bots: Bot[] = [
     }),
   planned("analyst", "grokbot", "Pythagoras", "V2", "Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h)",
     "\"All is number\": reads the world through its numbers",
-    { figure: "Pythagoras", face: "Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression", expression: "serene expression", colors: ["gold", "amber"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg", license: "Public domain", what: "Roman marble bust" } },
+    { figure: "Pythagoras", face: "Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression", expression: "serene expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg", license: "Public domain", what: "Roman marble bust" } },
     {
       status: ready, wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false },
       stub: [
@@ -269,7 +270,7 @@ export const bots: Bot[] = [
     }),
   planned("lintsmith", "devin", "Hammurabi", "V2", "Turns repeated review critiques into lint/CI rules; weekly staleness sweep",
     "Wrote the first code of laws in stone",
-    { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", colors: ["electric blue", "cyan"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
+    { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
       status: ready, usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
@@ -279,7 +280,7 @@ export const bots: Bot[] = [
     }),
   planned("merger", "devin", "Gutenberg", "V2 shadow → V3 bounded auto", "Merge queue, deploy window, canary and rollback",
     "The press that released work to the world",
-    { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", colors: ["lavender", "purple"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
+    { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
       status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: [
@@ -291,7 +292,7 @@ export const bots: Bot[] = [
     }),
   planned("prover", "devin", "Euclid", "V3", "Formal verification (TLA+, Lean) and Kevin's tutor for it",
     "Axioms and proofs",
-    { figure: "Euclid", face: "Euclid: long gray beard, receding hair, calm focused eyes, faint smile", expression: "faint smile", colors: ["frost white", "pale blue"], reference: { image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Italian_-_Euclid_-_Google_Art_Project.jpg", license: "Public domain", what: "Italian painting, Google Art Project" } },
+    { figure: "Euclid", face: "Euclid: long gray beard, receding hair, calm focused eyes, faint smile", expression: "faint smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Italian_-_Euclid_-_Google_Art_Project.jpg", license: "Public domain", what: "Italian painting, Google Art Project" } },
     {
       status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(

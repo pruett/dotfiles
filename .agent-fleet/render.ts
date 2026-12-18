@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
+import { avatarPrompt, referenceLine, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -137,12 +137,12 @@ const sections: Record<string, () => string> = {
     ...bots.map((b) => `| ${b.name} | ${b.role} | ${b.why} |`),
   ].join("\n"),
   avatars: () => [
-    "| Bot | Role | Background (top → bottom) | Face | Reference image |",
-    "|---|---|---|---|---|",
-    ...bots.map((b) => `| ${b.name} | ${b.role} | ${cap(b.avatar.colors[0])} → ${b.avatar.colors[1]} | ${b.avatar.face} | ${b.avatar.reference ? `[${b.avatar.reference.what}](${b.avatar.reference.image}) (${b.avatar.reference.license})` : ""} |`),
+    "| Bot | Role | Face | Reference image |",
+    "|---|---|---|---|",
+    ...bots.map((b) => `| ${b.name} | ${b.role} | ${b.avatar.face} | ${b.avatar.reference ? `[${b.avatar.reference.what}](${b.avatar.reference.image}) (${b.avatar.reference.license})` : ""} |`),
   ].join("\n"),
-  "avatar-prompt": () => "```text\n" + avatarPrompt.replace("{reference}", "[REFERENCE URL]").replace("{what}", "[WHAT IT IS]").replace("{figure}", "[NAME]").replace("{expression}", "[EXPRESSION]")
-    .replace("{colorA}", "[COLOR A]").replace("{colorB}", "[COLOR B]").replace("{face}", "[FACE]") + "\n```",
+  "avatar-prompt": () => "```text\n" + avatarPrompt.replace("{reference}", "[REFERENCE]").replace("{figure}", "[NAME]")
+    .replace("{expression}", "[EXPRESSION]").replace("{face}", "[FACE]") + "\n```",
 };
 
 for (const p of ["grokbot", "devin"] as Platform[]) {
@@ -176,9 +176,8 @@ sections["bot-to-bot"] = () => {
 
 function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
 function avatar(b: Bot) {
-  return avatarPrompt.replace("{reference}", b.avatar.reference?.image ?? "(none: use his best-known portraits)")
-    .replace("{what}", b.avatar.reference?.what ?? "portrait").replace("{figure}", b.avatar.figure).replace("{expression}", b.avatar.expression)
-    .replace("{colorA}", b.avatar.colors[0]).replace("{colorB}", b.avatar.colors[1]).replace("{face}", b.avatar.face);
+  return avatarPrompt.replace("{reference}", referenceLine(b.avatar.reference)).replace("{figure}", b.avatar.figure)
+    .replace("{expression}", b.avatar.expression).replace("{face}", b.avatar.face);
 }
 
 // Markdown docs: replace each <!-- fleet:NAME --> … <!-- /fleet:NAME --> block.
