@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, mergeAccount, type Bot, type Platform } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -19,6 +19,24 @@ const handle = (b: Bot) => `${b.name.toLowerCase()}-${suffix[b.platform]}`;
 const manualName = (b: Bot) => `bot-${b.name.toLowerCase()}`;
 const manualPath = (b: Bot) => `.plugins/${b.platform}/skills/${manualName(b)}/SKILL.md`;
 const byRole = new Map(bots.map((b) => [b.role, b]));
+
+// Exactly one bot merges; everyone else is told not to, in its stub and manual.
+const mergers = bots.filter((b) => b.merge === "on-approval");
+if (mergers.length !== 1) throw new Error(`Exactly one bot may have merge: "on-approval"; found ${mergers.length}`);
+const merger = mergers[0];
+
+/** The merge sentence for a bot, from its `merge` mode. */
+function mergeRule(b: Bot): string {
+  const account = `the \`${mergeAccount.label}\` GitHub account in Executor`;
+  switch (b.merge ?? "never") {
+    case "on-approval":
+      return `Merging: you are the only bot that merges. Merge only as your manual's "Merging" section says: Kevin's approval row for that PR at its current head SHA, then \`tools.github.api.pulls.merge\` with ${account} and \`sha\` set to that head SHA.`;
+    case "shadow":
+      return `Merging (shadow mode): record the \`merge_decision\` you would make; never merge or approve a PR, and never use ${account}. Only ${merger.name} merges.`;
+    default:
+      return `Merging: never merge or approve a PR, and never use ${account}. Only ${merger.name} merges, after Kevin approves.`;
+  }
+}
 
 function bot(role: string): Bot {
   const b = byRole.get(role);
@@ -50,6 +68,10 @@ function field(b: Bot, name: string): string {
     case "manualPath": return manualPath(b);
     case "ref": return ref(b);
     case "liveAs": return b.liveAs?.handle ?? "";
+    case "mergeRule": return mergeRule(b);
+    case "mergeAccount": return mergeAccount.label;
+    case "mergeAccountId": return mergeAccount.id;
+    case "mergeBot": return merger.name;
     case "predecessors": return list(predecessors(b), "or");
     case "predecessorsAnd": return list(predecessors(b), "and");
     default: throw new Error(`Unknown field: ${name}`);
@@ -160,7 +182,7 @@ for (const p of ["grokbot", "devin"] as Platform[]) {
     ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Relay)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
   ].join("\n");
   sections[`stubs-${p}`] = () => mine.filter((b) => b.stub).map((b) =>
-    `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(b.stub!, b)}\n\`\`\``).join("\n\n");
+    `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(b.stub! + "\n" + mergeRule(b), b)}\n\`\`\``).join("\n\n");
   sections[`avatar-prompts-${p}`] = () => mine.map((b) => `### ${b.name} avatar\n\`\`\`text\n${avatar(b)}\n\`\`\``).join("\n\n");
 }
 

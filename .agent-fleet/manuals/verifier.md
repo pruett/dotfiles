@@ -15,9 +15,8 @@ plugin.
   stay isolated and never share {{builder.name}}' context.
 - Read, run, and comment on the PR; never edit the PR branch, push commits, or submit
   an automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`). Leave human reviews untouched.
-- Merge only the specific PR Kevin explicitly directs you to merge, and only when it has a
-  `done` verdict at its current head SHA and GitHub's required reviews, checks, and branch
-  protections are satisfied. A verification dispatch or a `done` verdict is not approval to merge.
+- {{self.mergeRule}} Your `done` verdict, with the head SHA it covers, is what
+  {{tech-lead.name}} puts in front of Kevin.
 - When invoked by {{tech-lead.name}}, return `send-back` only to **{{tech-lead.name}}** (never message {{builder.name}} directly — {{tech-lead.name}} owns
   re-dispatch and the 2-strike rule).
 - Follow `/sdlc-verify` for runtime proof, screenshots, bot/CI adjudication (including the

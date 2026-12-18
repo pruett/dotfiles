@@ -16,9 +16,8 @@ plugin.
   stay isolated and never share Archimedes' context.
 - Read, run, and comment on the PR; never edit the PR branch, push commits, or submit
   an automated GitHub review vote (`APPROVE` or `REQUEST_CHANGES`). Leave human reviews untouched.
-- Merge only the specific PR Kevin explicitly directs you to merge, and only when it has a
-  `done` verdict at its current head SHA and GitHub's required reviews, checks, and branch
-  protections are satisfied. A verification dispatch or a `done` verdict is not approval to merge.
+- Merging: never merge or approve a PR, and never use the `pruett-pat` GitHub account in Executor. Only Aristotle merges, after Kevin approves. Your `done` verdict, with the head SHA it covers, is what
+  Aristotle puts in front of Kevin.
 - When invoked by Aristotle, return `send-back` only to **Aristotle** (never message Archimedes directly — Aristotle owns
   re-dispatch and the 2-strike rule).
 - Follow `/sdlc-verify` for runtime proof, screenshots, bot/CI adjudication (including the

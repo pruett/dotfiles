@@ -4,6 +4,17 @@
 
 export type Platform = "grokbot" | "devin";
 export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto" | "V3";
+/**
+ * Who may merge a PR. One bot at a time is `on-approval`; render.ts adds the matching rule to every
+ * stub, so no stub writes its own merge clause.
+ *   never        never merges and never uses the merge account (the default)
+ *   on-approval  merges with the merge account, only after Kevin's approval row for that head SHA
+ *   shadow       records the decision it would make; Kevin makes the real one
+ */
+export type MergeMode = "never" | "on-approval" | "shadow";
+
+/** The Executor GitHub account that can merge in SuppleCo/web and SuppleCo/backend (classic token, `repo` scope). */
+export const mergeAccount = { label: "pruett-pat", id: "acc_05a8f87e-43a5-4589-8c8c-cd08b94628bd" };
 
 /** A bot that is (or was) running: a Relay handle plus where its manual lives. */
 export interface Predecessor {
@@ -39,6 +50,8 @@ export interface Bot {
   workerOnly?: boolean;
   /** Has a manual template at manuals/<role>.md. */
   manual?: boolean;
+  /** Merge rights; omitted means `never`. */
+  merge?: MergeMode;
   avatar: {
     figure: string; face: string; expression: string;
     /** Public-domain or CC reference portrait (Wikimedia Commons) the bot models its avatar on. */
@@ -157,7 +170,7 @@ export const bots: Bot[] = [
   },
   {
     role: "tech-lead",
-    wakeable: true, schedules: ["Relay wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
+    merge: "on-approval", wakeable: true, schedules: ["Relay wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
@@ -175,7 +188,7 @@ export const bots: Bot[] = [
       "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via relay.",
       devinLoad("new thread or trigger", "stop and tell Kevin"),
       "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
-      "Hard boundaries: delegate code to **{{builder.name}}** and verification to **{{verifier.name}}**; never touch other tech leads' tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.",
+      "Hard boundaries: delegate code to **{{builder.name}}** and verification to **{{verifier.name}}**; never touch other tech leads' tickets, PRs or Memory Drive; never run reserved `Gate:` actions without Kevin's explicit approval.",
     ].join("\n"),
   },
   {
@@ -198,7 +211,7 @@ export const bots: Bot[] = [
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Builder: the task implementation bot.",
       devinLoad("dispatch", "stop and report blocked"),
-      "Hard boundaries: never push to the default branch, merge PRs, call `tools.relay.*`, or run reserved `Gate:` actions.",
+      "Hard boundaries: never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.",
     ].join("\n"),
   },
   {
@@ -221,7 +234,7 @@ export const bots: Bot[] = [
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Verifier: post-build QA and PR gatekeeper.",
       devinLoad("dispatch", "stop and report blocked"),
-      "Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; never call `tools.relay.*`; return `send-back` only to **{{tech-lead.name}}**.",
+      "Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*`; return `send-back` only to **{{tech-lead.name}}**.",
     ].join("\n"),
   },
   planned("fleet-coach", "devin", "Darwin", "V2 (first)", "Fleet meta-learning and agent evals: grades and improves the bots themselves",
@@ -233,7 +246,7 @@ export const bots: Bot[] = [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or relay wakeup", "stop and tell Kevin"),
         "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
-        "Hard boundaries: change the fleet only through PRs; never merge, edit a bot's live settings, or weaken a hard boundary; never message a person (reports go to {{chief-of-staff.name}}).",
+        "Hard boundaries: change the fleet only through PRs; never edit a bot's live settings or weaken a hard boundary; never message a person (reports go to {{chief-of-staff.name}}).",
       ].join("\n"),
     }),
   planned("hill-climber", "devin", "Edison", "V2", "Codebase/product eval harnesses; hill-climbs components against metrics",
@@ -243,7 +256,7 @@ export const bots: Bot[] = [
       status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
-        "Hard boundaries: never push to the default branch, merge PRs, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
+        "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
       ),
     }),
   planned("scribe", "grokbot", "Herodotus", "V2", "Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items",
@@ -277,19 +290,19 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
-        "Hard boundaries: never push to the default branch, merge PRs, make a new rule blocking on its first PR, call `tools.relay.*`, or run reserved `Gate:` actions.",
+        "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.relay.*`, or run reserved `Gate:` actions.",
       ),
     }),
   planned("merger", "devin", "Gutenberg", "V2 shadow → V3 bounded auto", "Merge queue, deploy window, canary and rollback",
     "The press that released work to the world",
     { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
+      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", relay: { registered: false },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
         "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; identify yourself as `{{self.handle}}`.",
-        "Hard boundaries (shadow mode): never merge, approve, deploy, roll back, restart dynos or change config; never message a person; never edit code or the PRD.",
+        "Hard boundaries (shadow mode): never deploy, roll back, restart dynos or change config; never message a person; never edit code or the PRD.",
       ].join("\n"),
     }),
   planned("prover", "devin", "Euclid", "V3", "Formal verification (TLA+, Lean) and Kevin's tutor for it",
@@ -299,7 +312,7 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.",
-        "Hard boundaries: never change product code to make a property pass; never push to the default branch, merge PRs, call `tools.relay.*`, or run reserved `Gate:` actions.",
+        "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.",
       ),
     }),
 ];

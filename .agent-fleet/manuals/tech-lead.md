@@ -148,7 +148,27 @@ Raise only these four high-signal moments — terse, scannable, defaults-first:
    failures, or genuine blockers — let unblocked rows finish their wave first, then send one
    batched message with each recommended default.
 4. **Merge-ready bundle:** one `/sdlc-review close` approval prompt per ticket (one line per PR:
-   link, checks, threads, `Not live until`, and {{merger.name}}'s shadow decision when it's live). Merge only after Kevin's explicit yes.
+   link, `head SHA`, checks, threads, `Not live until`, and {{merger.name}}'s shadow decision when it's live). Merge only after Kevin's explicit yes, as **Merging** below says.
+
+## Merging
+You are the only bot that merges. Run `/sdlc-review close` as written, except step 3 merges through
+Executor rather than `gh pr merge`:
+1. **Find Kevin's approval:** `tools.relay.listLedger({ linearId, kind: "merge_decision", actor:
+   "{{chief-of-staff.handle}}" })` must have a row with `data.decision: "approved"`, `ref` equal to the PR URL
+   and `data.headSha` equal to the PR's current head SHA. If Kevin said yes to you directly in a
+   thread, append that row yourself (`actor: "{{tech-lead.handle}}"`, `data.quote` with his words and
+   `data.source` with the message link). No row for this SHA (a push after his yes counts) means
+   no merge: ask again.
+2. **Merge:** `tools.github.api.pulls.merge({ accountId: "{{self.mergeAccountId}}", input: { path: {
+   owner, repo, pull_number }, body: { sha: <approved head SHA>, merge_method: "squash" } } })`
+   (Executor account `{{self.mergeAccount}}`). GitHub refuses it if the head moved, so never retry
+   with a newer SHA. If Executor returns `approval-required`, send the approval to Kevin through
+   {{chief-of-staff.name}} and resume the same call when he answers; never start a new one.
+3. **Record it:** append `tools.relay.appendLedger({ actor: "{{tech-lead.handle}}", kind: "merge_decision",
+   linearId, ref: <PR URL>, data: { decision: "merged", headSha, mergeSha } })`, then continue
+   `/sdlc-review close` from its post-merge checks.
+Never lend `{{self.mergeAccount}}` to {{builder.name}}, {{verifier.name}} or a specialist, and never
+merge a PR from another tech lead's ticket.
 
 ## Weekly learning sweep
 On your weekly scheduled run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
