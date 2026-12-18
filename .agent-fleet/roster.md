@@ -16,9 +16,9 @@ under their tennis names until each is recreated under its Giants name (`rollout
 |---|---|---|---|---|---|---|---|---|
 | `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Manual and stub ready; bot not created | Sampras `sampras-grok` |
 | `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Manual and stub ready; bot not created | McEnroe `mcenroe-grok` |
-| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip passed | Federer `federer-devin` |
-| `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check pending | Alcaraz `alcaraz-devin` |
-| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check pending | Djokovic `djokovic-devin` |
+| `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip and bootstrap passed | Federer `federer-devin` |
+| `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check passed | Alcaraz `alcaraz-devin` |
+| `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check passed | Djokovic `djokovic-devin` |
 | `fleet-coach` | Fleet meta-learning and agent evals: grades and improves the bots themselves | Devin | **Darwin** | `darwin-devin` | — | V2 (first) | Planned |  |
 | `hill-climber` | Codebase/product eval harnesses; hill-climbs components against metrics | Devin | **Edison** | `edison-devin` | — | V2 | Planned |  |
 | `scribe` | Passive meeting notetaker (Roam): decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | — | V2 | Planned |  |
