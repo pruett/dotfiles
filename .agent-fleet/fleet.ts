@@ -132,7 +132,7 @@ export const bots: Bot[] = [
     phase: "V1",
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
     status: "Created 2026-12-18; Relay round trip and bootstrap passed",
-    relay: { registered: true, tested: "tsk_75a3911cb4" },
+    relay: { registered: true, tested: "tsk_20dc7e190a" },
     liveAs: { name: "Federer", handle: "federer-devin", manual: "bot-federer", relay: { registered: true, tested: "tsk_48c4f56a96" } },
     manual: true,
     avatar: {
