@@ -15,7 +15,7 @@ under their tennis names until each is recreated under its Giants name (`rollout
 | Role id | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |
 |---|---|---|---|---|---|---|---|---|
 | `chief-of-staff` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Created 2026-12-18; Relay round trip passed; Dawn Brief stays on Sampras until proven | Sampras `sampras-grok` |
-| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Manual and stub ready; bot not created | McEnroe `mcenroe-grok` |
+| `shaper` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Created 2026-12-18; Relay round trip and Slack refusal test passed; sweeps stay on McEnroe until proven | McEnroe `mcenroe-grok` |
 | `tech-lead` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Created 2026-12-18; Relay round trip and bootstrap passed | Federer `federer-devin` |
 | `builder` | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Created 2026-12-18; quick check passed | Alcaraz `alcaraz-devin` |
 | `verifier` | Independent runtime/visual verification, merge-readiness verdict | Devin | **Turing** | `turing-devin`¹ | `bot-turing` | V1 | Created 2026-12-18; quick check passed | Djokovic `djokovic-devin` |

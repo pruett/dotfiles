@@ -18,7 +18,8 @@ see `roster.md`.
 | Naming theme re-decided: Shoulders of Giants (`naming.md`) | ✅ |
 | Giants manuals for the 5 V1 roles and setup stubs; plugin v0.5.0 merged (`SuppleCo/ai-tools` PR #30) | ✅ |
 | Fleet as code: `.agent-fleet/fleet.ts`, `dot agent-fleet render` | ✅ |
-| Recreate the V1 bots under Giants names side by side | ⬜ next |
+| Recreate the V1 bots under Giants names side by side (all 5 created, Relay tested 2026-12-18) | ✅ |
+| Shadow period: low-risk tickets through Aristotle; Franklin takes the Dawn Brief and Socrates the sweeps; then retire the tennis bots | ⬜ next |
 | Phase 2 and 3 manuals | ⬜ |
 
 ## Giants rename (tennis → Giants)

@@ -107,8 +107,8 @@ export const bots: Bot[] = [
     name: "Socrates",
     phase: "V1",
     why: "The Socratic method: asks questions until the idea holds up",
-    status: "Manual and stub ready; bot not created",
-    relay: { registered: false },
+    status: "Created 2026-12-18; Relay round trip and Slack refusal test passed; sweeps stay on McEnroe until proven",
+    relay: { registered: true, tested: "tsk_d4d2a08ec6" },
     liveAs: { name: "McEnroe", handle: "mcenroe-grok", manual: "bot-mcenroe", relay: { registered: true, tested: "tsk_004b6997f7" } },
     manual: true,
     avatar: {

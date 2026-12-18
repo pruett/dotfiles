@@ -13,7 +13,7 @@ woken by another platform needs an incoming webhook registered here.
 |---|---|---|---|
 | `franklin-grok` | chief-of-staff | ✅ `tsk_1834970f37` |  |
 | `sampras-grok` | chief-of-staff (Sampras, until Franklin is proven) | ✅ `tsk_3aa3aee668` | |
-| `socrates-grok` | shaper | not registered |  |
+| `socrates-grok` | shaper | ✅ `tsk_d4d2a08ec6` |  |
 | `mcenroe-grok` | shaper (McEnroe, until Socrates is proven) | ✅ `tsk_004b6997f7` | |
 | `aristotle-devin` | tech-lead | ✅ `tsk_20dc7e190a` |  |
 | `federer-devin` | tech-lead (Federer, until Aristotle is proven) | ✅ `tsk_48c4f56a96` | |
