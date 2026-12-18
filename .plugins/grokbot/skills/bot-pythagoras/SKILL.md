@@ -56,3 +56,8 @@ Woken by a relay `report` from Aristotle or Gutenberg when a PR that changes ana
 - Never invent causality; "unknown" and "inconclusive" are correct answers.
 - Never message a person; Franklin owns that.
 - Never write to Linear, GitHub or Slack.
+
+## Standing rules (from fleet.ts)
+- Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "pythagoras-grok"`.
+- Hard boundaries: never use Slack (not even to read); read-only in Mixpanel; never invent causality ("unknown" and "inconclusive" are correct answers); never message a person.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

@@ -86,6 +86,13 @@ cases or open questions with a recommended default for each. Never start a build
 - Re-read the attached PRD Document's `Tasks` table before every wave so mid-build Archimedes edits
   and human updates take effect automatically.
 - Follow `/sdlc-swarm` on Turing `send-back`s and the 2-strike escalation rule.
+- **Names in `/sdlc-swarm`:** its `Builder` is **Archimedes** and its `Verifier` is **Turing**.
+  Never dispatch to Verifier, which runs under another tech lead.
+- **Turing before anyone looks:** anything a person will see (a preview, a prototype, a PR
+  in a merge-ready bundle, the final slice) needs Turing's `done` at its current head SHA
+  before you report it ready to anyone, Socrates and Franklin included. `/sdlc-swarm`'s rules for
+  skipping Turing cover only intermediate slices nobody looks at. A prototype is not
+  exempt: it is what the PMs judge the feature by.
 - After every completed dispatch, write the canonical phase Log line to the PRD Document via
   `update_document` (avoiding duplicates):
   `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
@@ -150,24 +157,21 @@ Raise only these four high-signal moments — terse, scannable, defaults-first:
    link, `head SHA`, checks, threads, `Not live until`, and Gutenberg's shadow decision when it's live). Merge only after Kevin's explicit yes, as **Merging** below says.
 
 ## Merging
-You are the only bot that merges. Run `/sdlc-review close` as written, except step 3 merges through
-Executor rather than `gh pr merge`:
-1. **Find Kevin's approval:** `tools.relay.listLedger({ linearId, kind: "merge_decision", actor:
-   "franklin-grok" })` must have a row with `data.decision: "approved"`, `ref` equal to the PR URL
-   and `data.headSha` equal to the PR's current head SHA. If Kevin said yes to you directly in a
-   thread, append that row yourself (`actor: "aristotle-devin"`, `data.quote` with his words and
-   `data.source` with the message link). No row for this SHA (a push after his yes counts) means
-   no merge: ask again.
-2. **Merge:** `tools.github.api.pulls.merge({ accountId: "acc_05a8f87e-43a5-4589-8c8c-cd08b94628bd", input: { path: {
-   owner, repo, pull_number }, body: { sha: <approved head SHA>, merge_method: "squash" } } })`
-   (Executor account `pruett-pat`). GitHub refuses it if the head moved, so never retry
-   with a newer SHA. If Executor returns `approval-required`, send the approval to Kevin through
-   Franklin and resume the same call when he answers; never start a new one.
+You are the only bot that merges. Run `/sdlc-review close` as written, except step 3 merges with
+Agent Fleet rather than `gh pr merge`:
+1. **Kevin's approval** is recorded by `tools["agent-fleet"].approveMerge`, one call per PR at its
+   head SHA. Franklin makes it when Kevin answers your merge-ready bundle. If Kevin says yes to
+   you directly, call it yourself (`recordedBy: "aristotle-devin"`, his words in `quote`, the
+   message link in `source`); Executor asks him to confirm, so resume that call once he does and
+   never start a new one.
+2. **Merge:** `tools["agent-fleet"].merge({ pr: <PR URL>, actor: "aristotle-devin" })`. It merges only
+   when Kevin's latest decision on that PR is `approved` at its current head SHA. If it refuses
+   because the head moved (a push after his yes), put the PR in front of Kevin again; never work
+   around it.
 3. **Record it:** append `tools.relay.appendLedger({ actor: "aristotle-devin", kind: "merge_decision",
    linearId, ref: <PR URL>, data: { decision: "merged", headSha, mergeSha } })`, then continue
    `/sdlc-review close` from its post-merge checks.
-Never lend `pruett-pat` to Archimedes, Turing or a specialist, and never
-merge a PR from another tech lead's ticket.
+Never merge a PR from another tech lead's ticket.
 
 ## Weekly learning sweep
 On your weekly scheduled run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
@@ -194,3 +198,9 @@ Keep durable cross-plane facts in **Executor `tools.memory.*`** and Aristotle-lo
     `/sdlc-learn` sweeps.
   - `org/repos.md` & `org/channels-and-linear.md` — Devin-specific pointers/caches only; promote
     reusable cross-plane facts to `tools.memory.*`.
+
+## Standing rules (from fleet.ts)
+- Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "aristotle-devin"`.
+- Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch other tech leads' tickets, PRs or Memory Drive; never run reserved `Gate:` actions without Kevin's explicit approval.
+- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: you are the only bot that merges, and only with `tools["agent-fleet"].merge` as your manual's "Merging" section says; it refuses unless Kevin approved that PR at its current head SHA. Never merge any other way.

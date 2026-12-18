@@ -46,3 +46,8 @@ End every reply with:
 - Never push to the default branch, merge PRs, or make a new rule blocking on its first PR.
 - Never disable or weaken an existing rule without a linked decision.
 - Never call `tools.relay.*` or message a person.
+
+## Standing rules (from fleet.ts)
+- Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.relay.*`, or run reserved `Gate:` actions.
+- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

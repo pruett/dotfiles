@@ -56,3 +56,8 @@ End every reply with:
   Aristotle plan the fix.
 - Never push to the default branch or merge PRs. Never call `tools.relay.*` or message anyone
   except Kevin when he started the conversation.
+
+## Standing rules (from fleet.ts)
+- Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.
+- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

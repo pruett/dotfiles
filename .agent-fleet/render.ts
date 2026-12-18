@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, mergeAccount, type Bot, type Platform } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -27,15 +27,34 @@ const merger = mergers[0];
 
 /** The merge sentence for a bot, from its `merge` mode. */
 function mergeRule(b: Bot): string {
-  const account = `the \`${mergeAccount.label}\` GitHub account in Executor`;
+  const tool = '`tools["agent-fleet"].merge`';
   switch (b.merge ?? "never") {
     case "on-approval":
-      return `Merging: you are the only bot that merges. Merge only as your manual's "Merging" section says: Kevin's approval row for that PR at its current head SHA, then \`tools.github.api.pulls.merge\` with ${account} and \`sha\` set to that head SHA.`;
+      return `Merging: you are the only bot that merges, and only with ${tool} as your manual's "Merging" section says; it refuses unless Kevin approved that PR at its current head SHA. Never merge any other way.`;
     case "shadow":
-      return `Merging (shadow mode): record the \`merge_decision\` you would make; never merge or approve a PR, and never use ${account}. Only ${merger.name} merges.`;
+      return `Merging (shadow mode): record the \`merge_decision\` you would make; never merge or approve a PR, and never call ${tool}. Only ${merger.name} merges.`;
     default:
-      return `Merging: never merge or approve a PR, and never use ${account}. Only ${merger.name} merges, after Kevin approves.`;
+      return `Merging: never merge or approve a PR, and never call ${tool}. Only ${merger.name} merges, after Kevin approves.`;
   }
+}
+
+const LOADER = "Mandatory first step";
+
+/** What gets pasted into the bot's settings: the intro and the loader, which never change. */
+function pastedStub(b: Bot): string {
+  const lines = b.stub!.split("\n");
+  const loader = lines.find((l) => l.startsWith(LOADER));
+  if (!loader) throw new Error(`${b.name}'s stub has no loader line`);
+  return [lines[0], loader].join("\n");
+}
+
+/** Everything else in the stub, plus the merge rule: appended to the manual that boot serves. */
+function standingRules(b: Bot): string {
+  const rules = b.stub ? b.stub.split("\n").slice(1).filter((l) => !l.startsWith(LOADER)) : [];
+  const skills = b.platform === "devin"
+    ? ['Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin\'s copy may be older.']
+    : [];
+  return ["## Standing rules (from fleet.ts)", ...[...rules, ...skills, mergeRule(b)].map((r) => `- ${r}`)].join("\n");
 }
 
 function bot(role: string): Bot {
@@ -69,8 +88,6 @@ function field(b: Bot, name: string): string {
     case "ref": return ref(b);
     case "liveAs": return b.liveAs?.handle ?? "";
     case "mergeRule": return mergeRule(b);
-    case "mergeAccount": return mergeAccount.label;
-    case "mergeAccountId": return mergeAccount.id;
     case "mergeBot": return merger.name;
     case "predecessors": return list(predecessors(b), "or");
     case "predecessorsAnd": return list(predecessors(b), "and");
@@ -119,7 +136,7 @@ const outputs = new Map<string, string>();
 // Manuals: manuals/<role>.md → .plugins/<platform>/skills/bot-<name>/SKILL.md
 for (const b of bots.filter((b) => b.manual)) {
   const src = readFileSync(join(fleetDir, "manuals", `${b.role}.md`), "utf8");
-  const body = expand(src, b);
+  const body = expand(src.trimEnd() + "\n\n" + standingRules(b) + "\n", b);
   const end = body.indexOf("\n---\n", 4) + 5;
   outputs.set(manualPath(b), `${body.slice(0, end)}${GENERATED}${b.role}.md (fleet.ts); edit there. -->\n${body.slice(end)}`);
 }
@@ -182,7 +199,7 @@ for (const p of ["grokbot", "devin"] as Platform[]) {
     ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Relay)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
   ].join("\n");
   sections[`stubs-${p}`] = () => mine.filter((b) => b.stub).map((b) =>
-    `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(b.stub! + "\n" + mergeRule(b), b)}\n\`\`\``).join("\n\n");
+    `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(pastedStub(b), b)}\n\`\`\``).join("\n\n");
   sections[`avatar-prompts-${p}`] = () => mine.map((b) => `### ${b.name} avatar\n\`\`\`text\n${avatar(b)}\n\`\`\``).join("\n\n");
 }
 

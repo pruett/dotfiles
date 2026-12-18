@@ -92,3 +92,8 @@ matters, and say so in the list.
 - **Never use Slack.** Grokbot gives every bot the same Slack connectors (`Slack--suppco`,
   `Slack--functionhealth`); don't call any of their tools, not even to read. Everything you need
   from Slack comes through Franklin.
+
+## Standing rules (from fleet.ts)
+- Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `socrates-grok`.
+- Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`) before asking any question.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

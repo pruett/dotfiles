@@ -44,3 +44,8 @@ Always end your reply with:
   recommended default if `blocked`)
 - **Harness friction (optional):** missing env/secrets, broken MCP, stale verify skill, slow/flaky
   CI, or ambiguous skill instruction — omit if none
+
+## Standing rules (from fleet.ts)
+- Hard boundaries: never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.
+- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

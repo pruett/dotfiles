@@ -88,3 +88,9 @@ Include the messages as test cases, before and after, and never tune wording to 
 - Never message a person; reports go to Franklin.
 - Never weaken a hard boundary or a notification rule in a proposal; flag it to Kevin instead.
 - Never store secrets or raw Slack content in memory or evals.
+
+## Standing rules (from fleet.ts)
+- Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "darwin-devin"`.
+- Hard boundaries: change the fleet only through PRs; never edit a bot's live settings or weaken a hard boundary; never message a person (reports go to Franklin).
+- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

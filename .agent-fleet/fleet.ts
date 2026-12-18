@@ -7,14 +7,12 @@ export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto"
 /**
  * Who may merge a PR. One bot at a time is `on-approval`; render.ts adds the matching rule to every
  * stub, so no stub writes its own merge clause.
- *   never        never merges and never uses the merge account (the default)
- *   on-approval  merges with the merge account, only after Kevin's approval row for that head SHA
+ *   never        never merges (the default)
+ *   on-approval  merges with Agent Fleet's `merge`, which checks Kevin's approval at the PR's head SHA
  *   shadow       records the decision it would make; Kevin makes the real one
  */
 export type MergeMode = "never" | "on-approval" | "shadow";
 
-/** The Executor GitHub account that can merge in SuppleCo/web and SuppleCo/backend (classic token, `repo` scope). */
-export const mergeAccount = { label: "pruett-pat", id: "acc_05a8f87e-43a5-4589-8c8c-cd08b94628bd" };
 
 /** A bot that is (or was) running: a Relay handle plus where its manual lives. */
 export interface Predecessor {
@@ -101,15 +99,17 @@ export const kevin = { name: "Kevin", alias: "Newton" };
 /** Local harnesses that use Relay. */
 export const harnesses = ["claude-local", "codex-local"];
 
-const devinLoad = (trigger: string, fail: string) =>
-  "Mandatory first step on every " + trigger + ": load and follow `{{self.manual}}` from the `pruett` plugin before taking other actions (if unavailable, " +
-  fail +
-  ").";
-
-const grokLoad = (trigger: string, fail: string) =>
-  "Mandatory first step on every " + trigger + ": read and follow your manual `{{self.manualPath}}` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, " +
-  fail +
-  " and stop.";
+/**
+ * The stub's loader line, the same on both platforms: every run starts with Agent Fleet's `boot`, which
+ * returns the bot's manual live from this repo's `main`. render.ts pastes only the intro and this line
+ * into the bot's settings; the stub's other lines go into the manual, so changing them never needs a paste.
+ */
+const load = (trigger: string, fail: string) =>
+  "Mandatory first step on every " + trigger + ": call `tools[\"agent-fleet\"].boot({ handle: \"{{self.handle}}\" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and " +
+  fail.replace(/^stop and /, "") +
+  "; never work from a remembered or older manual.";
+const devinLoad = load;
+const grokLoad = load;
 
 const ready = "Manual and stub ready; bot not created";
 

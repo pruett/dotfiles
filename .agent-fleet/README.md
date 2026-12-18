@@ -32,9 +32,12 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 
 ## Where the rest lives
 
-- **Bot manuals:** generated from `manuals/<role>.md` into `.plugins/grokbot/skills/bot-*` (Grok
-  bots read them from GitHub `main` on every run) and `.plugins/devin/skills/bot-*` (published to Devin as the `pruett` plugin with
-  `dot skills publish`, which opens a PR on `SuppleCo/ai-tools`).
+- **Bot manuals:** generated from `manuals/<role>.md` (plus each stub's rules from `fleet.ts`) into
+  `.plugins/<platform>/skills/bot-*`. Every bot, Grok and Devin, loads its manual on every run with
+  `tools["agent-fleet"].boot`, which reads this repo's `main` (source:
+  `~/Projects/personal/executor-apps/apps/agent-fleet`). A merge to `main` reaches every bot on its
+  next run; the pasted stub is only the bot's intro and that loader. `dot skills publish` still
+  ships the `pruett` plugin, which wires Executor into Devin.
 - **Shared SDLC skills** the Devin bots run: `.skills/sdlc-*` (render with `dot skills sync`).
 - **Executor apps** (`memory`, `relay`): `~/Projects/personal/executor-apps`.
 
