@@ -248,7 +248,7 @@ export const bots: Bot[] = [
     "The first historian: records what happened and who decided it",
     { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
     {
-      status: "Created 2026-12-18; Relay round trip and appendLedger passed; Roam returns 403 (reconnect Roam in Executor)", wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: true, tested: "tsk_4eb8fa0714" },
+      status: "Created 2026-12-18; Relay round trip and appendLedger passed; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: true, tested: "tsk_4eb8fa0714" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.",
         grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
