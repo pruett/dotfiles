@@ -38,6 +38,7 @@ case "$command" in
   status) cmd_status ;;
   sync) cmd_sync "$@" ;;
   skills) cmd_skills "$@" ;;
+  fleet) cmd_fleet "$@" ;;
   edit) exec "${EDITOR:-vi}" "$repo_root" ;;
   help|-h|--help) usage ;;
   *)

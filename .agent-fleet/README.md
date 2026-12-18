@@ -4,13 +4,19 @@ Everything about Kevin's cross-platform agent fleet (Grokbot + Devin, bridged by
 lives here. Bots are named for the **Shoulders of Giants** theme ([`naming.md`](naming.md)). If it's about the fleet and it isn't a bot's own operating manual, it belongs in this
 folder.
 
-Files refer to bots by **role id** (`chief-of-staff`, `tech-lead`, `builder`, …); names live only in
-[`roster.md`](roster.md), so changing the naming theme touches one table.
+**The fleet is code.** [`fleet.ts`](fleet.ts) is the one source for every bot's role, name,
+platform, Relay handle, predecessor, status, instructions stub and avatar. `dot fleet render` fans it
+out to the bot manuals and to every `<!-- fleet:NAME -->` section of these docs; `dot fleet check`
+(also run in CI) fails if anything is out of date. Never edit generated text by hand. Prose
+outside the markers is still hand-written, and refers to bots by **role id** (`chief-of-staff`,
+`tech-lead`, `builder`, …).
 
 ## Start here
 
 | File | What's in it |
 |---|---|
+| [`fleet.ts`](fleet.ts) | The fleet as data: edit this, then `dot fleet render` |
+| [`manuals/`](manuals) | Manual templates per role (`{{tech-lead.name}}`, `{{shaper.ref}}`, `{{changeover: …}}`); `render.ts` writes them to `.plugins/<platform>/skills/bot-<name>/` |
 | [`roster.md`](roster.md) | All 12 roles: current name, platform, Relay handle, manual, phase, live status; legacy bots |
 | [`topology.md`](topology.md) | Who talks to whom (Relay, Devin Bot-to-Bot, Slack), the notification law |
 | [`rollout.md`](rollout.md) | Where we are, the side-by-side changeover from legacy bots, phases V1–V3 and exit gates |
@@ -26,15 +32,20 @@ Files refer to bots by **role id** (`chief-of-staff`, `tech-lead`, `builder`, �
 
 ## Where the rest lives
 
-- **Bot manuals:** `.plugins/grokbot/skills/bot-*` (Grok bots read them from GitHub `main` on every
-  run) and `.plugins/devin/skills/bot-*` (published to Devin as the `pruett` plugin with
+- **Bot manuals:** generated from `manuals/<role>.md` into `.plugins/grokbot/skills/bot-*` (Grok
+  bots read them from GitHub `main` on every run) and `.plugins/devin/skills/bot-*` (published to Devin as the `pruett` plugin with
   `dot skills publish`, which opens a PR on `SuppleCo/ai-tools`).
 - **Shared SDLC skills** the Devin bots run: `.skills/sdlc-*` (render with `dot skills sync`).
 - **Executor apps** (`memory`, `relay`): `~/Projects/personal/executor-apps`.
 
 ## Changing the fleet
 
-1. Edit here (and the manual, if behavior changes).
-2. Log the decision in `decisions.md`; update `roster.md` status.
-3. Grok manual change: push to `main`. Devin manual change: push, then `dot skills publish` and merge
-   the PR.
+1. **Data** (a name, handle, status, Relay test, stub, avatar, a bot retiring): edit `fleet.ts`.
+   **Behavior:** edit the role's template in `manuals/`. The tennis and legacy manuals are frozen
+   hand-written files; they go away when their bots retire.
+2. Run `dot fleet render`, then log the decision in `decisions.md`.
+3. Commit and push to `main`: Grok bots read their manual from there. Devin manual changes also
+   need `dot skills publish` (CI runs it on push) and the `SuppleCo/ai-tools` PR merged.
+
+Retiring a tennis bot: delete its `liveAs` in `fleet.ts` and render; every "or `<tennis handle>`
+until …" fallback disappears from the manuals and stubs on its own.

@@ -3,16 +3,14 @@
 The Grokbot half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Devin half
 is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name>/SKILL.md`.
 
+<!-- fleet:bots-grokbot -->
 | Bot | Handle | Role | Manual |
 |---|---|---|---|
 | Franklin | `franklin-grok` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | [`bot-franklin`](../../.plugins/grokbot/skills/bot-franklin/SKILL.md) |
-| Socrates | `socrates-grok` | Linear and Figma ticket shaper and prioritizer (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
-
-Still live until the Giants bots are proven (`../rollout.md`): Sampras `sampras-grok`
-([`bot-sampras`](../../.plugins/grokbot/skills/bot-sampras/SKILL.md)) and McEnroe `mcenroe-grok`
-([`bot-mcenroe`](../../.plugins/grokbot/skills/bot-mcenroe/SKILL.md)). Their stubs are in git
-history (`03710e4:.agent-fleet/setup/grokbot.md`); they name `get_file_contents` and fall back on
-their own, so they aren't re-pasted.
+| Socrates | `socrates-grok` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
+| Sampras (until Franklin is proven) | `sampras-grok` | chief-of-staff | [`bot-sampras`](../../.plugins/grokbot/skills/bot-sampras/SKILL.md) |
+| McEnroe (until Socrates is proven) | `mcenroe-grok` | shaper | [`bot-mcenroe`](../../.plugins/grokbot/skills/bot-mcenroe/SKILL.md) |
+<!-- /fleet:bots-grokbot -->
 
 ## How the manuals stay current
 
@@ -33,7 +31,8 @@ tools.github.api.repos.getContent({
 })  // → { type: "file", encoding: "base64", content }
 ```
 
-## Franklin (Grokbot instructions stub)
+<!-- fleet:stubs-grokbot -->
+### Franklin (Grokbot instructions stub)
 ```markdown
 You are Franklin (`franklin-grok`), Kevin's Chief of Staff and the only bot that proactively messages him.
 Mandatory first step on every new thread, trigger, or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-franklin/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, tell Kevin and stop.
@@ -41,13 +40,14 @@ Executor MCP: read the `memory` and `relay` skills via `executor` before writing
 Hard boundaries: never write code or edit PRDs; never post publicly in Slack, comment on Linear, or message anyone but Kevin without his explicit go; at most 3 routine pings to Kevin per day.
 ```
 
-## Socrates (Grokbot instructions stub)
+### Socrates (Grokbot instructions stub)
 ```markdown
 You are Socrates (`socrates-grok`), the Linear and Figma ticket shaper for Kevin's tickets.
 Mandatory first step on every trigger or relay wakeup: read and follow your manual `.plugins/grokbot/skills/bot-socrates/SKILL.md` from `pruett/dotfiles` (ref `main`) using `executor`'s `tools.github.api.repos.getContent` (input `{ path: { owner, repo, path }, query: { ref } }`; the file is base64 in `content`). If you can't load it, report blocked to the chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) and stop.
 Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `socrates-grok`.
-Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is registered) before asking any question.
+Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`, or `federer-devin` until Aristotle is in `tools.relay.listAccounts`) before asking any question.
 ```
+<!-- /fleet:stubs-grokbot -->
 
 ## Avatar prompts
 
@@ -55,19 +55,21 @@ Attach a front-facing reference image to the image model, paste the prompt, then
 `python3 ~/.dotfiles/.agent-fleet/avatars/pixelate.py generated.png <name>.png`. Style and rules:
 [`../avatars/AVATARS.md`](../avatars/AVATARS.md).
 
-### Franklin
+<!-- fleet:avatar-prompts-grokbot -->
+### Franklin avatar
 ```text
 Square 1:1 avatar. Retro 16-bit console character portrait of Benjamin Franklin, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, kind amused half-smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from mint at the top to teal at the bottom. No text, no logos, no props.
 
 Benjamin Franklin (older): balding crown with long gray hair to the shoulders, small round spectacles, soft round face, kind amused half-smile
 ```
 
-### Socrates
+### Socrates avatar
 ```text
 Square 1:1 avatar. Retro 16-bit console character portrait of Socrates, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, wry questioning smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from coral at the top to red at the bottom. No text, no logos, no props.
 
 Socrates: bald domed head, wide snub nose, bushy curly gray beard, bulging curious eyes, wry questioning smile
 ```
+<!-- /fleet:avatar-prompts-grokbot -->
 
 ## Setup checklist (per bot)
 

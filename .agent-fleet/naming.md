@@ -27,20 +27,22 @@ line to `decisions.md`.
 
 ## Why each name
 
+<!-- fleet:why -->
 | Name | Role | The one thing he's known for |
 |---|---|---|
 | Franklin | chief-of-staff | Diplomat and America's first Postmaster General: every message to Kevin goes through him |
 | Socrates | shaper | The Socratic method: asks questions until the idea holds up |
-| Herodotus | scribe | The first historian: records what happened and who decided it |
-| Pythagoras | analyst | "All is number": reads the world through its numbers |
 | Aristotle | tech-lead | The great systematizer and tutor of Alexander: designs the plan, teaches the builders |
 | Archimedes | builder | The engineer: "Give me a lever and I'll move the world" |
 | Turing | verifier | The Turing test: is it really what it claims to be? |
 | Darwin | fleet-coach | Selection: the fleet keeps what works and drops what doesn't |
 | Edison | hill-climber | Tried thousands of filaments before one worked |
+| Herodotus | scribe | The first historian: records what happened and who decided it |
+| Pythagoras | analyst | "All is number": reads the world through its numbers |
 | Hammurabi | lintsmith | Wrote the first code of laws in stone |
 | Gutenberg | merger | The press that released work to the world |
 | Euclid | prover | Axioms and proofs |
+<!-- /fleet:why -->
 
 ## Bench (unused names that fit, for future bots or swaps)
 

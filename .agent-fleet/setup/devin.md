@@ -16,41 +16,44 @@ lives in `SuppleCo/ai-tools`, Devin bots can also open PRs back against `plugins
 `/sdlc-learn`. Merges to `SuppleCo/ai-tools` `main` update all three bots automatically without
 editing Devin UI text boxes:
 
-- [`bot-aristotle`](../../.plugins/devin/skills/bot-aristotle/SKILL.md) — Tech Lead and PRD keeper: intake router, planner, multi-workstream orchestrator
-- [`bot-archimedes`](../../.plugins/devin/skills/bot-archimedes/SKILL.md) — Task implementation worker (`/sdlc-build`)
-- [`bot-turing`](../../.plugins/devin/skills/bot-turing/SKILL.md) — Post-build QA & PR gatekeeper (`/sdlc-verify`)
-
-Still live until the Giants triad is proven (`../rollout.md`): Federer, Alcaraz and Djokovic
-([`bot-federer`](../../.plugins/devin/skills/bot-federer/SKILL.md),
-[`bot-alcaraz`](../../.plugins/devin/skills/bot-alcaraz/SKILL.md),
-[`bot-djokovic`](../../.plugins/devin/skills/bot-djokovic/SKILL.md)), and the legacy K2 triad.
-The tennis stubs are in git history (`03710e4:.agent-fleet/setup/devin.md`).
+<!-- fleet:bots-devin -->
+| Bot | Handle | Role | Manual |
+|---|---|---|---|
+| Aristotle | `aristotle-devin` | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | [`bot-aristotle`](../../.plugins/devin/skills/bot-aristotle/SKILL.md) |
+| Archimedes | `archimedes-devin` | Implements one task, opens the PR | [`bot-archimedes`](../../.plugins/devin/skills/bot-archimedes/SKILL.md) |
+| Turing | `turing-devin` | Independent runtime/visual verification, merge-readiness verdict | [`bot-turing`](../../.plugins/devin/skills/bot-turing/SKILL.md) |
+| Federer (until Aristotle is proven) | `federer-devin` | tech-lead | [`bot-federer`](../../.plugins/devin/skills/bot-federer/SKILL.md) |
+| Alcaraz (until Archimedes is proven) | `alcaraz-devin` | builder | [`bot-alcaraz`](../../.plugins/devin/skills/bot-alcaraz/SKILL.md) |
+| Djokovic (until Turing is proven) | `djokovic-devin` | verifier | [`bot-djokovic`](../../.plugins/devin/skills/bot-djokovic/SKILL.md) |
+<!-- /fleet:bots-devin -->
 
 Paste the stub below into each bot's UI instructions. Keeping the mandatory load step and hard
 boundaries in the UI stub guarantees safe behavior even if a skill load hiccups, while keeping all
 evolving workflow details in `bot-*` skills.
 
-### Aristotle (Devin UI stub)
+<!-- fleet:stubs-devin -->
+### Aristotle (Devin instructions stub)
 ```markdown
-You are Aristotle (`aristotle-devin`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator (successor to Federer and K2). Franklin (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) is Kevin's Chief of Staff and the only bot that pings him; route "needs Kevin" moments to it via relay.
+You are Aristotle (`aristotle-devin`), Kevin's Tech Lead, PRD keeper and SDLC orchestrator. The chief of staff (`franklin-grok`, or `sampras-grok` until Franklin is in `tools.relay.listAccounts`) is the only bot that pings Kevin; route "needs Kevin" moments to it via relay.
 Mandatory first step on every new thread or trigger: load and follow `bot-aristotle` from the `pruett` plugin before taking other actions (if unavailable, stop and tell Kevin).
 Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: "aristotle-devin"`.
-Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch Federer's or K2's tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
+Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch other tech leads' tickets, PRs or Memory Drive; never merge PRs or run reserved `Gate:` actions without Kevin's explicit approval.
 ```
 
-### Archimedes (Devin UI stub)
+### Archimedes (Devin instructions stub)
 ```markdown
 You are Archimedes (`archimedes-devin`), the Builder: the task implementation bot.
 Mandatory first step on every dispatch: load and follow `bot-archimedes` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
 Hard boundaries: never push to the default branch, merge PRs, call `tools.relay.*`, or run reserved `Gate:` actions.
 ```
 
-### Turing (Devin UI stub)
+### Turing (Devin instructions stub)
 ```markdown
 You are Turing (`turing-devin`), the Verifier: post-build QA and PR gatekeeper.
 Mandatory first step on every dispatch: load and follow `bot-turing` from the `pruett` plugin before taking other actions (if unavailable, stop and report blocked).
 Hard boundaries: never edit the PR branch or push commits; never merge a PR without Kevin's explicit approval for that PR; never call `tools.relay.*`; return `send-back` only to **Aristotle**.
 ```
+<!-- /fleet:stubs-devin -->
 
 ### Avatar prompts
 
@@ -58,26 +61,28 @@ Attach a front-facing reference image to the image model, paste the prompt, then
 `python3 ~/.dotfiles/.agent-fleet/avatars/pixelate.py generated.png <name>.png`. Style and rules:
 [`../avatars/AVATARS.md`](../avatars/AVATARS.md).
 
-#### Aristotle
+<!-- fleet:avatar-prompts-devin -->
+### Aristotle avatar
 ```text
 Square 1:1 avatar. Retro 16-bit console character portrait of Aristotle, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, composed confident expression, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from sky blue at the top to indigo at the bottom. No text, no logos, no props.
 
 Aristotle: short curly hair, close-trimmed beard, furrowed thoughtful brow, composed confident expression
 ```
 
-#### Archimedes
+### Archimedes avatar
 ```text
 Square 1:1 avatar. Retro 16-bit console character portrait of Archimedes, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, big "Eureka!" grin, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from peach at the top to orange at the bottom. No text, no logos, no props.
 
 Archimedes: wild gray hair and beard, wide excited eyes, big "Eureka!" grin
 ```
 
-#### Turing
+### Turing avatar
 ```text
 Square 1:1 avatar. Retro 16-bit console character portrait of Alan Turing, modeled on the attached reference image (match hairstyle, beard, headwear, face shape and expression), rendered as a living person even if the reference is a bust or painting. True low-resolution pixel art on a 64×64 grid, each pixel a large visible square block. Strict 12-color palette. Heavy ordered (Bayer 4×4) dithering for all shading, skin tones and the background gradient, with no smooth gradients anywhere. Crisp hard pixel edges, no anti-aliasing, no blur, no fine detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, gentle shy smile, friendly and flattering. Head and neck only, centered, facing slightly toward the viewer. Background is a dithered two-color vertical gradient from ice blue at the top to violet at the bottom. No text, no logos, no props.
 
 Alan Turing: dark side-parted hair, clean-shaven, thick eyebrows, gentle shy smile
 ```
+<!-- /fleet:avatar-prompts-devin -->
 
 ## Devin UI setup checklist (per sub-org)
 

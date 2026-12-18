@@ -3,6 +3,10 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-18
+- **The fleet is code: `.agent-fleet/fleet.ts`.** Kevin's call: changes are made once and fan out
+  programmatically instead of hand-editing markdown. `render.ts` (Node, no dependencies) generates
+  the Giants manuals from role templates and every data table and stub in the docs; `dot fleet
+  check` runs in CI. TypeScript over YAML/TOML for type checking and helpers.
 - **Giants manuals copy the tennis ones; handles fall back during the changeover.** Each manual
   names the Giants handle when `tools.relay.listAccounts` lists it, otherwise the tennis one, so no
   manual points only at a bot that doesn't exist yet. Grokbot stubs load manuals with

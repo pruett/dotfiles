@@ -36,6 +36,10 @@ Skills:
   skills add <source>     Add skills from a path, URL, or GitHub repository
   skills update [...]     Update all lockfile-managed skills, or only the named ones
 
+Agent fleet (.agent-fleet/fleet.ts):
+  fleet render [--check]  Write bot manuals and fleet doc tables from fleet.ts;
+                          --check exits 1 if anything is out of date
+
   edit                 Open the dotfiles repo in $EDITOR
   help                 Show this help
 

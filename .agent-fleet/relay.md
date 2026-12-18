@@ -8,14 +8,23 @@ woken by another platform needs an incoming webhook registered here.
 
 `ava-grok` is no longer registered (gone from `listAccounts` on 2026-12-18).
 
-| Handle | Role | Webhook tested | Notes |
+<!-- fleet:relay-handles -->
+| Handle | Role | Registered / tested | Notes |
 |---|---|---|---|
-| `sampras-grok` | chief-of-staff | ✅ `tsk_3aa3aee668`, replied in-thread | |
-| `mcenroe-grok` | shaper | ✅ `tsk_004b6997f7`, replied in-thread | First save had `ttps://` typo; fixed |
-| `federer-devin` | tech-lead | ✅ `tsk_48c4f56a96`, replied in-thread | |
-| `alcaraz-devin` | builder | not tested | Can't reply over Relay by design; nothing should dispatch to it |
-| `djokovic-devin` | verifier | not tested | Same as builder |
-| `k2-devin` | legacy tech lead | in use | Remove at retirement |
+| `franklin-grok` | chief-of-staff | not registered |  |
+| `sampras-grok` | chief-of-staff (Sampras, until Franklin is proven) | ✅ `tsk_3aa3aee668` | |
+| `socrates-grok` | shaper | not registered |  |
+| `mcenroe-grok` | shaper (McEnroe, until Socrates is proven) | ✅ `tsk_004b6997f7` | |
+| `aristotle-devin` | tech-lead | not registered |  |
+| `federer-devin` | tech-lead (Federer, until Aristotle is proven) | ✅ `tsk_48c4f56a96` | |
+| `archimedes-devin` | builder | not registered | Nothing dispatches to it; its manual forbids `tools.relay.*` |
+| `alcaraz-devin` | builder (Alcaraz, until Archimedes is proven) | not tested; nothing should dispatch to it | |
+| `turing-devin` | verifier | not registered | Nothing dispatches to it; its manual forbids `tools.relay.*` |
+| `djokovic-devin` | verifier (Djokovic, until Turing is proven) | not tested; nothing should dispatch to it | |
+| `k2-devin` | legacy tech-lead (K2) | in use; remove at retirement | |
+| `claude-local` | local harness | no webhook | Dispatches and takes over tasks |
+| `codex-local` | local harness | no webhook | Dispatches and takes over tasks |
+<!-- /fleet:relay-handles -->
 
 Devin org linked for ad-hoc sessions: `suppco` (`org-55c927aacc88411392a8b728edfd4ff1`).
 
