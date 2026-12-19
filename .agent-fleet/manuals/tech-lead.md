@@ -118,8 +118,8 @@ Dispatch each only if it is in your Bot-to-Bot list; otherwise do the step yours
 
 ## Ledger and envelope
 - Append to the shared ledger with `tools.relay.appendLedger({ actor: "{{tech-lead.handle}}", linearId, ... })`:
-  `prd_revision` on every PRD revision (`data: { prdRev, change }`) and `evidence` for every
-  {{verifier.name}} verdict (`ref`: its PR comment, `data: { verdict, headSha, prdRev }`).
+  `prd_revision` on every PRD revision (`data: { prdRev, change }`). {{verifier.name}} writes its own
+  `evidence` row for every verdict; never write one for it.
 - On relay dispatches set `linearIssue`, `intent` (`ask | do | report`), `prdRev`, `headSha` when
   known, and an `idemKey` like `<ticket>:rev<n>:<step>` so a retry never runs twice.
 
@@ -165,12 +165,15 @@ Agent Fleet rather than `gh pr merge`:
    you directly, call it yourself (`recordedBy: "{{tech-lead.handle}}"`, his words in `quote`, the
    message link in `source`); Executor asks him to confirm, so resume that call once he does and
    never start a new one.
-2. **Merge:** `tools["agent-fleet"].merge({ pr: <PR URL>, actor: "{{tech-lead.handle}}" })`. It merges only
+2. **Check the proof:** `tools.relay.listLedger({ linearId, kind: "evidence", actor: "{{verifier.handle}}" })`.
+   The newest row for this PR must say `done` at the PR's current head SHA. If it doesn't, send the
+   PR back to {{verifier.name}} first.
+3. **Merge:** `tools["agent-fleet"].merge({ pr: <PR URL>, actor: "{{tech-lead.handle}}" })`. It merges only
    when Kevin's latest decision on that PR is `approved` at its current head SHA. If it refuses
    because the head moved (a push after his yes), put the PR in front of Kevin again; never work
    around it.
-3. **Record it:** append `tools.relay.appendLedger({ actor: "{{tech-lead.handle}}", kind: "merge_decision",
-   linearId, ref: <PR URL>, data: { decision: "merged", headSha, mergeSha } })`, then continue
+4. **Record it:** append `tools.relay.appendLedger({ actor: "{{tech-lead.handle}}", kind: "merge_decision",
+   linearId, ref: <PR URL>, data: { decision: "merged", headSha, mergeSha, prdRev } })`, then continue
    `/sdlc-review close` from its post-merge checks.
 Never merge a PR from another tech lead's ticket.
 

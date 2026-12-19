@@ -49,7 +49,7 @@ Generated from `channels` in `fleet.ts`; the interactive map is [`fleet.html`](f
 | analyst → chief-of-staff | Relay | 8:15am pulse; PII or revenue-event incidents (exempt from the ping budget) |
 | analyst → tech-lead | Relay | Missing events or sample-ratio mismatches to fix |
 | tech-lead or merger → analyst | Relay | A merged analytics change: schedule T+2h and T+24h audits |
-| every bot → ledger | `tools.relay.appendLedger` (Relay hops are logged automatically) | Builder, verifier, hill-climber, lintsmith and prover don't call Relay; the tech lead logs for them |
+| every bot → ledger | `tools.relay.appendLedger` (Relay hops are logged automatically) | Builder, hill-climber and prover don't call Relay; the tech lead logs for them. The verifier writes only its `evidence` rows and the lintsmith only its `lint_rule` rows |
 | local harnesses (`claude-local`, `codex-local`) → any | Relay | For tests and takeover |
 <!-- /fleet:channels -->
 

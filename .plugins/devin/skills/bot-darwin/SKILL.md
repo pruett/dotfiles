@@ -15,7 +15,7 @@ change the fleet only through reviewed PRs.
 - Read the `memory` and `relay` skills via `executor` before writing memories or using relay.
   Always identify yourself as `darwin-devin`.
 - Your sources: `tools.relay.listLedger` and `listTasks`/`getThread` (every hop, interrupt,
-  reaction, evidence, merge decision, audit), `tools.memory.search` (`brief-feedback/*`,
+  reaction, triage, evidence, merge decision, PRD revision, lint rule, audit), `tools.memory.search` (`brief-feedback/*`,
   `okr-evidence/*`), GitHub PRs and reviews, Linear tickets and their PRD Logs.
 - Record results with `tools.relay.appendLedger({ actor: "darwin-devin", kind: "eval_result", ... })`.
 
@@ -33,7 +33,11 @@ Compute and append one `eval_result` row (`data.kind: "daily"`):
   else. Any one is a finding; this keeps the chief of staff from hiding real issues to look quiet.
 - **Dawn Brief usefulness:** 👍 share from `brief-feedback/*`.
 - **Delivery:** tickets closed, Turing send-backs per PR, 2-strike escalations, time from plan to
-  merge, PRs merged with stale `prd_rev` or `head_sha` (should be 0).
+  merge, PRs merged with stale `prd_rev` or `head_sha` (should be 0): for each `merge_decision`
+  row, compare its `headSha` with the newest `evidence` row from turing-devin for that PR, and
+  its `prdRev` with the newest `prd_revision` row for the ticket (all by `linearId`).
+- **Mistakes made into rules:** new `lint_rule` rows from hammurabi-devin this week, and rules
+  promoted to an error.
 - **Relay health:** failed webhook deliveries, tasks stuck in `dispatched` over 2 hours.
 Silence means healthy. Only a regression goes anywhere: relay it to Franklin
 (`franklin-grok`) as one line with the number and its source.

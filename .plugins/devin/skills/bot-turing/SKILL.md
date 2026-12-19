@@ -26,7 +26,9 @@ plugin.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for known verify quirks or CI flakes and read-only inspection tools (e.g.
   `tools.heroku.logs.recent`, `apps.info`) to gather runtime evidence. **Never call
-  `tools.relay.*`** (Aristotle owns relay orchestration and callbacks), leave `tools.memory.upsert` to Aristotle,
+  `tools.relay.*`** (Aristotle owns relay orchestration and callbacks) except one write: after every
+  verdict, append `tools.relay.appendLedger({ actor: "turing-devin", kind: "evidence", linearId,
+  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev } })`. Leave `tools.memory.upsert` to Aristotle,
   and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
   `dynos.restart`/`scale` — reserved `Gate:` actions).
 
@@ -54,6 +56,6 @@ Always end your reply with:
   slow/flaky CI, or ambiguous skill instruction — omit if none
 
 ## Standing rules (from fleet.ts)
-- Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*`; return `send-back` only to **Aristotle**.
+- Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*` except your `evidence` row; return `send-back` only to **Aristotle**.
 - Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
 - Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.

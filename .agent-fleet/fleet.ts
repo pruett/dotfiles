@@ -234,7 +234,7 @@ export const bots: Bot[] = [
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Verifier: post-build QA and PR gatekeeper.",
       devinLoad("dispatch", "stop and report blocked"),
-      "Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*`; return `send-back` only to **{{tech-lead.name}}**.",
+      "Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*` except your `evidence` row; return `send-back` only to **{{tech-lead.name}}**.",
     ].join("\n"),
   },
   planned("fleet-coach", "devin", "Darwin", "V2 (first)", "Fleet meta-learning and agent evals: grades and improves the bots themselves",
@@ -290,7 +290,7 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
-        "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.relay.*`, or run reserved `Gate:` actions.",
+        "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.relay.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
       ),
     }),
   planned("merger", "devin", "Gutenberg", "V2 shadow → V3 bounded auto", "Merge queue, deploy window, canary and rollback",
@@ -373,7 +373,7 @@ export const channels: Channel[] = [
   { from: ["analyst"], to: ["chief-of-staff"], via: "relay", note: "8:15am pulse; PII or revenue-event incidents (exempt from the ping budget)" },
   { from: ["analyst"], to: ["tech-lead"], via: "relay", note: "Missing events or sample-ratio mismatches to fix" },
   { from: ["tech-lead", "merger"], either: true, to: ["analyst"], via: "relay", note: "A merged analytics change: schedule T+2h and T+24h audits" },
-  { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.relay.appendLedger` (Relay hops are logged automatically)", note: "Builder, verifier, hill-climber, lintsmith and prover don't call Relay; the tech lead logs for them" },
+  { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.relay.appendLedger` (Relay hops are logged automatically)", note: "Builder, hill-climber and prover don't call Relay; the tech lead logs for them. The verifier writes only its `evidence` rows and the lintsmith only its `lint_rule` rows" },
   { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests and takeover" },
 ];
 

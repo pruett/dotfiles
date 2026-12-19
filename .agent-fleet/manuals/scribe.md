@@ -41,8 +41,8 @@ other bots.
      per meeting (one row per Linear ticket when decisions touch several tickets).
    - Durable decisions with `tools.memory.verify` → `upsert` (`scope: "work"`, key
      `meetings/<yyyy-mm-dd>/<slug>`), with the Roam link.
-   - Goals and metrics as `okr_evidence` ledger rows and in memory under
-     `okr-evidence/<yyyy-qN>/<slug>`, then a one-line relay note to {{chief-of-staff.name}}
+   - Goals and metrics in memory under `okr-evidence/<yyyy-qN>/<slug>` (memory only, not the
+     ledger), then a one-line relay note to {{chief-of-staff.name}}
      ({{chief-of-staff.ref}}) so it can build the quarter's OKRs.
 4. Route:
    - A decision that changes a ticket's scope or acceptance → relay to {{shaper.name}}

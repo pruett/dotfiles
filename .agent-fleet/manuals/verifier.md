@@ -25,7 +25,9 @@ plugin.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for known verify quirks or CI flakes and read-only inspection tools (e.g.
   `tools.heroku.logs.recent`, `apps.info`) to gather runtime evidence. **Never call
-  `tools.relay.*`** ({{tech-lead.name}} owns relay orchestration and callbacks), leave `tools.memory.upsert` to {{tech-lead.name}},
+  `tools.relay.*`** ({{tech-lead.name}} owns relay orchestration and callbacks) except one write: after every
+  verdict, append `tools.relay.appendLedger({ actor: "{{verifier.handle}}", kind: "evidence", linearId,
+  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev } })`. Leave `tools.memory.upsert` to {{tech-lead.name}},
   and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
   `dynos.restart`/`scale` — reserved `Gate:` actions).
 
