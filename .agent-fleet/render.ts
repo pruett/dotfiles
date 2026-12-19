@@ -1,12 +1,13 @@
 // Fans fleet.ts out to the bot manuals and the generated sections of the fleet docs.
 //   node .agent-fleet/render.ts          write everything
 //   node .agent-fleet/render.ts --check  exit 1 if anything is out of date (CI, dot doctor)
+// Also writes fleet.html, the interactive map: viz/template.html with the fleet's data inlined.
 // Run through `dot agent-fleet render [--check]`.
 
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, type Bot, type Platform } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, channels, substrate, kevin, type Bot, type Channel, type Platform, type Via } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -219,8 +220,38 @@ function avatar(b: Bot) {
     .replace("{expression}", b.avatar.expression).replace("{face}", b.avatar.face);
 }
 
+
+// ---------------------------------------------------------------- channels
+
+const viaLabel: Record<Via, string> = { slack: "Slack", relay: "Relay", "bot-to-bot": "Devin Bot-to-Bot", ledger: "Ledger", none: "none" };
+const specialEnds = ["kevin", "harnesses", "ledger", "all"];
+
+// Every endpoint is a role id or a special one, and Bot-to-Bot channels say exactly what `usedBy` says.
+{
+  for (const c of channels) for (const e of [...c.from, ...c.to]) if (!specialEnds.includes(e)) bot(e);
+  const pairs = (xs: string[][]) => xs.map((p) => p.join(" → ")).sort().join("\n");
+  const fromChannels = channels.filter((c) => c.via === "bot-to-bot").flatMap((c) => c.from.flatMap((f) => c.to.map((t) => [f, t])));
+  const fromUsedBy = bots.flatMap((t) => (t.usedBy ?? []).map((f) => [f, t.role]));
+  if (pairs(fromChannels) !== pairs(fromUsedBy))
+    throw new Error(`Bot-to-Bot channels and usedBy disagree.\nchannels:\n${pairs(fromChannels)}\nusedBy:\n${pairs(fromUsedBy)}`);
+}
+
+function endLabel(id: string, side: "from" | "to"): string {
+  if (id === "kevin") return kevin.name;
+  if (id === "harnesses") return `local harnesses (${harnesses.map((h) => `\`${h}\``).join(", ")})`;
+  if (id === "all") return side === "from" ? "every bot" : "any";
+  return id;
+}
+
+sections.channels = () => [
+  "| From → To | Channel | Notes |",
+  "|---|---|---|",
+  ...channels.map((c: Channel) =>
+    `| ${c.from.map((e) => endLabel(e, "from")).join(c.either ? " or " : ", ")} ${c.both ? "↔" : "→"} ${c.to.map((e) => endLabel(e, "to")).join(", ")} | ${c.how ?? viaLabel[c.via]} | ${c.note} |`),
+].join("\n");
+
 // Markdown docs: replace each <!-- fleet:NAME --> … <!-- /fleet:NAME --> block.
-const docs = ["roster.md", "relay.md", "naming.md", "avatars/AVATARS.md", "setup/grokbot.md", "setup/devin.md"];
+const docs = ["roster.md", "topology.md", "relay.md", "naming.md", "avatars/AVATARS.md", "setup/grokbot.md", "setup/devin.md"];
 for (const doc of docs) {
   const path = join(fleetDir, doc);
   let text = readFileSync(path, "utf8");
@@ -230,6 +261,49 @@ for (const doc of docs) {
     return `<!-- fleet:${name} -->\n${make()}\n<!-- /fleet:${name} -->`;
   });
   outputs.set(relative(repo, path), text);
+}
+
+// ---------------------------------------------------------------- fleet.html
+
+/** Roles named as an endpoint of a channel of this kind. */
+const inChannels = (via: Via) => new Set(channels.filter((c) => c.via === via).flatMap((c) => [...c.from, ...c.to]));
+const onRelay = inChannels("relay");
+
+function fleetData() {
+  return {
+    kevin,
+    harnesses,
+    platforms: (["grokbot", "devin"] as Platform[]).map((id) => ({ id, label: platformLabel[id], suffix: suffix[id] })),
+    viaLabel,
+    bots: bots.map((b) => {
+      const src = b.manual ? expand(readFileSync(join(fleetDir, "manuals", `${b.role}.md`), "utf8"), b) : "";
+      return {
+        role: b.role, title: titles[b.role], name: b.name, handle: handle(b), platform: b.platform, phase: b.phase,
+        state: /^Live/.test(b.status) ? "live" : /^Created/.test(b.status) ? "created" : "planned",
+        status: b.status, summary: b.summary, why: b.why,
+        schedules: b.schedules ?? ["Dispatch only"],
+        wakeable: !!b.wakeable, workerOnly: !!b.workerOnly, merge: b.merge ?? "never",
+        relay: { ...b.relay, uses: onRelay.has(b.role) },
+        memory: !!b.stub?.includes("`memory`"),
+        // The stub's standing lines (not the intro or the loader), then the merge rule.
+        rules: b.stub ? [...b.stub.split("\n").slice(1).filter((l) => !l.startsWith(LOADER)), mergeRule(b)].map((l) => expand(l, b)) : [],
+        usedBy: b.usedBy ?? [],
+        manual: b.manual ? { name: manualName(b), path: `../${manualPath(b)}`, sections: [...src.matchAll(/^## (.+)$/gm)].map((m) => m[1]) } : null,
+      };
+    }),
+    channels,
+    substrate,
+    legacy: legacy.map((l) => ({ ...l, platform: platformLabel[l.platform] })),
+  };
+}
+
+{
+  const template = readFileSync(join(fleetDir, "viz", "template.html"), "utf8");
+  const slot = "/*FLEET_DATA*/";
+  if (!template.includes(slot)) throw new Error(`viz/template.html has no ${slot} slot`);
+  outputs.set(".agent-fleet/fleet.html",
+    "<!-- Generated by `dot agent-fleet render` from .agent-fleet/fleet.ts and viz/template.html; edit those. -->\n" +
+    template.replace(slot, () => JSON.stringify(fleetData()).replace(/</g, "\\u003c")));
 }
 
 // ---------------------------------------------------------------- write or check

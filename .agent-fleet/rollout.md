@@ -26,7 +26,7 @@ see `roster.md`.
 | Shadow period: low-risk tickets through Aristotle; Franklin takes the Dawn Brief and Socrates the sweeps; then retire the tennis bots | ⬜ next |
 | Phase 2 and 3 manuals: all 7 written (Darwin, Edison, Herodotus, Pythagoras, Hammurabi, Gutenberg, Euclid) | ✅ |
 | Shared ledger + Relay envelope (`appendLedger`, `listLedger`, `idemKey`) in `executor-apps` | 🔄 built on branch `relay-ledger`, not deployed |
-| Create the 7 Phase 2/3 bots (Kevin chose to build the whole team now, 2026-12-18); merger in shadow mode, kill switch `fleet/merger/autonomy` = `shadow` | ⬜ next |
+| Create the 7 Phase 2/3 bots (Kevin chose to build the whole team now, 2026-12-18); merger in shadow mode, kill switch `fleet/merger/autonomy` = `shadow` | ✅ all 7 created (2026-12-18) |
 
 ## Giants rename (tennis → Giants)
 

@@ -17,8 +17,9 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 |---|---|
 | [`fleet.ts`](fleet.ts) | The fleet as data: edit this, then `dot agent-fleet render` |
 | [`manuals/`](manuals) | Manual templates per role (`{{tech-lead.name}}`, `{{shaper.ref}}`, `{{changeover: …}}`); `render.ts` writes them to `.plugins/<platform>/skills/bot-<name>/` |
+| [`fleet.html`](fleet.html) | The interactive map: every bot, its responsibilities, and how they talk through Executor. Generated from `fleet.ts` and [`viz/template.html`](viz/template.html); open it with `dot agent-fleet open` |
 | [`roster.md`](roster.md) | All 12 roles: current name, platform, Relay handle, manual, phase, live status; legacy bots |
-| [`topology.md`](topology.md) | Who talks to whom (Relay, Devin Bot-to-Bot, Slack), the notification law |
+| [`topology.md`](topology.md) | Who talks to whom (Relay, Devin Bot-to-Bot, Slack; the table is generated from `channels` in `fleet.ts`), the notification law |
 | [`rollout.md`](rollout.md) | Where we are, the side-by-side changeover from legacy bots, phases V1–V3 and exit gates |
 | [`relay.md`](relay.md) | Registered handles, how to register a bot, the round-trip test |
 | [`setup/grokbot.md`](setup/grokbot.md) | Grokbot instruction stubs, connectors, schedules, first-run check |

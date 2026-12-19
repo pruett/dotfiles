@@ -111,7 +111,7 @@ const load = (trigger: string, fail: string) =>
 const devinLoad = load;
 const grokLoad = load;
 
-const ready = "Manual and stub ready; bot not created";
+const created = "Created; confirmed by Kevin 2026-12-18, not yet tested";
 
 const grokRelayLine = "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.";
 const noSlack = "never use Slack (not even to read)";
@@ -241,7 +241,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: ready, wakeable: true, schedules: ["Relay wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
+      status: created, wakeable: true, schedules: ["Relay wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or relay wakeup", "stop and tell Kevin"),
@@ -253,7 +253,7 @@ export const bots: Bot[] = [
     "Tried thousands of filaments before one worked",
     { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
     {
-      status: ready, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
+      status: created, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
         "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
@@ -327,6 +327,99 @@ export const legacy: LegacyBot[] = [
   { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", manual: "bot-k2", status: "Running alongside the Giants until their workflow is proven; owns its tickets and triggers", running: true, relay: { registered: true, note: "in use; remove at retirement" } },
   { name: "Builder", platform: "devin", replacedBy: "builder", manual: "bot-builder", status: "Running under K2", running: true },
   { name: "Verifier", platform: "devin", replacedBy: "verifier", manual: "bot-verifier", status: "Running under K2", running: true },
+];
+
+/**
+ * How a message travels. `none` records a link that must not exist.
+ *   slack       Kevin's front door (Grokbot's Slack connector)
+ *   relay       Executor's Relay app: wakes a bot on either platform
+ *   bot-to-bot  Devin's own Bot-to-Bot; must match `usedBy` (render.ts checks)
+ *   ledger      the shared append-only ledger (Mnemosyne)
+ */
+export type Via = "slack" | "relay" | "bot-to-bot" | "ledger" | "none";
+
+/**
+ * Who talks to whom. Endpoints are role ids, or `kevin`, `harnesses` (the local harnesses),
+ * `ledger`, `all` (every bot). render.ts writes these to topology.md and fleet.html.
+ */
+export interface Channel {
+  from: string[];
+  to: string[];
+  via: Via;
+  /** Both directions (↔). */
+  both?: boolean;
+  /** `from` lists alternatives ("a or b"), not a group. */
+  either?: boolean;
+  /** The Channel column in topology.md when the default label for `via` isn't enough (markdown). */
+  how?: string;
+  note: string;
+}
+
+export const channels: Channel[] = [
+  { from: ["kevin"], to: ["chief-of-staff"], via: "slack", how: "Slack DM, `@mention`, Grokbot chat", note: "Replies go privately to Kevin; public posts only on \"send it\"" },
+  { from: ["chief-of-staff"], to: ["kevin"], via: "slack", how: "Slack (Grokbot `Slack--suppco` connector)", note: "Max 3 routine pings/day; P0, security/PII, blocking merge approvals are exempt" },
+  { from: ["chief-of-staff"], to: ["shaper", "tech-lead"], via: "relay", both: true, how: "Relay `dispatchToBot` / `postUpdate`", note: "Chief of staff owns priorities; tech lead owns technical sequencing" },
+  { from: ["shaper"], to: ["tech-lead"], via: "relay", note: "Codebase probe before any PM question" },
+  { from: ["shaper"], to: ["chief-of-staff"], via: "relay", note: "Spec Readiness Memos for Kevin's approval (V1 draft-only); 8:30am ranked list" },
+  { from: ["tech-lead"], to: ["chief-of-staff"], via: "relay", note: "The 4 \"needs Kevin\" moments. Falls back to the tennis chief of staff, then Kevin, only if the chief of staff isn't in Relay" },
+  { from: ["tech-lead"], to: ["builder", "verifier"], via: "bot-to-bot", note: "One-way. Workers return results in the conversation the tech lead started" },
+  { from: ["verifier"], to: ["builder"], via: "none", note: "Send-backs go through the tech lead, which owns the 2-strike rule" },
+  { from: ["tech-lead"], to: ["merger", "prover", "hill-climber", "lintsmith"], via: "bot-to-bot", note: "Merger after verifier `done` (shadow decision); prover for `invariant` PRDs; hill-climber for metric tickets; lintsmith on a 3rd repeated critique" },
+  { from: ["fleet-coach"], to: ["lintsmith"], via: "bot-to-bot", note: "Repeated critiques become rules" },
+  { from: ["fleet-coach"], to: ["chief-of-staff"], via: "relay", note: "Regressions (daily) and Friday upgrade PRs" },
+  { from: ["fleet-coach"], to: ["tech-lead"], via: "relay", both: true, note: "Harness friction for the weekly retro" },
+  { from: ["scribe"], to: ["shaper"], via: "relay", note: "Meeting decisions that change a ticket" },
+  { from: ["scribe"], to: ["chief-of-staff"], via: "relay", note: "Kevin's action items, OKR evidence" },
+  { from: ["analyst"], to: ["chief-of-staff"], via: "relay", note: "8:15am pulse; PII or revenue-event incidents (exempt from the ping budget)" },
+  { from: ["analyst"], to: ["tech-lead"], via: "relay", note: "Missing events or sample-ratio mismatches to fix" },
+  { from: ["tech-lead", "merger"], either: true, to: ["analyst"], via: "relay", note: "A merged analytics change: schedule T+2h and T+24h audits" },
+  { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.relay.appendLedger` (Relay hops are logged automatically)", note: "Builder, verifier, hill-climber, lintsmith and prover don't call Relay; the tech lead logs for them" },
+  { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests and takeover" },
+];
+
+/** The Executor apps every bot runs on (source: ~/Projects/personal/executor-apps/apps/<app>). */
+export interface SubstrateApp {
+  app: string;
+  title: string;
+  what: string;
+  /** [tool, what it does]. */
+  tools: [string, string][];
+}
+
+export const substrate: SubstrateApp[] = [
+  {
+    app: "relay", title: "Relay",
+    what: "Wakes a bot on either platform through its incoming webhook and keeps the task thread both sides read and write",
+    tools: [
+      ["dispatchToBot", "Open a task and wake the target bot"],
+      ["getThread", "First call after a wakeup: read the task and its updates"],
+      ["postUpdate", "Report back on the task as yourself"],
+      ["appendLedger", "Write one event to the shared ledger"],
+      ["listLedger", "Read the ledger (the coach grades from it)"],
+      ["listAccounts", "Which handles are registered and can be woken"],
+    ],
+  },
+  {
+    app: "agent-fleet", title: "Agent Fleet",
+    what: "Serves each bot its manual and skills from this repo's main, and holds the one merge path",
+    tools: [
+      ["boot", "Every run starts here: returns the bot's manual and the commit it came from"],
+      ["skill", "Read a shared sdlc-* skill at the commit boot returned"],
+      ["approveMerge", "Record Kevin's decision on a PR at its head SHA; Executor asks Kevin to confirm"],
+      ["merge", "Merge a PR; refuses unless Kevin approved that head SHA"],
+      ["pin", "Kevin only: pin every bot to a tag, branch or commit"],
+      ["status", "Pinned ref, each bot's latest boot, recent approvals and merges"],
+    ],
+  },
+  {
+    app: "memory", title: "Memory",
+    what: "Shared long-term memory across platforms; with Relay's history it forms the ledger (Mnemosyne)",
+    tools: [
+      ["search", "Find what the fleet already knows"],
+      ["upsert", "Save or update a memory, signed with your handle"],
+      ["verify", "Confirm a memory still holds"],
+    ],
+  },
 ];
 
 function planned(

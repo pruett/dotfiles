@@ -27,6 +27,9 @@ Roles, not names (see `roster.md`). The full design rationale is `council/FINAL_
 
 ## Channels
 
+Generated from `channels` in `fleet.ts`; the interactive map is [`fleet.html`](fleet.html) (`dot agent-fleet open`).
+
+<!-- fleet:channels -->
 | From → To | Channel | Notes |
 |---|---|---|
 | Kevin → chief-of-staff | Slack DM, `@mention`, Grokbot chat | Replies go privately to Kevin; public posts only on "send it" |
@@ -48,6 +51,7 @@ Roles, not names (see `roster.md`). The full design rationale is `council/FINAL_
 | tech-lead or merger → analyst | Relay | A merged analytics change: schedule T+2h and T+24h audits |
 | every bot → ledger | `tools.relay.appendLedger` (Relay hops are logged automatically) | Builder, verifier, hill-climber, lintsmith and prover don't call Relay; the tech lead logs for them |
 | local harnesses (`claude-local`, `codex-local`) → any | Relay | For tests and takeover |
+<!-- /fleet:channels -->
 
 ## Devin Bot-to-Bot settings
 
