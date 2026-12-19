@@ -202,6 +202,8 @@ footer { color: var(--muted); font-size: 12.5px; }
     <div class="card tablewrap"><table id="roster"></table></div></section>
   <section><h2>Channels</h2><p>Who talks to whom, and how. Hover a row to trace it on the map; select it to keep it lit.</p>
     <div class="card tablewrap"><table id="channels"></table></div></section>
+  <section><h2>Ledger kinds</h2><p>The ledger is the fleet's shared, append-only record of what happened, filed by kind. A kind is only worth writing if some bot reads it back. Select a bot to inspect it.</p>
+    <div class="card tablewrap"><table id="ledger"></table></div></section>
   <section><h2>Executor, the substrate</h2><p>Three Executor apps sit under every bot on both platforms. Each tool is called as <code>tools.&lt;app&gt;.&lt;tool&gt;</code> through the <code>executor</code> MCP.</p>
     <div class="apps" id="apps"></div></section>
   <section><h2>Legacy bots</h2><p>Bots the fleet replaced. The ones still running also appear on the map.</p>
@@ -501,6 +503,19 @@ function talkList(id) {
   return rows.length ? `<div><h3>Talks to</h3><ul>${rows.join("")}</ul></div>` : "";
 }
 
+const ledgerEnd = (id) => (id === "relay" ? "Relay itself" : id === "all" ? "any bot" : byRole.has(id) ? pick(id, nameOf(id)) : esc(id));
+const ledgerEnds = (ids) => ids.map(ledgerEnd).join(", ") || '<span style="color:var(--muted)">nobody</span>';
+
+function ledgerList(role) {
+  const kinds = (side) => D.ledger.filter((k) => k[side].includes(role) || (side === "writers" && k.writers.includes("all")));
+  const li = (k, side) => `<li><span class="mono">${esc(k.kind)}</span> <span style="color:var(--muted)">${side === "writers" ? "read by" : "from"} ${ledgerEnds(side === "writers" ? k.readers : k.writers)}</span></li>`;
+  const w = kinds("writers").filter((k) => k.kind !== "note"), r = kinds("readers");
+  if (!w.length && !r.length) return "";
+  return `<div><h3>${pick("ledger", "Ledger")}</h3><ul>
+    ${w.length ? `<li><b>Writes</b><ul style="margin-top:6px">${w.map((k) => li(k, "writers")).join("")}</ul></li>` : ""}
+    ${r.length ? `<li><b>Reads</b><ul style="margin-top:6px">${r.map((k) => li(k, "readers")).join("")}</ul></li>` : ""}</ul></div>`;
+}
+
 function rulesList(rules) {
   return rules.map((r) => {
     const m = r.match(/^([^:]{3,40}):\s+(.*)$/s);
@@ -527,6 +542,7 @@ function inspect() {
       <div><h3>Status</h3><p>${fmt(b.status)}</p></div>
       <div><h3>Schedules and triggers</h3><ul>${b.schedules.map((x) => `<li class="b">${fmt(x)}</li>`).join("")}</ul></div>
       ${talkList(b.role)}
+      ${ledgerList(b.role)}
       <div><h3>On Executor</h3><ul>
         <li class="b">${pick("app:agent-fleet", "agent-fleet")}: boots its manual on every run</li>
         <li class="b">${b.relay.uses ? pick("app:relay", "relay") + ": " : ""}${relay.replace(/^Relay: /, b.relay.uses ? "" : "Relay: ")}${b.wakeable ? "; has a webhook, so other bots can wake it" : ""}${b.relay.note ? `. ${fmt(b.relay.note)}` : ""}</li>
@@ -544,6 +560,11 @@ function inspect() {
       <p>${fmt(a.what)}</p>
       <div><h3>Tools</h3><ul>${a.tools.map(([t, w]) => `<li><span class="mono">${esc(call(t))}</span><br><span style="color:var(--muted)">${fmt(w)}</span></li>`).join("")}</ul></div>
       <div><h3>Used by ${users.length} of ${D.bots.length} bots</h3><div class="tags">${users.map((r) => `<button class="tag" data-pick="${esc(r)}">${esc(nameOf(r))}</button>`).join("")}</div></div>`;
+  } else if (s?.type === "node" && s.id === "ledger") {
+    const groups = [...new Set(D.ledger.map((k) => k.group))];
+    h = `<div class="head">${tile("L")}<div><h2>Ledger</h2><div class="sub">Kept by Relay</div></div>${closeBtn}</div>
+      <p>The fleet's shared, append-only record of what happened. Rows are never edited; bots filter by kind to read the ones they need.</p>
+      ${groups.map((g) => `<div><h3>${esc(g)}</h3><ul>${D.ledger.filter((k) => k.group === g).map((k) => `<li><span class="mono">${esc(k.kind)}</span><br><span style="color:var(--muted)">${fmt(k.what)}</span><br>${ledgerEnds(k.writers)} → ${ledgerEnds(k.readers)}</li>`).join("")}</ul></div>`).join("")}`;
   } else if (s?.type === "node" && s.id.startsWith("legacy:")) {
     const l = N[s.id].data;
     h = `<div class="head">${tile(l.name)}<div><h2>${esc(l.name)}</h2><div class="sub">Legacy · ${esc(l.platform)}</div></div>${closeBtn}</div>
@@ -567,7 +588,7 @@ function inspect() {
         ${line("v-relay")}<span>Relay: wakes a bot on either platform, through Executor</span>
         ${line("v-bot-to-bot")}<span>Devin Bot-to-Bot: one way, lead to worker</span>
         ${line("v-slack")}<span>Slack: Kevin's front door</span>
-        ${line("v-ledger")}<span>Ledger: every hop is logged</span>
+        ${line("v-ledger")}<span>${pick("ledger", "Ledger")}: every hop is logged, filed under ${D.ledger.length} kinds</span>
         ${line("tap", 'style="stroke-dasharray:2 5"')}<span>Boots from Executor, but no Relay</span>
         <span class="dot live" style="justify-self:center"></span><span>Live: ${count("live")}</span>
         <span class="dot created" style="justify-self:center"></span><span>Created, not yet live: ${count("created")}</span>
@@ -633,6 +654,7 @@ $("#stats").innerHTML = [
   [D.bots.filter((b) => b.state === "live").length, "live"],
   [D.channels.filter((c) => c.via !== "none").length, "channels"],
   [D.substrate.length, "Executor apps"],
+  [D.ledger.length, "ledger kinds"],
 ].map(([n, l]) => `<span><b>${n}</b> ${esc(l)}</span>`).join("");
 
 $("#roster").innerHTML = `<thead><tr><th>Bot</th><th>Responsible for</th><th>Phase</th><th>Status</th><th>Schedules and triggers</th><th>Handle</th></tr></thead><tbody>${
@@ -643,6 +665,9 @@ $("#roster").innerHTML = `<thead><tr><th>Bot</th><th>Responsible for</th><th>Pha
 $("#channels").innerHTML = `<thead><tr><th>From</th><th></th><th>To</th><th>Channel</th><th>What travels</th></tr></thead><tbody>${
   D.channels.map((c, i) => `<tr class="row" data-i="${i}"><td class="nw"><b>${esc(c.from.map((e) => nameOf(e, "from")).join(c.either ? " or " : ", "))}</b></td><td class="mono">${c.via === "none" ? "✕" : c.both ? "↔" : "→"}</td>
     <td><b>${esc(c.to.map((e) => nameOf(e, "to")).join(", "))}</b></td><td>${viaTag(c.via)}</td><td>${fmt(c.note)}</td></tr>`).join("")}</tbody>`;
+
+$("#ledger").innerHTML = `<thead><tr><th>Kind</th><th>Group</th><th>Written by</th><th>Read by</th><th>Records</th></tr></thead><tbody>${
+  D.ledger.map((k) => `<tr><td class="nw mono">${esc(k.kind)}</td><td class="nw">${esc(k.group)}</td><td>${ledgerEnds(k.writers)}</td><td>${ledgerEnds(k.readers)}</td><td>${fmt(k.what)}</td></tr>`).join("")}</tbody>`;
 
 $("#apps").innerHTML = D.substrate.map((a) => `<div class="card app"><h3>${esc(a.title)} <code>${esc(a.app)}</code></h3><p>${fmt(a.what)}</p>
   <dl>${a.tools.map(([t, w]) => `<div><dt>${esc(t)}</dt><dd>${fmt(w)}</dd></div>`).join("")}</dl>

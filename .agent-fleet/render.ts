@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, channels, substrate, kevin, type Bot, type Channel, type Platform, type Via } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, channels, substrate, ledgerKinds, kevin, type Bot, type Channel, type Platform, type Via } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -250,6 +250,40 @@ sections.channels = () => [
     `| ${c.from.map((e) => endLabel(e, "from")).join(c.either ? " or " : ", ")} ${c.both ? "↔" : "→"} ${c.to.map((e) => endLabel(e, "to")).join(", ")} | ${c.how ?? viaLabel[c.via]} | ${c.note} |`),
 ].join("\n");
 
+// ---------------------------------------------------------------- ledger kinds
+
+const ledgerEnds = ["relay", "all"];
+const ledgerEnd = (id: string) => (id === "relay" ? "Relay itself" : id === "all" ? "any bot" : bot(id).name);
+
+// Every named writer and reader is a bot whose manual names the kind, and the list matches Relay's.
+{
+  const problems: string[] = [];
+  for (const k of ledgerKinds) {
+    if (k.kind.startsWith("relay.")) continue; // read through listTasks/getThread, not by name
+    for (const id of [...k.writers, ...k.readers]) {
+      if (ledgerEnds.includes(id)) continue;
+      const b = bot(id);
+      const src = b.manual ? readFileSync(join(fleetDir, "manuals", `${b.role}.md`), "utf8") : "";
+      if (!src.includes(`\`${k.kind}\``) && !src.includes(`"${k.kind}"`)) problems.push(`${k.kind}: manuals/${b.role}.md never names it`);
+    }
+  }
+  const relaySrc = join(process.env.HOME ?? "", "Projects/personal/executor-apps/apps/relay/index.ts");
+  if (existsSync(relaySrc)) {
+    const m = readFileSync(relaySrc, "utf8").match(/const LEDGER_KINDS = new Set\(\[([\s\S]*?)\]\)/);
+    const relayKinds = m ? [...m[1].matchAll(/"([\w.]+)"/g)].map((x) => x[1]).sort().join(", ") : "(LEDGER_KINDS not found)";
+    const ours = ledgerKinds.filter((k) => !k.writers.includes("relay")).map((k) => k.kind).sort().join(", ");
+    if (relayKinds !== ours) problems.push(`Relay's LEDGER_KINDS (${relayKinds}) != fleet.ts (${ours})`);
+  }
+  if (problems.length) throw new Error(`Ledger kinds and manuals disagree:\n  ${problems.join("\n  ")}`);
+}
+
+sections.ledger = () => [
+  "| Kind | Written by | Read by | Records |",
+  "|---|---|---|---|",
+  ...ledgerKinds.map((k) =>
+    `| \`${k.kind}\` | ${k.writers.map(ledgerEnd).join(", ")} | ${k.readers.map(ledgerEnd).join(", ") || "nobody"} | ${k.what} |`),
+].join("\n");
+
 // Markdown docs: replace each <!-- fleet:NAME --> … <!-- /fleet:NAME --> block.
 const docs = ["roster.md", "topology.md", "relay.md", "naming.md", "avatars/AVATARS.md", "setup/grokbot.md", "setup/devin.md"];
 for (const doc of docs) {
@@ -293,6 +327,7 @@ function fleetData() {
     }),
     channels,
     substrate,
+    ledger: ledgerKinds,
     legacy: legacy.map((l) => ({ ...l, platform: platformLabel[l.platform] })),
   };
 }

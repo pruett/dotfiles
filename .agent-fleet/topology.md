@@ -53,6 +53,31 @@ Generated from `channels` in `fleet.ts`; the interactive map is [`fleet.html`](f
 | local harnesses (`claude-local`, `codex-local`) → any | Relay | For tests and takeover |
 <!-- /fleet:channels -->
 
+## Ledger kinds
+Each kind's writer and reader, from `ledgerKinds` in `fleet.ts`. `dot agent-fleet render` fails
+when a named bot's manual never mentions its kind, or when the list drifts from Relay's
+`LEDGER_KINDS`.
+
+<!-- fleet:ledger -->
+| Kind | Written by | Read by | Records |
+|---|---|---|---|
+| `interrupt` | Franklin | Darwin | Each ping to Kevin, with the reason and whether it was exempt from the budget |
+| `reaction` | Franklin, Gutenberg | Darwin | Kevin's answer or reaction to a ping; the coach turns these into the interrupt action rate |
+| `triage` | Franklin | Darwin | Jev's classification of each message from Kevin (route, scope, urgency) |
+| `triage_miss` | Franklin | Darwin | A message Jev routed wrong: what it got and what Kevin meant; rebalances the buckets |
+| `evidence` | Turing | Aristotle, Darwin | Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head |
+| `analytics_audit` | Pythagoras | Pythagoras | T+2h and T+24h event-tracking audits after an analytics change; the hourly sweep runs the due ones |
+| `eval_result` | Darwin | Franklin | The coach's daily scan and eval scores; feeds Fleet health in the Dawn Brief |
+| `prd_revision` | Aristotle | Darwin | Each PRD revision; the coach flags merges made against an older revision |
+| `merge_decision` | Aristotle, Gutenberg | Darwin | A merge (or the merger's shadow call) with its head SHA and PRD revision |
+| `meeting_decision` | Herodotus | Herodotus | Decisions and action items per meeting; the scribe checks it to never process a meeting twice |
+| `lint_rule` | Hammurabi | Darwin | A rule made from a repeated mistake, and its promotion to an error |
+| `note` | any bot | nobody | Anything else worth keeping |
+| `relay.dispatch` | Relay itself | Darwin | A task sent to a bot (the coach reads hops through listTasks and getThread) |
+| `relay.update` | Relay itself | Darwin | A bot reporting back on a task |
+| `relay.message` | Relay itself | nobody | A message between bots outside a task |
+<!-- /fleet:ledger -->
+
 ## Devin Bot-to-Bot settings
 
 Generated from `usedBy` in `fleet.ts`: see the table in [`setup/devin.md`](setup/devin.md).

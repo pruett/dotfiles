@@ -377,6 +377,38 @@ export const channels: Channel[] = [
   { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests and takeover" },
 ];
 
+/**
+ * The ledger's kinds: who writes each and who reads it back. Writers and readers are role ids, or
+ * `relay` (Relay writes it itself) and `all` (any bot). render.ts checks each named bot's manual
+ * mentions the kind, and (when ~/Projects/personal/executor-apps is checked out) that the list
+ * matches Relay's LEDGER_KINDS. A kind with no reader is a record nobody uses: give it one or drop it.
+ */
+export interface LedgerKind {
+  kind: string;
+  group: "Kevin" | "Proof" | "Decisions" | "Learning" | "Relay" | "Other";
+  writers: string[];
+  readers: string[];
+  what: string;
+}
+
+export const ledgerKinds: LedgerKind[] = [
+  { kind: "interrupt", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Each ping to Kevin, with the reason and whether it was exempt from the budget" },
+  { kind: "reaction", group: "Kevin", writers: ["chief-of-staff", "merger"], readers: ["fleet-coach"], what: "Kevin's answer or reaction to a ping; the coach turns these into the interrupt action rate" },
+  { kind: "triage", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Jev's classification of each message from Kevin (route, scope, urgency)" },
+  { kind: "triage_miss", group: "Learning", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "A message Jev routed wrong: what it got and what Kevin meant; rebalances the buckets" },
+  { kind: "evidence", group: "Proof", writers: ["verifier"], readers: ["tech-lead", "fleet-coach"], what: "Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head" },
+  { kind: "analytics_audit", group: "Proof", writers: ["analyst"], readers: ["analyst"], what: "T+2h and T+24h event-tracking audits after an analytics change; the hourly sweep runs the due ones" },
+  { kind: "eval_result", group: "Proof", writers: ["fleet-coach"], readers: ["chief-of-staff"], what: "The coach's daily scan and eval scores; feeds Fleet health in the Dawn Brief" },
+  { kind: "prd_revision", group: "Decisions", writers: ["tech-lead"], readers: ["fleet-coach"], what: "Each PRD revision; the coach flags merges made against an older revision" },
+  { kind: "merge_decision", group: "Decisions", writers: ["tech-lead", "merger"], readers: ["fleet-coach"], what: "A merge (or the merger's shadow call) with its head SHA and PRD revision" },
+  { kind: "meeting_decision", group: "Decisions", writers: ["scribe"], readers: ["scribe"], what: "Decisions and action items per meeting; the scribe checks it to never process a meeting twice" },
+  { kind: "lint_rule", group: "Learning", writers: ["lintsmith"], readers: ["fleet-coach"], what: "A rule made from a repeated mistake, and its promotion to an error" },
+  { kind: "note", group: "Other", writers: ["all"], readers: [], what: "Anything else worth keeping" },
+  { kind: "relay.dispatch", group: "Relay", writers: ["relay"], readers: ["fleet-coach"], what: "A task sent to a bot (the coach reads hops through listTasks and getThread)" },
+  { kind: "relay.update", group: "Relay", writers: ["relay"], readers: ["fleet-coach"], what: "A bot reporting back on a task" },
+  { kind: "relay.message", group: "Relay", writers: ["relay"], readers: [], what: "A message between bots outside a task" },
+];
+
 /** The Executor apps every bot runs on (source: ~/Projects/personal/executor-apps/apps/<app>). */
 export interface SubstrateApp {
   app: string;
