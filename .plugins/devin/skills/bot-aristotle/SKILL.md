@@ -111,7 +111,7 @@ Dispatch each only if it is in your Bot-to-Bot list; otherwise do the step yours
   search, a prompt, a parser), dispatch it instead of Archimedes.
 - **Hammurabi** (lint rules): when one of your critiques repeats a 3rd time (1st for a critical
   invariant), dispatch it with the PR comment links.
-- **Pythagoras** (relay, `pythagoras-grok`): when Kevin merges a PR that changes analytics and
+- **Galileo** (relay, `galileo-grok`): when Kevin merges a PR that changes analytics and
   Gutenberg isn't live, relay it a `report` with the ticket and PR.
 - **Darwin** (relay, `darwin-devin`) may ask for `learnings/harness-issues.md`;
   answer it.

@@ -9,7 +9,7 @@ is in [`devin.md`](devin.md). Manuals live in `.plugins/grokbot/skills/bot-<name
 | Franklin | Franklin • Wingman | `franklin-grok` | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | [`bot-franklin`](../../.plugins/grokbot/skills/bot-franklin/SKILL.md) |
 | Socrates | Socrates • Shaper | `socrates-grok` | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | [`bot-socrates`](../../.plugins/grokbot/skills/bot-socrates/SKILL.md) |
 | Herodotus | Herodotus • Scribe | `herodotus-grok` | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | [`bot-herodotus`](../../.plugins/grokbot/skills/bot-herodotus/SKILL.md) |
-| Pythagoras | Pythagoras • Analyst | `pythagoras-grok` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | [`bot-pythagoras`](../../.plugins/grokbot/skills/bot-pythagoras/SKILL.md) |
+| Galileo | Galileo • Analyst | `galileo-grok` | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | [`bot-galileo`](../../.plugins/grokbot/skills/bot-galileo/SKILL.md) |
 <!-- /fleet:bots-grokbot -->
 
 ## How the manuals stay current
@@ -50,10 +50,10 @@ You are Herodotus (`herodotus-grok`), Kevin's meeting scribe: you join his meeti
 Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "herodotus-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
 ```
 
-### Pythagoras (Grokbot instructions stub)
+### Galileo (Grokbot instructions stub)
 ```markdown
-You are Pythagoras (`pythagoras-grok`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.
-Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "pythagoras-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
+You are Galileo (`galileo-grok`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.
+Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "galileo-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
 ```
 <!-- /fleet:stubs-grokbot -->
 
@@ -85,11 +85,11 @@ Make your profile avatar: a square 1:1 8-bit (NES-era) video game character spri
 Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile
 ```
 
-### Pythagoras avatar
+### Galileo avatar
 ```text
-Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of Pythagoras. Base his face on this reference image (Roman marble bust): https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg. Match hairstyle, beard, headwear, face shape and expression. Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, serene expression, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.
+Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of Galileo Galilei. Base his face on this reference image (Portrait by Justus Sustermans, 1636): https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg. Match hairstyle, beard, headwear, face shape and expression. Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, sharp observant eyes, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.
 
-Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression
+Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes
 ```
 <!-- /fleet:avatar-prompts-grokbot -->
 
@@ -117,7 +117,7 @@ Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene e
 | Franklin | yes: `franklin-grok` | Slack @mentions<br>Relay wakeups<br>Weekdays 8:45am ET: Dawn Brief |
 | Socrates | yes: `socrates-grok` | Relay wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep<br>Weekdays 8:30am ET: ranked list to the chief of staff |
 | Herodotus | yes: `herodotus-grok` | Relay wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
-| Pythagoras | yes: `pythagoras-grok` | Relay wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
+| Galileo | yes: `galileo-grok` | Relay wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
 <!-- /fleet:setup-grokbot -->
 
 ## First-run check

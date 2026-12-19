@@ -30,7 +30,7 @@ that has to be clicked in a UI.
   may have been deleted (unconfirmed); its handle is still in Relay.
 - Naming theme locked: **Shoulders of Giants**. V1 targets: Franklin (chief of staff),
   Socrates (shaper), Aristotle (tech lead), Archimedes (builder), Turing (verifier). Later:
-  Darwin, Edison, Herodotus, Pythagoras, Hammurabi, Gutenberg, Euclid. Kevin is Newton.
+  Darwin, Edison, Herodotus, Galileo, Hammurabi, Gutenberg, Euclid. Kevin is Newton.
 
 ## What to do next (in order)
 

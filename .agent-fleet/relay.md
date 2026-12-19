@@ -19,7 +19,7 @@ woken by another platform needs an incoming webhook registered here.
 | `darwin-devin` | fleet-coach | not registered |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
-| `pythagoras-grok` | analyst | ✅ `tsk_d99c8012bf` |  |
+| `galileo-grok` | analyst | not registered |  |
 | `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
 | `euclid-devin` | prover | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |

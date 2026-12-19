@@ -271,11 +271,11 @@ export const bots: Bot[] = [
         "Hard boundaries: " + noSlack + "; you may join a meeting but never speak, unmute, turn on video, chat or react in it; never message a person; never write to Linear, Figma, Google Docs or Slack; skip 1:1s and private or HR meetings.",
       ].join("\n"),
     }),
-  planned("analyst", "grokbot", "Pythagoras", "V2", "Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h)",
-    "\"All is number\": reads the world through its numbers",
-    { figure: "Pythagoras", face: "Pythagoras: long wavy gray hair and long flowing beard, calm wise eyes, serene expression", expression: "serene expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg", license: "Public domain", what: "Roman marble bust" } },
+  planned("analyst", "grokbot", "Galileo", "V2", "Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h)",
+    "Father of the experimental method: measures instead of trusting authority",
+    { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Created 2026-12-18; Relay round trip, Mixpanel read and appendLedger passed", wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: true, tested: "tsk_d99c8012bf" },
+      status: "Renamed from Pythagoras 2026-12-19: rename the Grok bot, paste the new stub and avatar prompt, register `galileo-grok` in Relay (same webhook), then rerun the round trip", wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false, note: "was `pythagoras-grok` (`tsk_d99c8012bf`); re-register as `galileo-grok`" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
         grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),

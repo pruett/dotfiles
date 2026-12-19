@@ -66,7 +66,7 @@ when a named bot's manual never mentions its kind, or when the list drifts from 
 | `triage` | Franklin | Darwin | Jev's classification of each message from Kevin (route, scope, urgency) |
 | `triage_miss` | Franklin | Darwin | A message Jev routed wrong: what it got and what Kevin meant; rebalances the buckets |
 | `evidence` | Turing | Aristotle, Darwin | Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head |
-| `analytics_audit` | Pythagoras | Pythagoras | T+2h and T+24h event-tracking audits after an analytics change; the hourly sweep runs the due ones |
+| `analytics_audit` | Galileo | Galileo | T+2h and T+24h event-tracking audits after an analytics change; the hourly sweep runs the due ones |
 | `eval_result` | Darwin | Franklin | The coach's daily scan and eval scores; feeds Fleet health in the Dawn Brief |
 | `prd_revision` | Aristotle | Darwin | Each PRD revision; the coach flags merges made against an older revision |
 | `merge_decision` | Aristotle, Gutenberg | Darwin | A merge (or the merger's shadow call) with its head SHA and PRD revision |

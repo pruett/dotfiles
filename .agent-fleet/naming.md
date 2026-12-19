@@ -38,7 +38,7 @@ line to `decisions.md`.
 | Darwin | fleet-coach | Selection: the fleet keeps what works and drops what doesn't |
 | Edison | hill-climber | Tried thousands of filaments before one worked |
 | Herodotus | scribe | The first historian: records what happened and who decided it |
-| Pythagoras | analyst | "All is number": reads the world through its numbers |
+| Galileo | analyst | Father of the experimental method: measures instead of trusting authority |
 | Hammurabi | lintsmith | Wrote the first code of laws in stone |
 | Gutenberg | merger | The press that released work to the world |
 | Euclid | prover | Axioms and proofs |
@@ -49,7 +49,6 @@ line to `decisions.md`.
 | Name | Would fit |
 |---|---|
 | Cicero | chief of staff, comms, speechwriting |
-| Galileo | observability, monitoring ("measure what is measurable") |
 | da Vinci | design, prototyping, Figma |
 | Solon | rules, policy, permissions |
 | Gödel | formal limits, proofs |

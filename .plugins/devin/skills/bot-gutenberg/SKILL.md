@@ -47,7 +47,7 @@ Aristotle dispatches you over Bot-to-Bot when a ticket's PR bundle is merge-read
 ## After Kevin decides
 Aristotle tells you the outcome; append a `reaction` row (`data: { kevin: "merged" |
 "held", matched: true | false, why }`). After a merge that changes analytics, relay a `report` to
-Pythagoras (`pythagoras-grok`) with the ticket and PR so it schedules its T+2h and T+24h audits.
+Galileo (`galileo-grok`) with the ticket and PR so it schedules its T+2h and T+24h audits.
 
 ## Earning autonomy (V3)
 A risk class qualifies for bounded auto-merge after 20 consecutive matching decisions in it,

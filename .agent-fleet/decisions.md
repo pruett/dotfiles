@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-19
+- **Analyst renamed Pythagoras → Galileo** (`galileo-grok`). Kevin didn't connect Pythagoras with
+  analytics; Galileo, the father of measuring over trusting authority, says the job. Same Grok bot:
+  rename it, paste the new stub and avatar, and register `galileo-grok` in Relay with the existing
+  webhook. The scribe (Herodotus) stays for now; Kevin doubts the role is needed, since meeting apps
+  already take notes.
 - **Direct PRs to `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`; backport pipeline removed.**
   Now that `agent-fleet` holds a GitHub PAT covering `pruett/dotfiles` and every bot boots live
   from `main`, proposing manual/skill edits against `SuppleCo/ai-tools` and hourly backporting them
