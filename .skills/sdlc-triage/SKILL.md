@@ -87,9 +87,10 @@ to update local and Devin plugin copies, and publish to `SuppleCo/ai-tools` with
 <!-- endif -->
 <!-- if:devin -->
 All Jev questions, criteria, thresholds, and the decision truth table live in
-`plugins/pruett/skills/sdlc-triage/scripts/classify.mjs` in `SuppleCo/ai-tools`. To propose a
-classifier change from Devin Cloud, open a PR against `SuppleCo/ai-tools` and validate with
-`bun plugins/validate.mjs plugins/pruett` (or `bun run validate`; never push directly to `main`).
-The PR is a proposal: do not merge it. It is backported to `pruett/dotfiles` and closes itself once
-it lands.
+`.skills/sdlc-triage/scripts/classify.mjs` in `pruett/dotfiles`. To propose a classifier change
+from Devin Cloud, read it with `tools["agent-fleet"].readSource({ path:
+".skills/sdlc-triage/scripts/classify.mjs" })` and open a PR with
+`tools["agent-fleet"].proposeChange` (update `.skills/sdlc-triage/scripts/classify.test.mjs` in the
+same call when adding test cases). CI renders the synced copies onto the PR branch; never merge it
+yourself.
 <!-- endif -->

@@ -95,10 +95,6 @@ cmd_skills() {
       cmd_skills_publish "$@"
       return $?
       ;;
-    pull)
-      cmd_skills_pull "$@"
-      return $?
-      ;;
   esac
   link_plugin_skills
   case "$sub" in

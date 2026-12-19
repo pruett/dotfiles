@@ -433,14 +433,16 @@ export const substrate: SubstrateApp[] = [
   },
   {
     app: "agent-fleet", title: "Agent Fleet",
-    what: "Serves each bot its manual and skills from this repo's main, and holds the one merge path",
+    what: "Serves each bot its manual and skills from this repo's main, opens scoped dotfiles PRs, and holds the one merge path",
     tools: [
       ["boot", "Every run starts here: returns the bot's manual and the commit it came from"],
       ["skill", "Read a shared sdlc-* skill at the commit boot returned"],
+      ["readSource", "Read a canonical source file (.agent-fleet/manuals/*, fleet.ts, .skills/*) before editing"],
+      ["proposeChange", "Open/update a PR on pruett/dotfiles touching only canonical fleet/skill sources"],
       ["approveMerge", "Record Kevin's decision on a PR at its head SHA; Executor asks Kevin to confirm"],
       ["merge", "Merge a PR; refuses unless Kevin approved that head SHA"],
       ["pin", "Kevin only: pin every bot to a tag, branch or commit"],
-      ["status", "Pinned ref, each bot's latest boot, recent approvals and merges"],
+      ["status", "Pinned ref, each bot's latest boot, recent approvals, merges, and proposals"],
     ],
   },
   {

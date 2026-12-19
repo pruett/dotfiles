@@ -1,0 +1,54 @@
+name: Render and check fleet & skills
+
+# Bot proposals (via tools["agent-fleet"].proposeChange) edit only canonical sources
+# under .agent-fleet/ and .skills/. On same-repo PRs this renders generated outputs
+# (.plugins/, home/.agents/skills/, .agent-fleet/ generated sections & fleet.html)
+# onto the PR branch automatically, then verifies everything is in sync.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".agent-fleet/**"
+      - ".skills/**"
+      - ".plugins/devin/**"
+      - ".plugins/grokbot/**"
+      - "home/.agents/skills/**"
+      - "dot/lib/links.sh"
+
+concurrency:
+  group: render-fleet-pr-${{ github.head_ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Auto-render generated fleet and skill files
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          node --version
+          ./dot/bin/dot agent-fleet render
+          ./dot/bin/dot skills sync
+
+          git add .agent-fleet .plugins home/.agents/skills
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(fleet): render generated manuals, docs, and skills"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
+      - name: Check fleet manuals and docs match fleet.ts
+        run: node --version && ./dot/bin/dot agent-fleet check
+
+      - name: Check rendered skills are in sync
+        run: ./dot/bin/dot skills sync --check

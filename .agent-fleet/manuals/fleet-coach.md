@@ -58,10 +58,11 @@ Silence means healthy. Only a regression goes anywhere: relay it to {{chief-of-s
   `learnings/harness-issues.md` (ask {{tech-lead.name}} for it over relay).
 - Propose **at most 3** fleet changes, each with the evidence (ledger rows, PRs) and the eval
   delta: a manual or skill edit, a schedule change, a budget change.
-- Open each as a PR on `SuppleCo/ai-tools` against `plugins/pruett/` (it is backported to
-  `pruett/dotfiles`; say in the PR body which `.agent-fleet/manuals/<role>.md` template the change
-  belongs in, since the plugin copy is generated). For a Grokbot manual, put the proposed diff to
-  `.agent-fleet/manuals/<role>.md` in the PR body instead.
+- Open each as a PR directly on `pruett/dotfiles` with `tools["agent-fleet"].readSource` and
+  `tools["agent-fleet"].proposeChange` — editing the canonical source directly
+  (`.agent-fleet/manuals/<role>.md` for either Devin or Grokbot manuals, `.agent-fleet/fleet.ts`
+  for schedules/roster, or `.skills/<name>/...` for SDLC skills). CI renders the generated files
+  onto the PR branch automatically. Never edit `.plugins/` or `SuppleCo/ai-tools` `plugins/pruett/`.
 - Send {{chief-of-staff.name}} one relay `report` listing the PRs, for the next Dawn Brief.
 - When a review critique repeats a 3rd time (1st time for a critical invariant: auth, billing,
   health data, idempotency, state transitions), dispatch {{lintsmith.name}} over Bot-to-Bot with the

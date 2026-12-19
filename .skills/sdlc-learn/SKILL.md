@@ -85,7 +85,8 @@ Take the steps in order. Each ends on a "done when".
      `dot skills sync`), another skill, the repo's review standards or its AGENTS.md.
 <!-- endif -->
 <!-- if:devin -->
-     a `pruett` plugin skill in `SuppleCo/ai-tools` (`plugins/pruett/skills/<name>/` via PR),
+     a canonical SDLC skill (`.skills/sdlc-<name>/SKILL.md`) or bot manual
+     (`.agent-fleet/manuals/<role>.md`) in `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`,
      the repo's verify skill, its review standards, or its `AGENTS.md`.
 <!-- endif -->
      Send a coding rule to review's standards, since review reads a diff with room to spare and
@@ -123,19 +124,19 @@ Take the steps in order. Each ends on a "done when".
    - A repo-specific convention, gotcha, setup step, or test/verify flow goes into that repo's
      `AGENTS.md` (under `Learned`, with what enforces it or "judgment") or its verify skill via
      PR (never push to `main`).
-   - A change to an SDLC skill or `bot-*` operating manual goes into `SuppleCo/ai-tools` under
-     `plugins/pruett/skills/<name>/` via PR (never push to `main`):
-     1. Clone or update `SuppleCo/ai-tools` on `main`, cut branch `devin/<YYYYMMDD>-<short-slug>`.
-     2. Edit `plugins/pruett/skills/<name>/SKILL.md` stating the behavior wanted and replacing a
-        sentence where possible.
-     3. Validate with `bun plugins/validate.mjs plugins/pruett` (or `bun run validate`; `node
-        plugins/validate.mjs plugins/pruett` if Bun is unavailable) — must exit 0.
-     4. Open a PR against `main` citing the miss, its two cases, and whether the fix is a generic
-        upstream candidate for `pruett/dotfiles` or SuppCo-specific.
-     5. Do not merge it, even when its checks pass: it is a proposal. `plugins/pruett` publishes
-        from `pruett/dotfiles`; within the hour the change is backported there for review, and the
-        PR closes itself once it lands (or is turned down). The fix takes effect when the
-        `sync/dotfiles-pruett` PR merges.
+   - A change to an SDLC skill or bot operating manual goes straight to `pruett/dotfiles` via
+     `tools["agent-fleet"].proposeChange` (never edit generated files in `.plugins/` or
+     `SuppleCo/ai-tools`, and never push to `main`):
+     1. Read the canonical source with `tools["agent-fleet"].readSource({ path })`
+        (`.skills/<name>/SKILL.md`, `.agent-fleet/manuals/<role>.md`, or `.agent-fleet/fleet.ts`).
+     2. Edit the canonical source stating the behavior wanted and replacing a sentence where
+        possible.
+     3. Call `tools["agent-fleet"].proposeChange({ actor: "<your handle>", slug, title, body, files })`
+        citing the miss, its two cases, and the proof.
+     4. Do not merge it. CI automatically renders `.plugins/` and `home/.agents/skills/` onto the
+        PR branch; once Kevin merges the PR to `main`, every bot gets the change on its next
+        `boot`, and `publish-devin-plugin.yml` mirrors `.plugins/devin` one-way to
+        `SuppleCo/ai-tools`.
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
      via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin` or `k2-devin`).

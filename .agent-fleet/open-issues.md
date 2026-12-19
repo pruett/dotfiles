@@ -11,5 +11,4 @@
 | V1 bots still run under tennis names | Two naming schemes live at once | Giants rename in `rollout.md` |
 | Engineering sub-org (`org-a94de963e237474b80860f8ebaf8546c`) has no triad | Only SuppCo is covered | Clone the Devin setup there when needed |
 | Grokbot can't scope connectors per bot | Socrates (and McEnroe) can technically use Slack; only their manuals stop them | Slack refusal test on each shaper; revisit if Grokbot adds per-bot connectors |
-| Generated manuals vs Devin's backport PRs | A Devin `/sdlc-learn` or fleet-coach PR on `SuppleCo/ai-tools` edits a generated `bot-*` file; the backport would drift from `.agent-fleet/manuals/` | `dot agent-fleet check` fails in CI on the backport; move the change into the template by hand |
 | Memory upsert needs `category` and `subject` | Manuals say "key `x`"; bots must map it to `subject` + `dedupeKey` | Fine as is; bots read the signature. Revisit if writes fail |

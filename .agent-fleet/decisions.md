@@ -2,6 +2,17 @@
 
 Newest first. Each line: what was decided, and why.
 
+## 2026-12-19
+- **Direct PRs to `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`; backport pipeline removed.**
+  Now that `agent-fleet` holds a GitHub PAT covering `pruett/dotfiles` and every bot boots live
+  from `main`, proposing manual/skill edits against `SuppleCo/ai-tools` and hourly backporting them
+  was dead weight (and broke on generated `bot-*` manuals and Grokbot manuals). Bots now call
+  `readSource` + `proposeChange` (strictly scoped to `.agent-fleet/manuals/*.md`,
+  `.agent-fleet/fleet.ts`, and `.skills/**` on `fleet/<actor>/...` branches); a PR workflow
+  (`render-fleet-pr.yml`) auto-renders generated files onto the branch. `SuppleCo/ai-tools`
+  (`plugins/pruett`) stays as a simple one-way mirror (`dot skills publish`) for `.mcp.json`,
+  plugin slash-skills, and local scripts.
+
 ## 2026-12-18
 - **Build the whole team now** (Kevin: "no stone left unturned"). All 7 Phase 2/3 manuals written
   and the bots get created now, not after the V1 exit gate. The gates still apply to *autonomy*:

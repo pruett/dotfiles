@@ -1,22 +1,27 @@
 # Devin setup (tech-lead, builder, verifier, fleet-coach, hill-climber, lintsmith, merger, prover)
 
 The Devin half of the fleet. Names and status are in [`../roster.md`](../roster.md); the Grokbot half
-is in [`grokbot.md`](grokbot.md). Manuals live in `.plugins/devin/skills/bot-<name>/SKILL.md` and
-reach the bots through the `pruett` plugin (`dot skills publish` → PR on `SuppleCo/ai-tools`).
+is in [`grokbot.md`](grokbot.md). Every Giants bot loads its manual live from `pruett/dotfiles`
+`main` on every run via `tools["agent-fleet"].boot`; the `pruett` plugin (`dot skills publish` →
+one-way PR to `SuppleCo/ai-tools`) wires the `executor` MCP server and mirrors plugin slash-skills
+and scripts.
 
 Standing setup for the 3-bot Devin Enterprise architecture (Fusion model). One triad per Function
 Health sub-org (SuppCo `org-55c927aacc88411392a8b728edfd4ff1`; clone the same stubs for
 Engineering `org-a94de963e237474b80860f8ebaf8546c`).
 
-## Plugin-backed instructions (via `SuppleCo/ai-tools`)
+## Plugin & live manual loading
 
-The canonical operating manuals stem from `pruett/dotfiles` and publish into the `pruett` plugin
-(`SuppleCo/ai-tools#plugins/pruett`) via `dot skills publish` / GitHub Actions. Because the plugin
-lives in `SuppleCo/ai-tools`, Devin bots can also open PRs back against `plugins/pruett/` during
-`/sdlc-learn`. Manual changes need no edits to Devin UI text boxes, but they are **not**
-automatic: each bot keeps its own copy of the plugin. After a plugin PR merges, re-index the plugin
-in **Customize → Plugins → Personal** and then on **every bot**, and check each shows the new version
-(`version` in `.plugins/devin/.devin-plugin/plugin.json`):
+The canonical operating manuals and SDLC skills live in `pruett/dotfiles` (`.agent-fleet/manuals/`,
+`.agent-fleet/fleet.ts`, `.skills/`). Every Giants bot boots its manual live from `main` via
+`tools["agent-fleet"].boot` and proposes changes directly back to `pruett/dotfiles` via
+`tools["agent-fleet"].proposeChange` (CI renders generated outputs onto the PR branch).
+
+`dot skills publish` / `publish-devin-plugin.yml` mirrors `.plugins/devin/` one-way to
+`SuppleCo/ai-tools#plugins/pruett` so Devin bots get `.mcp.json` (`executor` MCP), local slash-skills,
+and runnable scripts (like `classify.mjs`). Re-index the plugin in **Customize → Plugins → Personal**
+and on each bot only when `.mcp.json` or plugin-invoked scripts/slash-skills change (check `version`
+in `.plugins/devin/.devin-plugin/plugin.json`):
 
 <!-- fleet:bots-devin -->
 | Bot | Display name | Handle | Role | Manual |
@@ -174,16 +179,18 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- /fleet:bot-to-bot -->
 
 3. **Other access** (*What it can access*), every bot: `pruett` plugin and `EXECUTOR_PAT`. Plus:
-   - **Tech lead:** Linear, GitHub (including PR merge and `SuppleCo/ai-tools` write/PR access for
-     `/sdlc-learn`), org MCP servers, `TYPESAFE_API_KEY`, Slack (when approved).
+   - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
+     `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`), org MCP servers,
+     `TYPESAFE_API_KEY`, Slack (when approved).
    - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read +
      `update_document` on attached PRD Documents), build/test env.
    - **Verifier:** target repos (read/comment/resolve threads; merge only on Kevin's explicit
      approval), Linear (read), staging/QA browser logins, read-only DB access.
    - **Merger:** target repos (read, checks, threads), Linear (read). No merge rights in shadow
      mode. The Executor app holds Heroku; its mutating ops stay approval-gated.
-   - **Fleet coach:** GitHub read on the target repos and `SuppleCo/ai-tools` (write/PR, for
-     `evals/` and upgrade proposals), Linear (read).
+   - **Fleet coach:** GitHub read on the target repos and `SuppleCo/ai-tools` (write/PR for
+     `evals/`; fleet/skill upgrade PRs go to `pruett/dotfiles` via
+     `tools["agent-fleet"].proposeChange`), Linear (read).
 4. **Relay webhook and schedules** (generated from `wakeable` and `schedules` in `fleet.ts`): add an
    incoming webhook trigger on each bot marked yes and register it in Executor **Relay →
    Accounts** under that handle; set up the schedules as Devin Automations.

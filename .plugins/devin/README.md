@@ -33,24 +33,23 @@ Two patterns:
 
 ## Publish to `SuppleCo/ai-tools` (`pruett` plugin)
 
-Devin Cloud in the `SuppleCo` org does not have write access to `pruett/dotfiles`, so this plugin
-is published to `SuppleCo/ai-tools` under `plugins/pruett/` (plugin name `pruett`), where Devin
-can open PRs back against it during `/sdlc-learn`:
+This plugin is mirrored **one-way** from `pruett/dotfiles` to `SuppleCo/ai-tools` under
+`plugins/pruett/` (plugin name `pruett`) so Devin bots get `.mcp.json` (`executor` MCP), plugin
+slash-skills, and runnable scripts (like `sdlc-triage/scripts/classify.mjs`):
 
 ```bash
 dot skills sync                 # render .skills/ templates into home/.agents/skills/ and .plugins/devin/skills/
-dot skills publish [--dry-run]  # open/update PR to SuppleCo/ai-tools (guards against clobbering Devin PRs)
-dot skills pull [--apply]       # inspect or backport ai-tools changes dotfiles lacks (3-way merge)
+dot skills publish [--dry-run]  # open/update one-way sync PR to SuppleCo/ai-tools
 ```
 
-Devin's PRs to `plugins/pruett` are proposals and are not merged in `SuppleCo/ai-tools`.
-`.github/workflows/backport-devin-plugin.yml` runs hourly: for each open proposal it opens a
-`backport/ai-tools-<n>` PR here, and closes the proposal once dotfiles has the change (or once that
-PR is closed unmerged). Merging the backport PR publishes it through `sync/dotfiles-pruett`.
+`pruett/dotfiles` is the single source of truth — never edit `plugins/pruett/` directly in
+`SuppleCo/ai-tools`. Bots proposing manual, roster, or SDLC skill changes open PRs straight against
+`pruett/dotfiles` via `tools["agent-fleet"].proposeChange` (`.github/workflows/render-fleet-pr.yml`
+auto-renders generated files onto the PR branch).
 
-Pushes to `pruett/dotfiles` `main` touching `.plugins/devin/**`, `.skills/**`, or `dot/lib/links.sh`
-also run `.github/workflows/publish-devin-plugin.yml` automatically (requires the `AI_TOOLS_PR_TOKEN`
-repo secret scoped to `SuppleCo/ai-tools`).
+Pushes to `pruett/dotfiles` `main` touching `.plugins/devin/**`, `.agent-fleet/**`, `.skills/**`,
+or `dot/lib/links.sh` run `.github/workflows/publish-devin-plugin.yml` automatically (requires the
+`AI_TOOLS_PR_TOKEN` repo secret scoped to `SuppleCo/ai-tools`).
 
 ## Install
 

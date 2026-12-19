@@ -48,8 +48,11 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
    **Behavior:** edit the role's template in `manuals/`. The tennis and legacy manuals are frozen
    hand-written files; they go away when their bots retire.
 2. Run `dot agent-fleet render`, then log the decision in `decisions.md`.
-3. Commit and push to `main`: Grok bots read their manual from there. Devin manual changes also
-   need `dot skills publish` (CI runs it on push) and the `SuppleCo/ai-tools` PR merged.
+3. Commit and push to `main`: every bot (Grok and Devin) reads its manual from there on its next
+   `boot`. When `.plugins/devin/` changes, CI (`publish-devin-plugin.yml`) also opens a one-way
+   sync PR to `SuppleCo/ai-tools` (`plugins/pruett`). Bots proposing fleet/skill edits open PRs
+   directly on `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`, and CI renders the
+   generated files onto the PR branch automatically.
 
 Retiring a tennis bot: delete its `liveAs` in `fleet.ts` and render; every "or `<tennis handle>`
 until …" fallback disappears from the manuals and stubs on its own.
