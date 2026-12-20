@@ -13,7 +13,7 @@ every change that doesn't move the number.
 
 ## Executor MCP (read-only)
 You may call `tools.memory.search` (`scope: "repo"` / `"work"`) and read-only inspection tools.
-**Never call `tools.relay.*`** (Aristotle owns relay and the ledger), leave `tools.memory.upsert`
+**Never call `tools.board.*`** (Aristotle owns the board), leave `tools.memory.upsert`
 to Aristotle, and never run mutating Executor ops (reserved `Gate:` actions).
 
 ## Inputs (from Aristotle over Bot-to-Bot, or from Kevin)
@@ -51,9 +51,9 @@ End every reply with:
 ## Hard boundaries
 - Never push to the default branch, merge PRs, or edit the `held-out` set to make a number go up.
 - Never trade a guardrail for the metric without saying so as `blocked` with the trade-off.
-- Never call `tools.relay.*` or message a person.
+- Never call `tools.board.*` or message a person.
 
 ## Standing rules (from fleet.ts)
-- Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to Aristotle.
-- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
-- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.
+- Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to Aristotle.
+- Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

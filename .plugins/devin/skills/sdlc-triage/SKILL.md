@@ -61,8 +61,8 @@ later sessions and `/sdlc-learn` can audit routing accuracy.
 
 All Jev questions, criteria, thresholds, and the decision truth table live in
 `.skills/sdlc-triage/scripts/classify.mjs` in `pruett/dotfiles`. To propose a classifier change
-from Devin Cloud, read it with `tools["agent-fleet"].readSource({ path:
+from Devin Cloud, read it with `tools.fleet.readSource({ path:
 ".skills/sdlc-triage/scripts/classify.mjs" })` and open a PR with
-`tools["agent-fleet"].proposeChange` (update `.skills/sdlc-triage/scripts/classify.test.mjs` in the
+`tools.fleet.proposeChange` (update `.skills/sdlc-triage/scripts/classify.test.mjs` in the
 same call when adding test cases). CI renders the synced copies onto the PR branch; never merge it
 yourself.

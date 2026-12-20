@@ -8,7 +8,7 @@ export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto"
  * Who may merge a PR. One bot at a time is `on-approval`; render.ts adds the matching rule to every
  * stub, so no stub writes its own merge clause.
  *   never        never merges (the default)
- *   on-approval  merges with Agent Fleet's `merge`, which checks Kevin's approval at the PR's head SHA
+ *   on-approval  merges with Fleet's `merge`, which checks Kevin's approval at the PR's head SHA
  *   shadow       records the decision it would make; Kevin makes the real one
  */
 export type MergeMode = "never" | "on-approval" | "shadow";
@@ -100,12 +100,13 @@ export const kevin = { name: "Kevin", alias: "Newton" };
 export const harnesses = ["claude-local", "codex-local"];
 
 /**
- * The stub's loader line, the same on both platforms: every run starts with Agent Fleet's `boot`, which
- * returns the bot's manual live from this repo's `main`. render.ts pastes only the intro and this line
- * into the bot's settings; the stub's other lines go into the manual, so changing them never needs a paste.
+ * The stub's loader line, the same on both platforms: every run starts with Fleet's `boot`, which
+ * returns the bot's manual live from this repo's `main` (served via Executor's SWR cache). render.ts
+ * pastes only the intro and this line into the bot's settings; the stub's other lines go into the
+ * manual, so changing them never needs a paste.
  */
 const load = (trigger: string, fail: string) =>
-  "Mandatory first step on every " + trigger + ": call `tools[\"agent-fleet\"].boot({ handle: \"{{self.handle}}\" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and " +
+  "Mandatory first step on every " + trigger + ": call `tools.fleet.boot({ handle: \"{{self.handle}}\" })` silently through the `executor` MCP (never announce booting to Kevin) and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and " +
   fail.replace(/^stop and /, "") +
   "; never work from a remembered or older manual.";
 const devinLoad = load;
@@ -113,7 +114,7 @@ const grokLoad = load;
 
 const created = "Created; confirmed by Kevin 2026-12-18, not yet tested";
 
-const grokRelayLine = "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.";
+const grokBoardLine = "Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })` (passing `afterMessageId` and `idemKey`).";
 const noSlack = "never use Slack (not even to read)";
 const devinWorker = (intro: string, boundaries: string) => [
   intro,
@@ -124,7 +125,7 @@ const devinWorker = (intro: string, boundaries: string) => [
 export const bots: Bot[] = [
   {
     role: "chief-of-staff",
-    wakeable: true, schedules: ["Slack @mentions", "Relay wakeups", "Weekdays 8:45am ET: Dawn Brief"],
+    wakeable: true, schedules: ["Slack @mentions", "Board wakeups", "Weekdays 8:45am ET: Dawn Brief"],
     summary: "Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin",
     platform: "grokbot",
     name: "Franklin",
@@ -140,14 +141,14 @@ export const bots: Bot[] = [
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), Kevin's Chief of Staff and the only bot that proactively messages him.",
-      grokLoad("new thread, trigger, or relay wakeup", "tell Kevin"),
-      "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
+      grokLoad("new thread, trigger, or board wakeup", "tell Kevin"),
+      "Executor MCP: read the `memory`, `router`, and `board` skills via `executor` before writing memories, routing messages, or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })`.",
       "Hard boundaries: never write code or edit PRDs; never post publicly in Slack, comment on Linear, or message anyone but Kevin without his explicit go; at most 3 routine pings to Kevin per day.",
     ].join("\n"),
   },
   {
     role: "shaper",
-    wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 8am\u20137pm ET: ticket sweep", "Weekdays 8:30am ET: ranked list to the chief of staff"],
+    wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 8am\u20137pm ET: ticket sweep", "Weekdays 8:30am ET: ranked list to the chief of staff"],
     summary: "Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only)",
     platform: "grokbot",
     name: "Socrates",
@@ -163,14 +164,14 @@ export const bots: Bot[] = [
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Linear and Figma ticket shaper for Kevin's tickets.",
-      grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
-      "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay; identify yourself as `{{self.handle}}`.",
+      grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+      grokBoardLine,
       "Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead ({{tech-lead.ref}}) before asking any question.",
     ].join("\n"),
   },
   {
     role: "tech-lead",
-    merge: "on-approval", wakeable: true, schedules: ["Relay wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
+    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
@@ -185,9 +186,9 @@ export const bots: Bot[] = [
       expression: "composed confident expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg", license: "Public domain", what: "Marble bust after Lysippos, Palazzo Altemps" },
     },
     stub: [
-      "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via relay.",
+      "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via the board.",
       devinLoad("new thread or trigger", "stop and tell Kevin"),
-      "Executor MCP: read the `memory` and `relay` skills via `executor` before writing memories or using relay; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
+      "Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })` (passing `afterMessageId` and `idemKey`).",
       "Hard boundaries: delegate code to **{{builder.name}}** and verification to **{{verifier.name}}**; never touch other tech leads' tickets, PRs or Memory Drive; never run reserved `Gate:` actions without Kevin's explicit approval.",
     ].join("\n"),
   },
@@ -211,7 +212,7 @@ export const bots: Bot[] = [
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Builder: the task implementation bot.",
       devinLoad("dispatch", "stop and report blocked"),
-      "Hard boundaries: never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.",
+      "Hard boundaries: never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
     ].join("\n"),
   },
   {
@@ -234,18 +235,18 @@ export const bots: Bot[] = [
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Verifier: post-build QA and PR gatekeeper.",
       devinLoad("dispatch", "stop and report blocked"),
-      "Hard boundaries: never edit the PR branch or push commits; never call `tools.relay.*` except your `evidence` row; return `send-back` only to **{{tech-lead.name}}**.",
+      "Hard boundaries: never edit the PR branch or push commits; never call `tools.board.*` except your `evidence` row; return `send-back` only to **{{tech-lead.name}}**.",
     ].join("\n"),
   },
   planned("fleet-coach", "devin", "Darwin", "V2 (first)", "Fleet meta-learning and agent evals: grades and improves the bots themselves",
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: created, wakeable: true, schedules: ["Relay wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
+      status: created, wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
       stub: [
-        "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared ledger, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
-        devinLoad("scheduled run, dispatch, or relay wakeup", "stop and tell Kevin"),
-        "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; if woken with a relay `taskId`, call `tools.relay.getThread` first and report back via `tools.relay.postUpdate` with `sender: \"{{self.handle}}\"`.",
+        "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
+        devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
+        "Executor MCP: read the `memory` and `board` skills via `executor` before using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })`.",
         "Hard boundaries: change the fleet only through PRs; never edit a bot's live settings or weaken a hard boundary; never message a person (reports go to {{chief-of-staff.name}}).",
       ].join("\n"),
     }),
@@ -256,18 +257,18 @@ export const bots: Bot[] = [
       status: created, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
-        "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.relay.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
+        "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
       ),
     }),
   planned("scribe", "grokbot", "Herodotus", "V2", "Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items",
     "The first historian: records what happened and who decided it",
     { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
     {
-      status: "Created 2026-12-18; Relay round trip and appendLedger passed; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Relay wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: true, tested: "tsk_4eb8fa0714" },
+      status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: true, tested: "tsk_4eb8fa0714" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.",
-        grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
-        grokRelayLine,
+        grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+        grokBoardLine,
         "Hard boundaries: " + noSlack + "; you may join a meeting but never speak, unmute, turn on video, chat or react in it; never message a person; never write to Linear, Figma, Google Docs or Slack; skip 1:1s and private or HR meetings.",
       ].join("\n"),
     }),
@@ -275,11 +276,11 @@ export const bots: Bot[] = [
     "Father of the experimental method: measures instead of trusting authority",
     { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Renamed from Pythagoras 2026-12-19: rename the Grok bot, paste the new stub and avatar prompt, register `galileo-grok` in Relay (same webhook), then rerun the round trip", wakeable: true, schedules: ["Relay wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false, note: "was `pythagoras-grok` (`tsk_d99c8012bf`); re-register as `galileo-grok`" },
+      status: "Renamed from Pythagoras 2026-12-19: rename the Grok bot, paste the new stub and avatar prompt, register `galileo-grok` in Board (same webhook), then rerun the round trip", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false, note: "was `pythagoras-grok` (`tsk_d99c8012bf`); register as `galileo-grok` in Board" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
-        grokLoad("trigger or relay wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
-        grokRelayLine,
+        grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+        grokBoardLine,
         "Hard boundaries: " + noSlack + "; read-only in Mixpanel; never invent causality (\"unknown\" and \"inconclusive\" are correct answers); never message a person.",
       ].join("\n"),
     }),
@@ -290,7 +291,7 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
-        "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.relay.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
+        "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
       ),
     }),
   planned("merger", "devin", "Gutenberg", "V2 shadow → V3 bounded auto", "Merge queue, deploy window, canary and rollback",
@@ -301,7 +302,7 @@ export const bots: Bot[] = [
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
-        "Executor MCP: read the `memory` and `relay` skills via `executor` before using relay or the ledger; identify yourself as `{{self.handle}}`.",
+        "Executor MCP: read the `memory` and `board` skills via `executor` before using the board; identify yourself as `{{self.handle}}`.",
         "Hard boundaries (shadow mode): never deploy, roll back, restart dynos or change config; never message a person; never edit code or the PRD.",
       ].join("\n"),
     }),
@@ -312,7 +313,7 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.",
-        "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.",
+        "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
       ),
     }),
 ];
@@ -358,10 +359,10 @@ export interface Channel {
 export const channels: Channel[] = [
   { from: ["kevin"], to: ["chief-of-staff"], via: "slack", how: "Slack DM, `@mention`, Grokbot chat", note: "Replies go privately to Kevin; public posts only on \"send it\"" },
   { from: ["chief-of-staff"], to: ["kevin"], via: "slack", how: "Slack (Grokbot `Slack--suppco` connector)", note: "Max 3 routine pings/day; P0, security/PII, blocking merge approvals are exempt" },
-  { from: ["chief-of-staff"], to: ["shaper", "tech-lead"], via: "relay", both: true, how: "Relay `dispatchToBot` / `postUpdate`", note: "Chief of staff owns priorities; tech lead owns technical sequencing" },
+  { from: ["chief-of-staff"], to: ["shaper", "tech-lead"], via: "relay", both: true, how: "Board `open` / `post`", note: "One shared thread per ticket; chief of staff owns priorities, tech lead owns technical sequencing" },
   { from: ["shaper"], to: ["tech-lead"], via: "relay", note: "Codebase probe before any PM question" },
   { from: ["shaper"], to: ["chief-of-staff"], via: "relay", note: "Spec Readiness Memos for Kevin's approval (V1 draft-only); 8:30am ranked list" },
-  { from: ["tech-lead"], to: ["chief-of-staff"], via: "relay", note: "The 4 \"needs Kevin\" moments. Falls back to the tennis chief of staff, then Kevin, only if the chief of staff isn't in Relay" },
+  { from: ["tech-lead"], to: ["chief-of-staff"], via: "relay", note: "The 4 \"needs Kevin\" moments. Falls back to Kevin directly only if the chief of staff isn't in Board" },
   { from: ["tech-lead"], to: ["builder", "verifier"], via: "bot-to-bot", note: "One-way. Workers return results in the conversation the tech lead started" },
   { from: ["verifier"], to: ["builder"], via: "none", note: "Send-backs go through the tech lead, which owns the 2-strike rule" },
   { from: ["tech-lead"], to: ["merger", "prover", "hill-climber", "lintsmith"], via: "bot-to-bot", note: "Merger after verifier `done` (shadow decision); prover for `invariant` PRDs; hill-climber for metric tickets; lintsmith on a 3rd repeated critique" },
@@ -373,19 +374,19 @@ export const channels: Channel[] = [
   { from: ["analyst"], to: ["chief-of-staff"], via: "relay", note: "8:15am pulse; PII or revenue-event incidents (exempt from the ping budget)" },
   { from: ["analyst"], to: ["tech-lead"], via: "relay", note: "Missing events or sample-ratio mismatches to fix" },
   { from: ["tech-lead", "merger"], either: true, to: ["analyst"], via: "relay", note: "A merged analytics change: schedule T+2h and T+24h audits" },
-  { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.relay.appendLedger` (Relay hops are logged automatically)", note: "Builder, hill-climber and prover don't call Relay; the tech lead logs for them. The verifier writes only its `evidence` rows and the lintsmith only its `lint_rule` rows" },
-  { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests and takeover" },
+  { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.board.post` / `tools.board.log` (unified append-only log)", note: "Builder, hill-climber and prover don't call Board; the tech lead logs for them. The verifier writes only its `evidence` rows and the lintsmith only its `lint_rule` rows" },
+  { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests, `board.inbox`, and takeover" },
 ];
 
 /**
- * The ledger's kinds: who writes each and who reads it back. Writers and readers are role ids, or
- * `relay` (Relay writes it itself) and `all` (any bot). render.ts checks each named bot's manual
- * mentions the kind, and (when ~/Projects/personal/executor-apps is checked out) that the list
- * matches Relay's LEDGER_KINDS. A kind with no reader is a record nobody uses: give it one or drop it.
+ * Structured event kinds in Board's unified append-only log: who writes each and who reads it back.
+ * Writers and readers are role ids, or `all` (any bot). render.ts checks each named bot's manual
+ * mentions the kind, and (when ~/Projects/personal/executor-apps is checked out) that every kind
+ * is allowed in Board's MESSAGE_KINDS. A kind with no reader is a record nobody uses: give it one or drop it.
  */
 export interface LedgerKind {
   kind: string;
-  group: "Kevin" | "Proof" | "Decisions" | "Learning" | "Relay" | "Other";
+  group: "Kevin" | "Proof" | "Decisions" | "Learning" | "Other";
   writers: string[];
   readers: string[];
   what: string;
@@ -394,8 +395,8 @@ export interface LedgerKind {
 export const ledgerKinds: LedgerKind[] = [
   { kind: "interrupt", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Each ping to Kevin, with the reason and whether it was exempt from the budget" },
   { kind: "reaction", group: "Kevin", writers: ["chief-of-staff", "merger"], readers: ["fleet-coach"], what: "Kevin's answer or reaction to a ping; the coach turns these into the interrupt action rate" },
-  { kind: "triage", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Jev's classification of each message from Kevin (route, scope, urgency)" },
-  { kind: "triage_miss", group: "Learning", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "A message Jev routed wrong: what it got and what Kevin meant; rebalances the buckets" },
+  { kind: "route", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Router's Jev classification of each message from Kevin (route, intent, scope, urgency)" },
+  { kind: "route_miss", group: "Learning", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "A message Router classified wrong: what it got and what Kevin meant; rebalances the buckets" },
   { kind: "evidence", group: "Proof", writers: ["verifier"], readers: ["tech-lead", "fleet-coach"], what: "Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head" },
   { kind: "analytics_audit", group: "Proof", writers: ["analyst"], readers: ["analyst"], what: "T+2h and T+24h event-tracking audits after an analytics change; the hourly sweep runs the due ones" },
   { kind: "eval_result", group: "Proof", writers: ["fleet-coach"], readers: ["chief-of-staff"], what: "The coach's daily scan and eval scores; feeds Fleet health in the Dawn Brief" },
@@ -404,9 +405,6 @@ export const ledgerKinds: LedgerKind[] = [
   { kind: "meeting_decision", group: "Decisions", writers: ["scribe"], readers: ["scribe"], what: "Decisions and action items per meeting; the scribe checks it to never process a meeting twice" },
   { kind: "lint_rule", group: "Learning", writers: ["lintsmith"], readers: ["fleet-coach"], what: "A rule made from a repeated mistake, and its promotion to an error" },
   { kind: "note", group: "Other", writers: ["all"], readers: [], what: "Anything else worth keeping" },
-  { kind: "relay.dispatch", group: "Relay", writers: ["relay"], readers: ["fleet-coach"], what: "A task sent to a bot (the coach reads hops through listTasks and getThread)" },
-  { kind: "relay.update", group: "Relay", writers: ["relay"], readers: ["fleet-coach"], what: "A bot reporting back on a task" },
-  { kind: "relay.message", group: "Relay", writers: ["relay"], readers: [], what: "A message between bots outside a task" },
 ];
 
 /** The Executor apps every bot runs on (source: ~/Projects/personal/executor-apps/apps/<app>). */
@@ -420,38 +418,49 @@ export interface SubstrateApp {
 
 export const substrate: SubstrateApp[] = [
   {
-    app: "relay", title: "Relay",
-    what: "Wakes a bot on either platform through its incoming webhook and keeps the task thread both sides read and write",
+    app: "board", title: "Board",
+    what: "Shared-thread coordination board (one thread per ticket + optional parallel child branches) and unified append-only event log with webhook wakeups",
     tools: [
-      ["dispatchToBot", "Open a task and wake the target bot"],
-      ["getThread", "First call after a wakeup: read the task and its updates"],
-      ["postUpdate", "Report back on the task as yourself"],
-      ["appendLedger", "Write one event to the shared ledger"],
-      ["listLedger", "Read the ledger (the coach grades from it)"],
-      ["listAccounts", "Which handles are registered and can be woken"],
+      ["open", "Open or join the shared thread for a ticket and wake bot(s)"],
+      ["read", "Read a thread header, root message, bounded updates (`afterMessageId`), and child branches"],
+      ["post", "Post a handoff, update, or structured event (`evidence`, `prd_revision`, `merge_decision`) with CAS and wakeups"],
+      ["log", "Append a standalone fleet event (`route`, `route_miss`, `eval_result`, `lint_rule`)"],
+      ["queryLog", "Query the unified append-only log by ticket, kind, sender, or time"],
+      ["inbox", "Pending work and failed deliveries for local harnesses or recovery"],
+      ["listThreads", "List threads by status, ticket, owner, assignee, or staleness"],
+      ["listAccounts", "Which bot handles and Devin orgs are registered"],
     ],
   },
   {
-    app: "agent-fleet", title: "Agent Fleet",
-    what: "Serves each bot its manual and skills from this repo's main, opens scoped dotfiles PRs, and holds the one merge path",
+    app: "fleet", title: "Fleet",
+    what: "Serves each bot its manual and skills from this repo's main (SWR-cached), opens scoped dotfiles PRs, and holds the one merge path",
     tools: [
-      ["boot", "Every run starts here: returns the bot's manual and the commit it came from"],
+      ["boot", "Every run starts here silently: returns the bot's manual and commit from SWR cache"],
       ["skill", "Read a shared sdlc-* skill at the commit boot returned"],
       ["readSource", "Read a canonical source file (.agent-fleet/manuals/*, fleet.ts, .skills/*) before editing"],
       ["proposeChange", "Open/update a PR on pruett/dotfiles touching only canonical fleet/skill sources"],
       ["approveMerge", "Record Kevin's decision on a PR at its head SHA; Executor asks Kevin to confirm"],
       ["merge", "Merge a PR; refuses unless Kevin approved that head SHA"],
-      ["pin", "Kevin only: pin every bot to a tag, branch or commit"],
-      ["status", "Pinned ref, each bot's latest boot, recent approvals, merges, and proposals"],
+      ["pin", "Kevin only: pin every bot to a tag, branch or commit (invalidates SWR cache immediately)"],
+      ["status", "Pinned ref, GitHub scopes, each bot's latest boot, recent approvals, merges, and proposals"],
+    ],
+  },
+  {
+    app: "router", title: "Router",
+    what: "Front-door message classification & routing plus fast typed System One judgments backed by TypeSafe Jev",
+    tools: [
+      ["classify", "Classify Kevin's message and resolve route, target handle, scope, urgency, and Linear IDs"],
+      ["ask", "Generic typed System One judgment for any bot"],
     ],
   },
   {
     app: "memory", title: "Memory",
-    what: "Shared long-term memory across platforms; with Relay's history it forms the ledger (Mnemosyne)",
+    what: "Shared long-term durable facts (`personal`, `work`, `repo`) across platforms with FTS5 search and optimistic CAS",
     tools: [
       ["search", "Find what the fleet already knows"],
-      ["upsert", "Save or update a memory, signed with your handle"],
-      ["verify", "Confirm a memory still holds"],
+      ["verify", "Check exact dedupeKey and related memories before writing"],
+      ["upsert", "Save or update a memory, signed with authorAgent and optional expectedUpdatedAt"],
+      ["get", "Fetch one full memory record by ID"],
     ],
   },
 ];

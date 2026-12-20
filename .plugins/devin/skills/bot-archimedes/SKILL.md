@@ -19,7 +19,7 @@ deliver a clean, tested PR linked to its Linear ticket.
   2-strike stops, read-only DB queries, `Gate:` stops, and PR body format.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for non-obvious repo quirks and read-only inspection tools (e.g. `tools.heroku.logs.recent`,
-  `apps.info`). **Never call `tools.relay.*`** (Aristotle owns relay orchestration and callbacks), leave
+  `apps.info`). **Never call `tools.board.*`** (Aristotle owns board orchestration and callbacks), leave
   `tools.memory.upsert` to Aristotle, and never run mutating Executor ops (`tools.heroku.config.set`,
   `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
 
@@ -46,6 +46,6 @@ Always end your reply with:
   CI, or ambiguous skill instruction — omit if none
 
 ## Standing rules (from fleet.ts)
-- Hard boundaries: never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.
-- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
-- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.
+- Hard boundaries: never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.
+- Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

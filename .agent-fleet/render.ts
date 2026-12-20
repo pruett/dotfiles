@@ -28,7 +28,7 @@ const merger = mergers[0];
 
 /** The merge sentence for a bot, from its `merge` mode. */
 function mergeRule(b: Bot): string {
-  const tool = '`tools["agent-fleet"].merge`';
+  const tool = '`tools.fleet.merge`';
   switch (b.merge ?? "never") {
     case "on-approval":
       return `Merging: you are the only bot that merges, and only with ${tool} as your manual's "Merging" section says; it refuses unless Kevin approved that PR at its current head SHA. Never merge any other way.`;
@@ -53,7 +53,7 @@ function pastedStub(b: Bot): string {
 function standingRules(b: Bot): string {
   const rules = b.stub ? b.stub.split("\n").slice(1).filter((l) => !l.startsWith(LOADER)) : [];
   const skills = b.platform === "devin"
-    ? ['Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin\'s copy may be older.']
+    ? ['Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin\'s copy may be older.']
     : [];
   return ["## Standing rules (from fleet.ts)", ...[...rules, ...skills, mergeRule(b)].map((r) => `- ${r}`)].join("\n");
 }
@@ -76,7 +76,7 @@ const list = (xs: string[], conj: string) =>
 
 function ref(b: Bot): string {
   return b.liveAs
-    ? `\`${handle(b)}\`, or \`${b.liveAs.handle}\` until ${b.name} is in \`tools.relay.listAccounts\``
+    ? `\`${handle(b)}\`, or \`${b.liveAs.handle}\` until ${b.name} is in \`tools.board.listAccounts\``
     : `\`${handle(b)}\``;
 }
 
@@ -105,14 +105,14 @@ function changeover(roles: string[]): string {
   return [
     "## Handles during the Giants changeover",
     "The tennis-named bots keep running until the Giants replacements are proven. Before any dispatch,",
-    "check `tools.relay.listAccounts({})` and use the Giants handle if it is listed, otherwise the",
+    "check `tools.board.listAccounts({})` and use the Giants handle if it is listed, otherwise the",
     "tennis one:",
     "",
     "| Role | Use | Until it's registered, use |",
     "|---|---|---|",
     ...rows.map((b) => `| ${roleTitle(b.role)} | \`${handle(b)}\` (${b.name}) | \`${b.liveAs!.handle}\` (${b.liveAs!.name}) |`),
     "",
-    "Accept relay tasks from either handle of a role.",
+    "Accept board threads from either handle of a role.",
     "",
   ].join("\n");
 }
@@ -147,13 +147,13 @@ const yesNo = (r: { registered: boolean; tested?: string; note?: string }) =>
 
 const sections: Record<string, () => string> = {
   roster: () => [
-    "| Role id | Title | Role | Platform | Name | Relay handle | Manual | Phase | Status | Live today as |",
+    "| Role id | Title | Role | Platform | Name | Board handle | Manual | Phase | Status | Live today as |",
     "|---|---|---|---|---|---|---|---|---|---|",
     ...bots.map((b) =>
       `| \`${b.role}\` | ${titles[b.role]} | ${b.summary} | ${platformLabel[b.platform]} | **${b.name}** | \`${handle(b)}\`${b.workerOnly ? "¹" : ""} | ${b.manual ? `\`${manualName(b)}\`` : "—"} | ${b.phase} | ${b.status} | ${b.liveAs ? `${b.liveAs.name} \`${b.liveAs.handle}\`` : ""} |`),
   ].join("\n"),
   legacy: () => [
-    "| Old bot | Replaced by | Relay handle | Manual | Status |",
+    "| Old bot | Replaced by | Board handle | Manual | Status |",
     "|---|---|---|---|---|",
     ...bots.filter((b) => b.liveAs).map((b) =>
       `| ${b.liveAs!.name} (${platformLabel[b.platform]}) | \`${b.role}\` | \`${b.liveAs!.handle}\` | \`.plugins/${b.platform}/skills/${b.liveAs!.manual}\` | Running until ${b.name} is proven |`),
@@ -164,7 +164,7 @@ const sections: Record<string, () => string> = {
     "| Handle | Role | Registered / tested | Notes |",
     "|---|---|---|---|",
     ...bots.filter((b) => b.manual).flatMap((b) => [
-      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.relay)} | ${b.workerOnly ? "Nothing dispatches to it over Relay; only Bot-to-Bot" : ""} |`,
+      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.relay)} | ${b.workerOnly ? "Nothing dispatches to it over Board; only Bot-to-Bot" : ""} |`,
       ...(b.liveAs ? [`| \`${b.liveAs.handle}\` | ${b.role} (${b.liveAs.name}, until ${b.name} is proven) | ${yesNo(b.liveAs.relay)} | |`] : []),
     ]),
     ...legacy.filter((l) => l.relay?.registered).map((l) =>
@@ -195,9 +195,9 @@ for (const p of ["grokbot", "devin"] as Platform[]) {
       `| ${b.liveAs!.name} (until ${b.name} is proven) | | \`${b.liveAs!.handle}\` | ${b.role} | [\`${b.liveAs!.manual}\`](../../.plugins/${p}/skills/${b.liveAs!.manual}/SKILL.md) |`),
   ].join("\n");
   sections[`setup-${p}`] = () => [
-    "| Bot | Relay webhook | Schedules and triggers |",
+    "| Bot | Board webhook | Schedules and triggers |",
     "|---|---|---|",
-    ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Relay)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
+    ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Board)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
   ].join("\n");
   sections[`stubs-${p}`] = () => mine.filter((b) => b.stub).map((b) =>
     `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(pastedStub(b), b)}\n\`\`\``).join("\n\n");
@@ -223,7 +223,7 @@ function avatar(b: Bot) {
 
 // ---------------------------------------------------------------- channels
 
-const viaLabel: Record<Via, string> = { slack: "Slack", relay: "Relay", "bot-to-bot": "Devin Bot-to-Bot", ledger: "Ledger", none: "none" };
+const viaLabel: Record<Via, string> = { slack: "Slack", relay: "Board", "bot-to-bot": "Devin Bot-to-Bot", ledger: "Board Log", none: "none" };
 const specialEnds = ["kevin", "harnesses", "ledger", "all"];
 
 // Every endpoint is a role id or a special one, and Bot-to-Bot channels say exactly what `usedBy` says.
@@ -252,14 +252,13 @@ sections.channels = () => [
 
 // ---------------------------------------------------------------- ledger kinds
 
-const ledgerEnds = ["relay", "all"];
-const ledgerEnd = (id: string) => (id === "relay" ? "Relay itself" : id === "all" ? "any bot" : bot(id).name);
+const ledgerEnds = ["board", "all"];
+const ledgerEnd = (id: string) => (id === "board" ? "Board itself" : id === "all" ? "any bot" : bot(id).name);
 
-// Every named writer and reader is a bot whose manual names the kind, and the list matches Relay's.
+// Every named writer and reader is a bot whose manual names the kind, and every kind is allowed in Board's MESSAGE_KINDS.
 {
   const problems: string[] = [];
   for (const k of ledgerKinds) {
-    if (k.kind.startsWith("relay.")) continue; // read through listTasks/getThread, not by name
     for (const id of [...k.writers, ...k.readers]) {
       if (ledgerEnds.includes(id)) continue;
       const b = bot(id);
@@ -267,14 +266,15 @@ const ledgerEnd = (id: string) => (id === "relay" ? "Relay itself" : id === "all
       if (!src.includes(`\`${k.kind}\``) && !src.includes(`"${k.kind}"`)) problems.push(`${k.kind}: manuals/${b.role}.md never names it`);
     }
   }
-  const relaySrc = join(process.env.HOME ?? "", "Projects/personal/executor-apps/apps/relay/index.ts");
-  if (existsSync(relaySrc)) {
-    const m = readFileSync(relaySrc, "utf8").match(/const LEDGER_KINDS = new Set\(\[([\s\S]*?)\]\)/);
-    const relayKinds = m ? [...m[1].matchAll(/"([\w.]+)"/g)].map((x) => x[1]).sort().join(", ") : "(LEDGER_KINDS not found)";
-    const ours = ledgerKinds.filter((k) => !k.writers.includes("relay")).map((k) => k.kind).sort().join(", ");
-    if (relayKinds !== ours) problems.push(`Relay's LEDGER_KINDS (${relayKinds}) != fleet.ts (${ours})`);
+  const boardSrc = join(process.env.HOME ?? "", "Projects/personal/executor-apps/apps/board/index.ts");
+  if (existsSync(boardSrc)) {
+    const m = readFileSync(boardSrc, "utf8").match(/const MESSAGE_KINDS = new Set\(\[([\s\S]*?)\]\)/);
+    const boardKinds = new Set(m ? [...m[1].matchAll(/"([\w.]+)"/g)].map((x) => x[1]) : []);
+    for (const k of ledgerKinds) {
+      if (!boardKinds.has(k.kind)) problems.push(`${k.kind} in fleet.ts is not in Board's MESSAGE_KINDS`);
+    }
   }
-  if (problems.length) throw new Error(`Ledger kinds and manuals disagree:\n  ${problems.join("\n  ")}`);
+  if (problems.length) throw new Error(`Log kinds and manuals disagree:\n  ${problems.join("\n  ")}`);
 }
 
 sections.ledger = () => [

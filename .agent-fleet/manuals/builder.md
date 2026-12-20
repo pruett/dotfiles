@@ -18,7 +18,7 @@ deliver a clean, tested PR linked to its Linear ticket.
   2-strike stops, read-only DB queries, `Gate:` stops, and PR body format.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for non-obvious repo quirks and read-only inspection tools (e.g. `tools.heroku.logs.recent`,
-  `apps.info`). **Never call `tools.relay.*`** ({{tech-lead.name}} owns relay orchestration and callbacks), leave
+  `apps.info`). **Never call `tools.board.*`** ({{tech-lead.name}} owns board orchestration and callbacks), leave
   `tools.memory.upsert` to {{tech-lead.name}}, and never run mutating Executor ops (`tools.heroku.config.set`,
   `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
 

@@ -227,7 +227,7 @@ const stateLabel = { live: "Live", created: "Created", planned: "Not created yet
 const platLabel = Object.fromEntries(D.platforms.map((p) => [p.id, p.label]));
 const platId = Object.fromEntries(D.platforms.map((p) => [p.label, p.id]));
 const relayBots = D.bots.filter((b) => b.relay.uses).map((b) => b.role);
-const appUsers = { relay: relayBots, "agent-fleet": D.bots.map((b) => b.role), memory: D.bots.filter((b) => b.memory).map((b) => b.role) };
+const appUsers = { board: relayBots, fleet: D.bots.map((b) => b.role), router: ["chief-of-staff"], memory: D.bots.filter((b) => b.memory).map((b) => b.role) };
 const runningLegacy = D.legacy.filter((l) => l.running);
 
 function nameOf(id, side) {
@@ -396,7 +396,7 @@ function paint() {
   if (f?.type === "node") on.add(f.id);
   if (f?.type === "app") { on.add(`app:${f.id}`); appUsers[f.id].forEach((r) => on.add(r)); }
   if (f?.type === "channel") D.channels[f.id].from.concat(D.channels[f.id].to).forEach((e) => on.add(e));
-  if (on.has("ledger")) on.add("app:memory").add("app:relay");
+  if (on.has("ledger")) on.add("app:memory").add("app:board");
   dia.classList.toggle("focus", !!f);
   VIAS.forEach((v) => dia.classList.toggle(`off-${v}`, !S.vias.has(v)));
   $$("[data-id]", dia).forEach((el) => {
@@ -503,7 +503,7 @@ function talkList(id) {
   return rows.length ? `<div><h3>Talks to</h3><ul>${rows.join("")}</ul></div>` : "";
 }
 
-const ledgerEnd = (id) => (id === "relay" ? "Relay itself" : id === "all" ? "any bot" : byRole.has(id) ? pick(id, nameOf(id)) : esc(id));
+const ledgerEnd = (id) => (id === "board" ? "Board itself" : id === "all" ? "any bot" : byRole.has(id) ? pick(id, nameOf(id)) : esc(id));
 const ledgerEnds = (ids) => ids.map(ledgerEnd).join(", ") || '<span style="color:var(--muted)">nobody</span>';
 
 function ledgerList(role) {
@@ -532,7 +532,7 @@ function inspect() {
     const b = byRole.get(s.id);
     const reaches = D.bots.filter((t) => t.usedBy.includes(b.role));
     const relay = b.relay.uses
-      ? (b.relay.registered ? `Relay: registered${b.relay.tested ? `, round trip <code>${esc(b.relay.tested)}</code>` : ""}` : "Relay: not registered yet")
+      ? (b.relay.registered ? `Board: registered${b.relay.tested ? `, round trip <code>${esc(b.relay.tested)}</code>` : ""}` : "Board: not registered yet")
       : "Relay: none by design";
     h = `<div class="head">${tile(b.name)}<div><h2>${esc(b.name)}</h2><div class="sub">${esc(b.title)} · ${esc(platLabel[b.platform])} · <code>${esc(b.role)}</code></div></div>${closeBtn}</div>
       <div class="tags"><span class="tag ink"><span class="dot ${b.state}"></span>${stateLabel[b.state]}</span><span class="tag">${esc(b.phase)}</span>

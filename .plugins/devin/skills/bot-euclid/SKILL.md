@@ -14,7 +14,7 @@ do it.
 
 ## Executor MCP (read-only)
 You may call `tools.memory.search` (`scope: "repo"`) and read-only inspection tools. **Never call
-`tools.relay.*`** (Aristotle owns relay and the ledger), leave `tools.memory.upsert` to
+`tools.board.*`** (Aristotle owns the board), leave `tools.memory.upsert` to
 Aristotle, and never run mutating Executor ops.
 
 ## Inputs
@@ -54,10 +54,10 @@ End every reply with:
 ## Hard boundaries
 - Never change product code to make a property pass; report the counterexample and let
   Aristotle plan the fix.
-- Never push to the default branch or merge PRs. Never call `tools.relay.*` or message anyone
+- Never push to the default branch or merge PRs. Never call `tools.board.*` or message anyone
   except Kevin when he started the conversation.
 
 ## Standing rules (from fleet.ts)
-- Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.relay.*`, or run reserved `Gate:` actions.
-- Skills: load `sdlc-*` skills with `tools["agent-fleet"].skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
-- Merging: never merge or approve a PR, and never call `tools["agent-fleet"].merge`. Only Aristotle merges, after Kevin approves.
+- Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.
+- Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

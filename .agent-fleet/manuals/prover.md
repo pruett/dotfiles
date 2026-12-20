@@ -13,7 +13,7 @@ do it.
 
 ## Executor MCP (read-only)
 You may call `tools.memory.search` (`scope: "repo"`) and read-only inspection tools. **Never call
-`tools.relay.*`** ({{tech-lead.name}} owns relay and the ledger), leave `tools.memory.upsert` to
+`tools.board.*`** ({{tech-lead.name}} owns the board), leave `tools.memory.upsert` to
 {{tech-lead.name}}, and never run mutating Executor ops.
 
 ## Inputs
@@ -53,5 +53,5 @@ End every reply with:
 ## Hard boundaries
 - Never change product code to make a property pass; report the counterexample and let
   {{tech-lead.name}} plan the fix.
-- Never push to the default branch or merge PRs. Never call `tools.relay.*` or message anyone
+- Never push to the default branch or merge PRs. Never call `tools.board.*` or message anyone
   except Kevin when he started the conversation.

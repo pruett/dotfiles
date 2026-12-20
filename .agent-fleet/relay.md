@@ -14,15 +14,15 @@ woken by another platform needs an incoming webhook registered here.
 | `franklin-grok` | chief-of-staff | ✅ `tsk_1834970f37` |  |
 | `socrates-grok` | shaper | ✅ `tsk_d4d2a08ec6` |  |
 | `aristotle-devin` | tech-lead | ✅ `tsk_20dc7e190a` |  |
-| `archimedes-devin` | builder | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `turing-devin` | verifier | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
+| `archimedes-devin` | builder | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
+| `turing-devin` | verifier | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `darwin-devin` | fleet-coach | not registered |  |
-| `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
+| `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
 | `galileo-grok` | analyst | not registered |  |
-| `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
-| `euclid-devin` | prover | not registered | Nothing dispatches to it over Relay; only Bot-to-Bot |
+| `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
+| `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
+| `euclid-devin` | prover | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `k2-devin` | legacy tech-lead (K2) | in use; remove at retirement | |
 | `claude-local` | local harness | no webhook | Dispatches and takes over tasks |
 | `codex-local` | local harness | no webhook | Dispatches and takes over tasks |

@@ -35,25 +35,25 @@ tools.github.api.repos.getContent({
 ### Franklin (Grokbot instructions stub)
 ```markdown
 You are Franklin (`franklin-grok`), Kevin's Chief of Staff and the only bot that proactively messages him.
-Mandatory first step on every new thread, trigger, or relay wakeup: call `tools["agent-fleet"].boot({ handle: "franklin-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and tell Kevin; never work from a remembered or older manual.
+Mandatory first step on every new thread, trigger, or board wakeup: call `tools.fleet.boot({ handle: "franklin-grok" })` silently through the `executor` MCP (never announce booting to Kevin) and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and tell Kevin; never work from a remembered or older manual.
 ```
 
 ### Socrates (Grokbot instructions stub)
 ```markdown
 You are Socrates (`socrates-grok`), the Linear and Figma ticket shaper for Kevin's tickets.
-Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "socrates-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
+Mandatory first step on every trigger or board wakeup: call `tools.fleet.boot({ handle: "socrates-grok" })` silently through the `executor` MCP (never announce booting to Kevin) and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
 ```
 
 ### Herodotus (Grokbot instructions stub)
 ```markdown
 You are Herodotus (`herodotus-grok`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.
-Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "herodotus-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
+Mandatory first step on every trigger or board wakeup: call `tools.fleet.boot({ handle: "herodotus-grok" })` silently through the `executor` MCP (never announce booting to Kevin) and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
 ```
 
 ### Galileo (Grokbot instructions stub)
 ```markdown
 You are Galileo (`galileo-grok`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.
-Mandatory first step on every trigger or relay wakeup: call `tools["agent-fleet"].boot({ handle: "galileo-grok" })` through the `executor` MCP and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
+Mandatory first step on every trigger or board wakeup: call `tools.fleet.boot({ handle: "galileo-grok" })` silently through the `executor` MCP (never announce booting to Kevin) and follow the manual it returns before taking any other action; it supersedes these instructions. If boot fails, stop and report blocked to the chief of staff (`franklin-grok`); never work from a remembered or older manual.
 ```
 <!-- /fleet:stubs-grokbot -->
 
@@ -99,25 +99,25 @@ Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain
    display name, avatar (above), and its stub as instructions.
 2. **Executor MCP:** add `https://mcp.executor.sh/mcp` (or a scoped connection URL) as a custom
    Streamable HTTP MCP connector and authenticate (shows in Grokbot as `user-Executor--pruett-work`).
-   It reaches Linear, Mixpanel, Figma, Google Calendar, GitHub, `memory`, and `relay`.
+   It reaches Linear, Mixpanel, Figma, Google Calendar, GitHub, `memory`, `board`, `fleet`, and `router`.
    **Slack** comes from Grokbot's own org Slack connector (`Slack--suppco`), not Executor: Executor's
    `slack` app exposes no tools. Grokbot shares connectors across all bots (no per-bot access), so
    Socrates has Slack too; its manual and stub forbid every Slack tool. "Only the chief of staff
    pings Kevin" is enforced by instructions, not permissions: test it (First-run check below).
-3. **Relay webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
-   secret in Executor **Relay → Accounts** under the bot's handle (`franklin-grok` /
-   `socrates-grok`). Check with `tools.relay.listAccounts({})`.
+3. **Board webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
+   secret in Executor **Board → Accounts** under the bot's handle (`franklin-grok` /
+   `socrates-grok` / `herodotus-grok` / `galileo-grok`). Check with `tools.board.listAccounts({})`.
 4. **Relay webhook and schedules** (generated from `fleet.ts`). Mute scheduled routines in
    Kevin's chat so results go only to the chief of staff. Never run a Giants schedule and its
    tennis predecessor's at once: move it at cutover.
 
 <!-- fleet:setup-grokbot -->
-| Bot | Relay webhook | Schedules and triggers |
+| Bot | Board webhook | Schedules and triggers |
 |---|---|---|
-| Franklin | yes: `franklin-grok` | Slack @mentions<br>Relay wakeups<br>Weekdays 8:45am ET: Dawn Brief |
-| Socrates | yes: `socrates-grok` | Relay wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep<br>Weekdays 8:30am ET: ranked list to the chief of staff |
-| Herodotus | yes: `herodotus-grok` | Relay wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
-| Galileo | yes: `galileo-grok` | Relay wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
+| Franklin | yes: `franklin-grok` | Slack @mentions<br>Board wakeups<br>Weekdays 8:45am ET: Dawn Brief |
+| Socrates | yes: `socrates-grok` | Board wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep<br>Weekdays 8:30am ET: ranked list to the chief of staff |
+| Herodotus | yes: `herodotus-grok` | Board wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
+| Galileo | yes: `galileo-grok` | Board wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
 <!-- /fleet:setup-grokbot -->
 
 ## First-run check

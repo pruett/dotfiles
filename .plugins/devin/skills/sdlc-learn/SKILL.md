@@ -61,7 +61,7 @@ Take the steps in order. Each ends on a "done when".
      signal that is always on, such as a log line.
    - Words, last, and only for a judgment call:
      a canonical SDLC skill (`.skills/sdlc-<name>/SKILL.md`) or bot manual
-     (`.agent-fleet/manuals/<role>.md`) in `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`,
+     (`.agent-fleet/manuals/<role>.md`) in `pruett/dotfiles` via `tools.fleet.proposeChange`,
      the repo's verify skill, its review standards, or its `AGENTS.md`.
      Send a coding rule to review's standards, since review reads a diff with room to spare and
      build does not.
@@ -84,13 +84,13 @@ Take the steps in order. Each ends on a "done when".
      `AGENTS.md` (under `Learned`, with what enforces it or "judgment") or its verify skill via
      PR (never push to `main`).
    - A change to an SDLC skill or bot operating manual goes straight to `pruett/dotfiles` via
-     `tools["agent-fleet"].proposeChange` (never edit generated files in `.plugins/` or
+     `tools.fleet.proposeChange` (never edit generated files in `.plugins/` or
      `SuppleCo/ai-tools`, and never push to `main`):
-     1. Read the canonical source with `tools["agent-fleet"].readSource({ path })`
+     1. Read the canonical source with `tools.fleet.readSource({ path })`
         (`.skills/<name>/SKILL.md`, `.agent-fleet/manuals/<role>.md`, or `.agent-fleet/fleet.ts`).
      2. Edit the canonical source stating the behavior wanted and replacing a sentence where
         possible.
-     3. Call `tools["agent-fleet"].proposeChange({ actor: "<your handle>", slug, title, body, files })`
+     3. Call `tools.fleet.proposeChange({ actor: "<your handle>", slug, title, body, files })`
         citing the miss, its two cases, and the proof.
      4. Do not merge it. CI automatically renders `.plugins/` and `home/.agents/skills/` onto the
         PR branch; once Kevin merges the PR to `main`, every bot gets the change on its next

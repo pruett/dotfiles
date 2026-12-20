@@ -35,12 +35,12 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 
 - **Bot manuals:** generated from `manuals/<role>.md` (plus each stub's rules from `fleet.ts`) into
   `.plugins/<platform>/skills/bot-*`. Every bot, Grok and Devin, loads its manual on every run with
-  `tools["agent-fleet"].boot`, which reads this repo's `main` (source:
-  `~/Projects/personal/executor-apps/apps/agent-fleet`). A merge to `main` reaches every bot on its
+  `tools.fleet.boot` (served from Executor's SWR cache), which reads this repo's `main` (source:
+  `~/Projects/personal/executor-apps/apps/fleet`). A merge to `main` reaches every bot on its
   next run; the pasted stub is only the bot's intro and that loader. `dot skills publish` still
   ships the `pruett` plugin, which wires Executor into Devin.
 - **Shared SDLC skills** the Devin bots run: `.skills/sdlc-*` (render with `dot skills sync`).
-- **Executor apps** (`memory`, `relay`): `~/Projects/personal/executor-apps`.
+- **Executor apps** (`memory`, `board`, `fleet`, `router`): `~/Projects/personal/executor-apps`.
 
 ## Changing the fleet
 
@@ -51,7 +51,7 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 3. Commit and push to `main`: every bot (Grok and Devin) reads its manual from there on its next
    `boot`. When `.plugins/devin/` changes, CI (`publish-devin-plugin.yml`) also opens a one-way
    sync PR to `SuppleCo/ai-tools` (`plugins/pruett`). Bots proposing fleet/skill edits open PRs
-   directly on `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`, and CI renders the
+   directly on `pruett/dotfiles` via `tools.fleet.proposeChange`, and CI renders the
    generated files onto the PR branch automatically.
 
 Retiring a tennis bot: delete its `liveAs` in `fleet.ts` and render; every "or `<tennis handle>`
