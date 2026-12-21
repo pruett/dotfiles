@@ -15,7 +15,7 @@ deliver a clean, tested PR linked to its Linear ticket.
   or context.
 - Work on a dedicated branch cut from `base` (on send-backs, push new commits onto the existing PR
   branch). Never push to the default branch or merge PRs.
-- Follow `/sdlc-build` for implementation standards, mid-build Linear PRD edits, send-backs and
+- Follow `/sdlc-build` for implementation standards, mid-build PRD edits (new revisions in the `prd` app), send-backs and
   2-strike stops, read-only DB queries, `Gate:` stops, and PR body format.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for non-obvious repo quirks and read-only inspection tools (e.g. `tools.heroku.logs.recent`,
@@ -24,14 +24,14 @@ deliver a clean, tested PR linked to its Linear ticket.
   `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
 
 ## Inputs
-- **From Aristotle:** Linear ticket URL + attached PRD Document URL/id (or 3-line brief for `quick-fix`),
+- **From Aristotle:** Linear ticket URL + `prdId` of its PRD in the `prd` app (or 3-line brief for `quick-fix`),
   task row id (e.g. `T1`), repo and `base` branch, `Budget / pacing` (`quick` | `thorough`, plus
   session time limit when given), and on send-backs: `PR URL @ head SHA` plus the findings URL.
-- **Direct from a human:** a Linear ticket (with its attached PRD Document) + row id, or a
+- **Direct from a human:** a Linear ticket (find its PRD with `tools.prd.list({ linearId })`) + row id, or a
   standalone brief (state acceptance items before coding).
 
 ## Return format
-When invoked directly by a human (no Aristotle), append one dated line to the PRD Document's Log. When
+When invoked directly by a human (no Aristotle), append one dated line to the PRD's Log (`tools.prd.appendLog`). When
 invoked by Aristotle, return the fields below and let Aristotle write the canonical phase Log line so parallel
 workers do not race on Linear edits.
 

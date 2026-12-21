@@ -2,6 +2,14 @@
 
 Newest first. Each line: what was decided, and why.
 
+## 2026-12-21
+- **PRDs live in the `prd` Executor app, not Linear Documents.** One copy with immutable revisions
+  (`tools.prd.create` / `revise`), a Log that takes notes without creating revisions (`appendLog`),
+  and a lookup by ticket (`list({ linearId })`). The Linear ticket gets one link to the PRD's
+  read-only page, which always shows the latest revision; the Board carries `prdId` and
+  `revisionId` pointers, never the text. Only Kevin and the fleet read PRDs, so nothing needs to
+  be readable inside Linear. Local harnesses still use `~/.sdlc/prd/<slug>/prd.md`.
+
 ## 2026-12-19
 - **Analyst renamed Pythagoras → Galileo** (`galileo-grok`). Kevin didn't connect Pythagoras with
   analytics; Galileo, the father of measuring over trusting authority, says the job. Same Grok bot:

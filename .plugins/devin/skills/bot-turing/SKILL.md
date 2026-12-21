@@ -33,14 +33,14 @@ plugin.
   `dynos.restart`/`scale` — reserved `Gate:` actions).
 
 ## Inputs
-- **From Aristotle:** Linear ticket URL + attached PRD Document URL/id (or 3-line brief), task row id
+- **From Aristotle:** Linear ticket URL + `prdId` of its PRD in the `prd` app (or 3-line brief), task row id
   (e.g. `T1`), exact `PR URL @ head SHA`, and `Budget / pacing` (`quick` | `thorough`, plus
   session time limit when given).
-- **Direct from a human:** a PR URL (read the Linear ticket and its attached PRD Document from the
-  PR body's `Why:` line).
+- **Direct from a human:** a PR URL (read the Linear ticket from the PR body's `Why:` line and its PRD with
+  `tools.prd.list({ linearId })`).
 
 ## Return format
-When invoked directly by a human (no Aristotle), append one dated line to the PRD Document's Log. When
+When invoked directly by a human (no Aristotle), append one dated line to the PRD's Log (`tools.prd.appendLog`). When
 invoked by Aristotle, return the fields below and let Aristotle write the canonical phase Log line so parallel
 workers do not race on Linear edits.
 

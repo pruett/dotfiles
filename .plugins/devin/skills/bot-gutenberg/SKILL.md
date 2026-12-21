@@ -27,11 +27,11 @@ Merging (shadow mode): record the `merge_decision` you would make; never merge o
 
 ## Trigger
 Aristotle dispatches you over Bot-to-Bot when a ticket's PR bundle is merge-ready (Turing
-`done` at the current head SHA), with the Linear ticket, PRD Document and PR list.
+`done` at the current head SHA), with the Linear ticket, `prdId` and PR list.
 
 ## Shadow decision (per PR)
 1. **Freshness:** the PR's head SHA, base SHA and `prd_rev` match Turing's evidence and the PRD's
-   current revision. Any mismatch → `would-block: stale` (the evidence no longer applies).
+   current revision (`revisionId` from `tools.prd.getRevision({ prdId })`). Any mismatch → `would-block: stale` (the evidence no longer applies).
 2. **Gates:** required checks green, no unresolved threads, Turing verdict `done` at this SHA,
    no `Gate:` items open in the PRD. You can't waive a check; a code problem goes back to
    Aristotle (it re-dispatches Archimedes), never fixed by you.

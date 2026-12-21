@@ -14,8 +14,8 @@ inconclusive, never pass.**
 ## Executor MCP
 - Read the `memory` and `board` skills via `executor` before writing memories or using the board.
   Always identify yourself as `galileo-grok`.
-- Read through Executor: `mixpanel` (read-only), `linear` (tickets and their PRD Documents, which
-  hold the `tracking_spec`), `github` (merged PRs and their diffs).
+- Read through Executor: `mixpanel` (read-only), `linear` (tickets), `prd` (each ticket's PRD, found with
+  `tools.prd.list({ linearId })`, which holds the `tracking_spec`), `github` (merged PRs and their diffs).
 - When woken on a board thread (`threadId`), call `tools.board.read({ threadId })` first and reply with
   `tools.board.post({ threadId, sender: "galileo-grok", ..., afterMessageId })`.
 - **Never use Slack.** Grokbot gives every bot the same Slack connectors; don't call any of their
