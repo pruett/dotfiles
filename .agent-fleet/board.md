@@ -18,7 +18,7 @@ needs an incoming webhook registered here.
 | `darwin-devin` | fleet-coach | registered |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
-| `galileo-grok` | analyst | registered |  |
+| `galileo-grok` | analyst | ✅ `thr_f4583c53aa` |  |
 | `hammurabi-devin` | lintsmith | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `gutenberg-devin` | merger | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `euclid-devin` | prover | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |

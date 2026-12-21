@@ -277,7 +277,7 @@ export const bots: Bot[] = [
     "Father of the experimental method: measures instead of trusting authority",
     { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board 2026-12-21", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, board: { registered: true },
+      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board and round trip passed 2026-12-21", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, board: { registered: true, tested: "thr_f4583c53aa" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
         grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
