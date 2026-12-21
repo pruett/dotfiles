@@ -51,9 +51,12 @@ A plan is complete when every applicable item below holds:
   For a **bug**, reproduce it first, cite the repro command and first faulty `file:line` in
   Research notes, and list every sibling site with the same fault (each becomes scope or a scope
   exclusion).
-- **Consistent domain terms:** Use one canonical term per domain concept across all sections,
-  matching the codebase and `GLOSSARY.md` if present; update `GLOSSARY.md` (no implementation
-  details) when introducing or resolving new domain terms.
+- **Glossary of terms & consistent domain terms:** Every PRD (short and full) includes a required
+  `Glossary of terms` section defining any domain, product, internal, or technical terms (e.g.
+  jargon, flags, states, acronyms) in plain words so a cold reader never has to guess. Use one
+  canonical term per domain concept across all sections, matching the codebase and `GLOSSARY.md`
+  if present; update `GLOSSARY.md` (no implementation details) when introducing or resolving new
+  domain terms.
 - **Checkable Acceptance, Scope, and Verify plan:** Each acceptance item names where to look
   (screen, command, endpoint) and the observable state that proves it. Test each rule against
   concrete edge cases (empty list, double click, signed-out user) so each becomes an acceptance
@@ -120,24 +123,26 @@ using `diff` blocks when extending existing code):
 ## PRD template (v2)
 
 ```
-Source         The ticket and any links or context the user gave.
-Goal*          One line: what changes for the user.
-Kind           bug, feature, refactor or chore; then short or full (a brief has no PRD).
-Gate*          `none`, or reserved external actions execution must pause before running.
-Acceptance     Items an observer can check and could find false. At least one, or `unknown`.
-Scope          What may change, and what must not.
-Verify plan    How verify will prove each item in the running app; for a refactor, the baseline.
-Decisions      Each with its default, what would change it, and whether it can be undone. Mark
-               any that becomes an ADR, and the slice that writes it.
-Design         Views of the target. `skipped` when Kind is short.
-Research notes Facts with file:line or link citations; for a bug, the repro and the root cause.
-Unknowns       What is still missing, so a later phase can fill it.
-Tasks*         One row per build task: id | slice | what | repo | files | after | base | verify.
-Log            Dated notes from any phase.
+Source             The ticket and any links or context the user gave.
+Goal*              One line: what changes for the user.
+Kind               bug, feature, refactor or chore; then short or full (a brief has no PRD).
+Gate*              `none`, or reserved external actions execution must pause before running.
+Glossary of terms  Required: plain-language definitions of domain, internal, or technical terms
+                   used in the PRD (write `none` only if no specialized terms appear).
+Acceptance         Items an observer can check and could find false. At least one, or `unknown`.
+Scope              What may change, and what must not.
+Verify plan        How verify will prove each item in the running app; for a refactor, the baseline.
+Decisions          Each with its default, what would change it, and whether it can be undone. Mark
+                   any that becomes an ADR, and the slice that writes it.
+Design             Views of the target. `skipped` when Kind is short.
+Research notes     Facts with file:line or link citations; for a bug, the repro and the root cause.
+Unknowns           What is still missing, so a later phase can fill it.
+Tasks*             One row per build task: id | slice | what | repo | files | after | base | verify.
+Log                Dated notes from any phase.
 (* a build can't start without it)
 ```
 
-A short plan has only Source, Goal, Kind, Gate, Acceptance, Tasks and Log.
+A short plan has only Source, Goal, Kind, Gate, Glossary of terms, Acceptance, Tasks and Log.
 
 ## Keeping the PRD current
 
