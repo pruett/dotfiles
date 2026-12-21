@@ -29,11 +29,11 @@ dot skills add https://github.com/herdrdev/herdr --skill herdr
 Codex skips symlinked `SKILL.md` files, which is why `dot` links
 `~/.agents/skills` as one directory symlink rather than file by file.
 
-Hand-written skills (not in the lockfile) live here too, e.g. `pr`,
-`worktrees`, and `rex`. A skill that ships a CLI keeps it inside the skill, so
+Hand-written skills (not in the lockfile) live here too, e.g. `pr`
+and `rex`. A skill that ships a CLI keeps it inside the skill, so
 copying the skill folder carries everything: the code in `scripts/`, its
 default config beside it, and a relative symlink in `home/.local/bin` pointing
-at the script so Stow puts it on `PATH` (`worktrees` is the example). After
+at the script so Stow puts it on `PATH`. After
 adding one, run `dot link` for the CLI and the Claude Code links.
 
 Retired and third-party skills kept purely as source material live outside

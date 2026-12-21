@@ -27,7 +27,7 @@ review in those sessions.
 <!-- if:local -->
 - **PRD & Log home:** `~/.sdlc/prd/<slug>/prd.md`.
 - **Unit of work:** each row's **GitHub PR** (`PR URL @ head SHA`) and its isolated git
-  worktree (`wt`).
+  worktree.
 <!-- endif -->
 <!-- if:devin -->
 - **PRD & Log home:** the **`prd` Executor app**, by `prdId` (text changes are new revisions via
@@ -81,8 +81,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    merged, when the later row cuts from its changes).
    Dispatch ready rows in parallel:
 <!-- if:local -->
-   - **Build:** spawn an isolated subagent in its own git worktree (`wt` or harness worktree
-     mode) running `/sdlc-build <slug> <id>`. Wait for its PR URL and head SHA.
+   - **Build:** spawn an isolated subagent in its own git worktree (harness worktree mode or
+     `git worktree add`) running `/sdlc-build <slug> <id>`. Wait for its PR URL and head SHA.
    - **Verify (when gated on):** once a PR opens or updates, spawn a **fresh** subagent in an
      isolated worktree running `/sdlc-verify <slug> <id>` at that head SHA (single post-build
      gate: runtime proof + CI/bot triage + requirement/test coverage). Only add `/sdlc-review`

@@ -38,7 +38,7 @@ Phases: plan, build (you are here), verify, review, learn.
 
 <!-- if:local -->
 Work in the row's repo on a branch cut from the row's base, never on the default branch. Use a
-git worktree (`wt`) when the checkout has other work in it.
+git worktree when the checkout has other work in it.
 <!-- endif -->
 <!-- if:devin -->
 Work in the row's repo on a dedicated branch cut from the row's `base`, never on the default

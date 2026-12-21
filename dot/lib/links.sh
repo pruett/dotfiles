@@ -25,7 +25,6 @@ ignored_paths=(
 # repo. Neither the file nor its seed is linked.
 machine_files=(
   .codex/config.toml
-  .config/wt/config
   .gemini/antigravity-cli/settings.json
 )
 for path in "${machine_files[@]}"; do

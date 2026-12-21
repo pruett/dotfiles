@@ -20,7 +20,7 @@ Phases: plan, build, verify (you are here), review (optional adversarial review 
   rows are the items.
 - The task: the row of the PRD's Tasks with the id the user names.
 - The PR: the one the PRD's Log names for this task, or the one the user gives. Check out its
-  exact head SHA in a worktree (`wt`) when the checkout has other work in it.
+  exact head SHA in a worktree when the checkout has other work in it.
 
 Another agent wrote this change; you read, run, and comment, and leave the PR branch as it is.
 

@@ -23,7 +23,7 @@ Phases: plan, build (you are here), verify, review, learn.
   for this task), see Returned work.
 
 Work in the row's repo on a branch cut from the row's base, never on the default branch. Use a
-git worktree (`wt`) when the checkout has other work in it.
+git worktree when the checkout has other work in it.
 
 When Figma is a design source, follow [Figma access](figma-access.md) before implementing
 design-dependent work.

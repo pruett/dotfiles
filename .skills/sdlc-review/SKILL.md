@@ -25,7 +25,7 @@ read [`closing.md`](closing.md) beside this file and follow it in place of the r
   the PR body's `Why` names the slug and task.
 - The task: the row of the PRD's Tasks with the id the user names.
 - The PR: the one the PRD's Log names for this task, or the one the user gives. Check out its
-  head SHA in a worktree (`wt`) when the checkout has other work in it.
+  head SHA in a worktree when the checkout has other work in it.
 - Verify's proof: `~/.sdlc/prd/<slug>/proof/<task id>.md`, or the PR comment headed
   `Verify's proof @ <full head SHA>`. With neither, every requirement reads `no evidence`.
 <!-- endif -->

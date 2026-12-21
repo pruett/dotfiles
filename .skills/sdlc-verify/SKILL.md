@@ -22,7 +22,7 @@ Phases: plan, build, verify (you are here), review (optional adversarial review 
   rows are the items.
 - The task: the row of the PRD's Tasks with the id the user names.
 - The PR: the one the PRD's Log names for this task, or the one the user gives. Check out its
-  exact head SHA in a worktree (`wt`) when the checkout has other work in it.
+  exact head SHA in a worktree when the checkout has other work in it.
 <!-- endif -->
 <!-- if:devin -->
 - The PRD: in the **`prd` Executor app** (passed by Aristotle or K2 as ticket URL + `prdId`, or
