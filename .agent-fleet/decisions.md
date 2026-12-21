@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-21
+- **Whole fleet live now; phase gates become scorecards.** Kevin's call: run all 12 bots at once and
+  learn from where the system shines or breaks, instead of waiting out the V1 and V2 exit gates.
+  The gate numbers (tickets, 👍 rate, bots-per-day, shadow-merge streak) stay as measures Darwin
+  tracks in its daily scan and Friday retro, and every failure goes back into the manuals through
+  `tools.fleet.proposeChange`. Merge rights are the one thing not loosened by this.
 - **Legacy bots retired; Relay and Agent Fleet apps deleted.** K2, Builder and Verifier go (manuals
   `bot-k2`, `bot-builder`, `bot-verifier` removed; the `sdlc-*` skills name only Aristotle). Board
   already carried every bot-to-bot message and webhook account, and Fleet every Agent Fleet tool, so

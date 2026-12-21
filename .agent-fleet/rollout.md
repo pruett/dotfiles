@@ -63,6 +63,10 @@ either tech lead ("Federer or K2").
 
 ## Phases (from the spec §5)
 
+> **2026-12-21: all phases live at once** (`decisions.md`). The exit gates below are no longer
+> gates; they are the scorecard Darwin reports on. Merge autonomy still follows Gutenberg's
+> kill switch.
+
 ### V1: core (5 bots), live
 chief-of-staff (text Dawn Brief, reads Mixpanel itself), shaper (draft-only), tech-lead, builder,
 verifier. Kevin merges.
