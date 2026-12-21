@@ -7,8 +7,8 @@ user's yes, and close the loop.
 
 ## Inputs
 
-- The PRD: the **Linear Document** attached to the Linear ticket (plus the Linear ticket URL).
-- The PRs: one per row of the PRD's Tasks, named in the PRD Document's Log.
+- The PRD: in the **`prd` Executor app** (`prdId`, or `tools.prd.list({ linearId })`; plus the Linear ticket URL).
+- The PRs: one per row of the PRD's Tasks, named in the PRD's Log (`tools.prd.listLog({ prdId })`).
 
 ## Goal and completion criteria
 
@@ -36,8 +36,8 @@ not yours to fix — report what you found instead. Follow the causal order belo
    run for that SHA; escalate any failure with its output.
 4. **Close the loop:**
    Write the closing report from command output (each PR's merge SHA and `mergedAt`, plus each
-   PR's `Not live until` line from its body), append it dated to the PRD Document's Log via
-   `update_document`, post a short closing comment with PR links on the Linear ticket, and close
+   PR's `Not live until` line from its body), append it to the PRD's Log with
+   `tools.prd.appendLog`, post a short closing comment with PR links on the Linear ticket, and close
    the ticket.
 
 ## Finishing

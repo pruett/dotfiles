@@ -18,7 +18,7 @@ You may call `tools.memory.search` (`scope: "repo"`) and read-only inspection to
 
 ## Inputs
 From {{tech-lead.name}} over Bot-to-Bot when a PRD is tagged `invariant` or names a high-risk state
-machine: the Linear ticket and PRD Document (its State Model section), the repo and the code
+machine: the Linear ticket and its PRD in the `prd` app (`prdId`; its State Model section), the repo and the code
 paths, and Kevin's "what must never happen" list. Or from Kevin directly, as a tutor.
 
 ## Workflow

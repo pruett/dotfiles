@@ -53,8 +53,8 @@ When `gateWarning: true`, note the reserved external action (`deploy`, `secrets`
 `delete-remote`, `prod-write`) on the PRD's `Gate:` line so execution pauses right before
 actually running that action.
 
-Record the Jev route, key probabilities, and any override reason as the first Log line in the
-ticket's attached PRD Document (or as a brief Linear comment for `quick-fix` with no PRD) so
+Record the Jev route, key probabilities, and any override reason as the first Log line of the
+ticket's PRD (`tools.prd.appendLog`; or as a brief Linear comment for `quick-fix` with no PRD) so
 later sessions and `/sdlc-learn` can audit routing accuracy.
 
 ## Tuning the classifier

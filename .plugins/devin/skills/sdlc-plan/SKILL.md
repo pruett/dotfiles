@@ -17,13 +17,14 @@ Phases: plan (you are here), build, verify, review, learn.
 
 - The request: the user's message or linked ticket, word for word.
 - The slug: a short kebab-case name for this work. Use the one given, or choose one.
-- The PRD's home: a **Linear Document attached to the Linear ticket** (`create_document` /
-  `documentCreate` with `issueId`, updated in place via `update_document` / `documentUpdate`).
-  Never overwrite the ticket's original description. If the connected Linear tool cannot bind a
-  document directly to `issueId`, create the Linear Document and link its URL onto the issue with
-  `attachmentCreate` (or fall back to one dedicated PRD comment updated in place). Pass both the
-  Linear ticket URL and the PRD Document URL/ID to every downstream session. When a PRD Document
-  already exists on the ticket, update it in place: see Keeping the PRD current.
+- The PRD's home: the **`prd` Executor app** (read the `prd` skill via `executor` first). It is
+  the only copy: never keep the PRD in a Linear Document or the ticket description. Create it
+  once with `tools.prd.create({ source: { kind: "native", markdown }, linearId, originThreadId, actor })`,
+  then link its page (`https://prd.pruett-work.executor.website/<prdId>`) onto the Linear ticket
+  once with `attachmentCreate`. The page always shows the latest revision, so the link never
+  needs updating. Pass both the Linear ticket URL and the `prdId` to every downstream session.
+  When `tools.prd.list({ linearId })` already returns a PRD for the ticket, revise that one: see
+  Keeping the PRD current.
 
 ## Goal and completion criteria
 
@@ -85,9 +86,10 @@ A plan is complete when every applicable item below holds:
   Design); rows running in parallel touch disjoint `files`; each row names its acceptance items,
   `after` dependencies, `base` branch, and `verify` command.
 - **Saved:**
-  Save the PRD from the template below as a **Linear Document attached to the Linear ticket**
-  (`create_document` with `issueId`, or `update_document` if one exists — never overwrite the
-  ticket description), using `unknown` where a section cannot be filled yet.
+  Save the PRD from the template below with `tools.prd.create` (or, when the ticket already has
+  a PRD, `tools.prd.revise` — never create a second PRD for one ticket), using `unknown` where a
+  section cannot be filled yet. Leave the template's `Log` section out of the Markdown: Log
+  lines go through `tools.prd.appendLog({ prdId, line, actor, idemKey })`.
 
 ## Gates
 
@@ -144,11 +146,17 @@ change or new facts surface, and escalations return here when a larger reshape i
 the PRD in place and add a dated Log line saying what changed and why: a settled decision, a
 filled Unknown, a revised acceptance item, or a new/updated Tasks row.
 
+"In place" means a new revision of the same PRD: read the head with
+`tools.prd.getRevision({ prdId })`, edit the Markdown, and save it with
+`tools.prd.revise({ expected: { prdId, revisionId }, markdown, actor })`. A stale-write error
+means someone saved first: read the head again and reapply your edit. Add the Log line with
+`tools.prd.appendLog`; it does not create a revision.
+
 ## Finishing
 
-Publish the PRD as an attached Linear Document on the ticket (leaving the ticket description
+Publish the PRD in the `prd` app with its page linked on the ticket (leaving the ticket description
 untouched) and move straight forward without blocking on human approval (if the user replies with
-adjustments mid-flight, update the PRD Document in place via `update_document`):
-- Post a brief status update (Linear ticket URL, PRD Document URL, Goal, Tasks table, defaults
+adjustments mid-flight, save a new revision with `tools.prd.revise`):
+- Post a brief status update (Linear ticket URL, PRD page URL and `prdId`, Goal, Tasks table, defaults
   taken) and proceed directly into `/sdlc-swarm` to dispatch build sessions (or `/sdlc-build` for
   a brief).

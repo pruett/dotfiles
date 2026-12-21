@@ -182,8 +182,8 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
    - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
      `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved).
-   - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read +
-     `update_document` on attached PRD Documents), build/test env.
+   - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read), the
+     `prd` Executor app (read, `revise`, `appendLog`), build/test env.
    - **Verifier:** target repos (read/comment/resolve threads; merge only on Kevin's explicit
      approval), Linear (read), staging/QA browser logins, read-only DB access.
    - **Merger:** target repos (read, checks, threads), Linear (read). No merge rights in shadow

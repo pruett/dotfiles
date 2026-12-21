@@ -13,12 +13,13 @@ Phases: plan, build, verify, review, learn (you are here).
 
 ## Inputs
 
-- The PRD(s): the attached **Linear Document** on a closed Linear ticket, or (for the tech-lead bot's (Aristotle's or K2's) weekly
-  portfolio sweep) the attached PRD Documents of all Linear tickets closed since the last sweep
-  date in `learnings/weekly-sweep.md`. Each PRD Document's Log lists every phase's PRs,
+- The PRD(s): a closed Linear ticket's PRD in the **`prd` Executor app**
+  (`tools.prd.list({ linearId })`), or (for the tech-lead bot's (Aristotle's or K2's) weekly
+  portfolio sweep) the PRDs of all Linear tickets closed since the last sweep date in
+  `learnings/weekly-sweep.md`. Each PRD's Log (`tools.prd.listLog({ prdId })`) lists every phase's PRs,
   send-backs, mid-build plan edits, settled questions, and closing report.
 - The misses: every send-back from Verifier, every escalated question, every failed build, every
-  user correction across the Linear ticket(s), PRD Document(s), linked PRs, and child sessions,
+  user correction across the Linear ticket(s), PRD(s) and their revisions, linked PRs, and child sessions,
   plus every logged item in `learnings/harness-issues.md` (missing env/secrets, broken MCP,
   stale/missing verify skills, flaky/slow CI, ambiguous skill instructions).
 - Earlier fixes: the `Learned` section of each touched repo's AGENTS.md, `tools.memory.search`
@@ -99,7 +100,7 @@ Take the steps in order. Each ends on a "done when".
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
      via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin` or `k2-devin`).
-   - Add one dated line per fix to the PRD Document's Log, update `learnings/weekly-sweep.md`,
+   - Add one dated line per fix to the PRD's Log (`tools.prd.appendLog`), update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.
    Done when every approved fix is a follow-up ticket or an open PR URL.

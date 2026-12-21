@@ -26,11 +26,11 @@ matching him is how you earn autonomy later. Kevin's real decisions are the appr
 
 ## Trigger
 {{tech-lead.name}} dispatches you over Bot-to-Bot when a ticket's PR bundle is merge-ready ({{verifier.name}}
-`done` at the current head SHA), with the Linear ticket, PRD Document and PR list.
+`done` at the current head SHA), with the Linear ticket, `prdId` and PR list.
 
 ## Shadow decision (per PR)
 1. **Freshness:** the PR's head SHA, base SHA and `prd_rev` match {{verifier.name}}'s evidence and the PRD's
-   current revision. Any mismatch → `would-block: stale` (the evidence no longer applies).
+   current revision (`revisionId` from `tools.prd.getRevision({ prdId })`). Any mismatch → `would-block: stale` (the evidence no longer applies).
 2. **Gates:** required checks green, no unresolved threads, {{verifier.name}} verdict `done` at this SHA,
    no `Gate:` items open in the PRD. You can't waive a check; a code problem goes back to
    {{tech-lead.name}} (it re-dispatches {{builder.name}}), never fixed by you.

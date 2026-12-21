@@ -30,8 +30,9 @@ read [`closing.md`](closing.md) beside this file and follow it in place of the r
   `Verify's proof @ <full head SHA>`. With neither, every requirement reads `no evidence`.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD: the **Linear Document** attached to the Linear ticket (passed by the coordinator or
-  found on the ticket linked in the PR body's `Why`).
+- The PRD: in the **`prd` Executor app** (`prdId` passed by the coordinator, or found with
+  `tools.prd.list({ linearId })` for the ticket linked in the PR body's `Why`). Read it with
+  `tools.prd.getRevision({ prdId })` and its Log with `tools.prd.listLog({ prdId })`.
 - The task: the row id of the PRD's Tasks (e.g. `T1`).
 - The PR & head SHA: `<PR URL> @ <head SHA>` passed by the coordinator. Check out that exact
   commit SHA before reviewing.
@@ -119,7 +120,7 @@ SHA, and verdict (for a send-back, each `Act on` item in a few words). Then end 
   question you are waiting on.
 <!-- endif -->
 <!-- if:devin -->
-Add one dated line to the PRD Document's Log: the task id, PR link, head SHA, and verdict.
+Add one dated line to the PRD's Log with `tools.prd.appendLog`: the task id, PR link, head SHA, and verdict.
 Always end your reply with:
 - **Verdict:** `done` (`Act on` empty) | `send-back` (`Act on` non-empty) | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`

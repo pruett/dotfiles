@@ -30,8 +30,8 @@ review in those sessions.
   worktree (`wt`).
 <!-- endif -->
 <!-- if:devin -->
-- **PRD & Log home:** the **Linear Document attached to the Linear ticket** (updated in place via
-  `update_document`; never overwrite the ticket description).
+- **PRD & Log home:** the **`prd` Executor app**, by `prdId` (text changes are new revisions via
+  `tools.prd.revise`; Log lines go through `tools.prd.appendLog`; never overwrite the ticket description).
 - **Unit of work:** each row's **GitHub PR**. Every phase for a row (`build`, `verify`, and
   send-backs) links through the same PR URL and exact `head SHA`.
 <!-- endif -->
@@ -101,8 +101,8 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    - **Send-backs:** on a Verifier `send-back`, re-dispatch **Builder** on the **same PR branch**
      with `PR URL @ head SHA` and the findings URL. After 2 failures or send-backs on the same
      row, pause that row, summarize what both attempts assumed, and escalate to the user.
-   - **Log:** after every completed dispatch, record one dated line in the PRD Document's Log via
-     `update_document` (avoiding duplicates):
+   - **Log:** after every completed dispatch, record one line in the PRD's Log with
+     `tools.prd.appendLog` (pass `idemKey: "<row>:<phase>:<short SHA>"` so a retry never duplicates it):
      `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
 <!-- endif -->
 3. **Keep independent rows moving on escalations:** Builders handle reversible technical changes
@@ -123,7 +123,7 @@ Pass these exact fields to every **Builder** or **Verifier** session:
 
 - **Bot & skill:** `Builder` (`/sdlc-build`) | `Verifier` (`/sdlc-verify`)
 - **Linear ticket:** `<Linear ticket URL>`
-- **PRD document:** `<Linear Document URL / id>` *(updated in place via `update_document`; omit for `quick-fix` brief)*
+- **PRD:** `<prdId>` *(in the `prd` app; revised with `tools.prd.revise`; omit for `quick-fix` brief)*
 - **Task row:** `<row id>` (e.g. `T1`)
 - **Repo & base:** `<repo>` from `<base>`
 - **Budget / pacing:** `quick` | `thorough` *(plus session time limit when known)*

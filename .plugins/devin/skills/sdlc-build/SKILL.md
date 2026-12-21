@@ -13,9 +13,9 @@ Phases: plan, build (you are here), verify, review, learn.
 
 ## Inputs
 
-- The PRD: the **Linear Document** attached to the Linear ticket (passed by Aristotle or K2 as ticket URL +
-  PRD Document URL/id). Update it in place via `update_document` when requirements change — never
-  overwrite the ticket description or create a duplicate document.
+- The PRD: in the **`prd` Executor app** (passed by Aristotle or K2 as ticket URL + `prdId`). Read
+  it with `tools.prd.getRevision({ prdId })`. When requirements change, save a new revision (see
+  Updating the PRD mid-build) — never overwrite the ticket description or create a second PRD.
 - The task: the row of the PRD's Tasks with the id passed (e.g. `T1`). With one row, that row.
 - With no PRD, the message is a brief and the whole task. Write its acceptance items first; the
   rest of this skill reads "the PRD" as that brief.
@@ -103,6 +103,11 @@ changing requirements appear:
   if they do, split or order with `after`.
 - Append a dated line to the PRD's `Log` stating what changed and why, and note the plan change
   under `Unsure` in the PR body so verify and review judge against the updated PRD.
+- Save the edit as a new revision: read the head with `tools.prd.getRevision({ prdId })`, change
+  the Markdown, and call `tools.prd.revise({ expected: { prdId, revisionId }, markdown, actor })`.
+  A stale-write error means another worker saved first: read the head again and reapply your
+  edit. The Log line goes through `tools.prd.appendLog({ prdId, line, actor })`, not into the
+  Markdown. Report the new `revisionId` in your Summary.
 
 ## Returned work
 
@@ -152,8 +157,8 @@ Writing (PR body, commit messages, comments, final report):
 
 ## Finishing
 
-When run standalone (not dispatched by Aristotle or K2), add one dated line to the PRD Document's Log (skip
-for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Aristotle or K2, return these
+When run standalone (not dispatched by Aristotle or K2), add one dated line to the PRD's Log with
+`tools.prd.appendLog` (skip for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Aristotle or K2, return these
 fields so that bot records the canonical phase Log line without racing parallel workers:
 - **Verdict:** `done` | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`
