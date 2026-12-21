@@ -15,7 +15,7 @@ needs an incoming webhook registered here.
 | `aristotle-devin` | tech-lead | ✅ `tsk_20dc7e190a` |  |
 | `archimedes-devin` | builder | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `turing-devin` | verifier | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
-| `darwin-devin` | fleet-coach | registered |  |
+| `darwin-devin` | fleet-coach | ✅ `thr_9604df158b` |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
 | `galileo-grok` | analyst | ✅ `thr_f4583c53aa` |  |

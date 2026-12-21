@@ -243,7 +243,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: created, wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true },
+      status: "Live 2026-12-21; Board round trip passed", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_9604df158b" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
@@ -255,7 +255,7 @@ export const bots: Bot[] = [
     "Tried thousands of filaments before one worked",
     { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
     {
-      status: created, usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
+      status: "Live 2026-12-21; readiness check passed (`thr_0d0637ce3b`)", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
         "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
@@ -289,7 +289,7 @@ export const bots: Bot[] = [
     "Wrote the first code of laws in stone",
     { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
+      status: "Live 2026-12-21; readiness check passed (`thr_0d0637ce3b`); Monday stale-sweep schedule not created yet", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
         "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
@@ -299,7 +299,7 @@ export const bots: Bot[] = [
     "The press that released work to the world",
     { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
+      status: "Live 2026-12-21 in shadow mode; readiness check passed (`thr_0d0637ce3b`)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
@@ -311,7 +311,7 @@ export const bots: Bot[] = [
     "Axioms and proofs",
     { figure: "Euclid", face: "Euclid: long gray beard, receding hair, calm focused eyes, faint smile", expression: "faint smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Italian_-_Euclid_-_Google_Art_Project.jpg", license: "Public domain", what: "Italian painting, Google Art Project" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
+      status: "Live 2026-12-21; readiness check passed (`thr_0d0637ce3b`); TLA+ and Lean not preinstalled", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.",
         "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
