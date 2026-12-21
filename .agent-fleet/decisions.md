@@ -86,6 +86,6 @@ Newest first. Each line: what was decided, and why.
   names he recognizes. Vetoed Lendl, Sinner, Ashe, Courier; Gilbert replaced by Năstase (never won
   a major).
 - **Chief of staff on Grokbot, tech lead on Devin; only the chief of staff may ping Kevin.** From
-  the 5-agent council (`council/`).
+  the 5-agent council (`council/`, deleted 2026-12-21; see git history).
 - **12 bots, 1 ledger, 2 human handles.** Kevin talks to the chief of staff (people, priorities,
   Slack, brief) and the tech lead (code, PRDs). Everything else reports up.

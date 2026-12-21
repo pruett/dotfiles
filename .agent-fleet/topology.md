@@ -1,6 +1,6 @@
 # Topology: who talks to whom
 
-Roles, not names (see `roster.md`). The full design rationale is `council/FINAL_FLEET_SPEC.md`.
+Roles, not names (see `roster.md`). Why it is shaped this way: `decisions.md`.
 
 ```text
                            Kevin

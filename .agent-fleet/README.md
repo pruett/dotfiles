@@ -29,7 +29,6 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 | [`decisions.md`](decisions.md) | Dated log of what was decided and why |
 | [`open-issues.md`](open-issues.md) | Known problems and their fixes |
 | [`HANDOFF.md`](HANDOFF.md) | Where the work stands and what to do next, for a new session |
-| [`council/`](council/FINAL_FLEET_SPEC.md) | The original 5-agent design council: brief, debate, and the full spec |
 
 ## Where the rest lives
 
