@@ -44,8 +44,8 @@ dot skills publish [--dry-run]  # open/update one-way sync PR to SuppleCo/ai-too
 
 `pruett/dotfiles` is the single source of truth — never edit `plugins/pruett/` directly in
 `SuppleCo/ai-tools`. Bots proposing manual, roster, or SDLC skill changes open PRs straight against
-`pruett/dotfiles` via `tools["agent-fleet"].proposeChange` (`.github/workflows/render-fleet-pr.yml`
-auto-renders generated files onto the PR branch).
+`pruett/dotfiles` via `tools["agent-fleet"].proposeChange`
+(`.github/workflows/generate-fleet-instructions.yml` auto-renders generated files onto the PR branch).
 
 Pushes to `pruett/dotfiles` `main` touching `.plugins/devin/**`, `.agent-fleet/**`, `.skills/**`,
 or `dot/lib/links.sh` run `.github/workflows/publish-devin-plugin.yml` automatically (requires the

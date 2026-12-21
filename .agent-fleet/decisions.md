@@ -22,7 +22,7 @@ Newest first. Each line: what was decided, and why.
   was dead weight (and broke on generated `bot-*` manuals and Grokbot manuals). Bots now call
   `readSource` + `proposeChange` (strictly scoped to `.agent-fleet/manuals/*.md`,
   `.agent-fleet/fleet.ts`, and `.skills/**` on `fleet/<actor>/...` branches); a PR workflow
-  (`render-fleet-pr.yml`) auto-renders generated files onto the branch. `SuppleCo/ai-tools`
+  (`generate-fleet-instructions.yml`) auto-renders generated files onto the branch. `SuppleCo/ai-tools`
   (`plugins/pruett`) stays as a simple one-way mirror (`dot skills publish`) for `.mcp.json`,
   plugin slash-skills, and local scripts.
 
