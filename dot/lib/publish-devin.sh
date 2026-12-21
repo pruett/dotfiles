@@ -237,4 +237,24 @@ BODY
       --title "$pr_title" --body "$pr_body")"
     info "Opened sync PR: $existing_pr"
   fi
+
+  enable_sync_pr_auto_merge "$devin_publish_repo" "${existing_pr##*/}"
+}
+
+# Squash-merge the sync PR once its required checks pass. GraphQL, not
+# 'gh pr merge --auto': that also queries fields a repo-scoped token cannot
+# read. If the checks already passed, GitHub refuses auto-merge, so merge now.
+enable_sync_pr_auto_merge() {
+  local repo="$1" number="$2" node_id
+  node_id="$(gh api "repos/$repo/pulls/$number" --jq .node_id)"
+  # shellcheck disable=SC2016 # $id is a GraphQL variable
+  if gh api graphql \
+      -f query='mutation($id: ID!) { enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) { clientMutationId } }' \
+      -f id="$node_id" >/dev/null 2>&1; then
+    info "Auto-merge (squash) enabled on $repo#$number"
+  elif gh api -X PUT "repos/$repo/pulls/$number/merge" -f merge_method=squash >/dev/null 2>&1; then
+    info "Merged $repo#$number"
+  else
+    warn "Could not enable auto-merge on $repo#$number; merge it by hand"
+  fi
 }
