@@ -61,7 +61,7 @@ Newest first. Each line: what was decided, and why.
   sessions. Files key bots by role id so a rename touches only `roster.md`, manuals, handles and
   display names. Dot-directory so `dot link` doesn't stow it.
 - **Re-evaluated the naming theme** (tennis names didn't read as professional enough).
-- **Avatars: one style for every bot on every platform** (`avatars/AVATARS.md`): a 16-bit pixel
+- **Avatars: one style for every bot on every platform** (`avatars/`, deleted 2026-12-21; the prompt and per-bot faces live in `fleet.ts`): a 16-bit pixel
   portrait from a reference photo, then `pixelate.py` (64×64 box downscale, 12 colors, Bayer 4×4,
   nearest-neighbor to 1024). Earlier styles (trading card, glossy cartoon) dropped.
 - **Chief of staff reads Slack through Grokbot's org Slack connector**, not Executor (Executor's

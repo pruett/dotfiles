@@ -22,7 +22,7 @@ Current assignments are in [`roster.md`](roster.md).
    Atlas and Hermes).
 7. **Same theme on every platform.** Grokbot and Devin bots are not split by theme.
 
-After choosing, add the bot to `roster.md`, its face and background to `avatars/AVATARS.md`, and a
+After choosing, add the bot to `roster.md`, its avatar (figure, face, reference) to `fleet.ts`, and a
 line to `decisions.md`.
 
 ## Why each name

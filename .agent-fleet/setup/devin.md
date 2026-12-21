@@ -92,9 +92,7 @@ Mandatory first step on every dispatch: call `tools.fleet.boot({ handle: "euclid
 
 ### Avatar prompts
 
-Attach a front-facing reference image to the image model, paste the prompt, then run
-`python3 ~/.dotfiles/.agent-fleet/avatars/pixelate.py generated.png <name>.png`. Style and rules:
-[`../avatars/AVATARS.md`](../avatars/AVATARS.md).
+Attach a front-facing reference image to the image model and paste the prompt.
 
 <!-- fleet:avatar-prompts-devin -->
 ### Aristotle avatar

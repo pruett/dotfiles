@@ -84,7 +84,7 @@ export const titles: Record<string, string> = {
   "hill-climber": "Optimizer", lintsmith: "Lintsmith", merger: "Merger", prover: "Prover",
 };
 
-/** The shared avatar prompt each bot runs on itself (avatars/AVATARS.md); {figure}, {reference}, {expression}, {face}. */
+/** The shared avatar prompt each bot runs on itself (rendered per bot into setup/*.md); {figure}, {reference}, {expression}, {face}. */
 export const avatarPrompt =
   "Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of {figure}. {reference} Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.\n\n{face}";
 

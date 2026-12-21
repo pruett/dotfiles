@@ -176,13 +176,6 @@ const sections: Record<string, () => string> = {
     "|---|---|---|",
     ...bots.map((b) => `| ${b.name} | ${b.role} | ${b.why} |`),
   ].join("\n"),
-  avatars: () => [
-    "| Bot | Role | Face | Reference image |",
-    "|---|---|---|---|",
-    ...bots.map((b) => `| ${b.name} | ${b.role} | ${b.avatar.face} | ${b.avatar.reference ? `[${b.avatar.reference.what}](${b.avatar.reference.image}) (${b.avatar.reference.license})` : ""} |`),
-  ].join("\n"),
-  "avatar-prompt": () => "```text\n" + avatarPrompt.replace("{reference}", "[REFERENCE]").replace("{figure}", "[NAME]")
-    .replace("{expression}", "[EXPRESSION]").replace("{face}", "[FACE]") + "\n```",
 };
 
 for (const p of ["grokbot", "devin"] as Platform[]) {
@@ -285,7 +278,7 @@ sections.ledger = () => [
 ].join("\n");
 
 // Markdown docs: replace each <!-- fleet:NAME --> … <!-- /fleet:NAME --> block.
-const docs = ["roster.md", "topology.md", "relay.md", "naming.md", "avatars/AVATARS.md", "setup/grokbot.md", "setup/devin.md"];
+const docs = ["roster.md", "topology.md", "relay.md", "naming.md", "setup/grokbot.md", "setup/devin.md"];
 for (const doc of docs) {
   const path = join(fleetDir, doc);
   let text = readFileSync(path, "utf8");

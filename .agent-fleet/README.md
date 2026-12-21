@@ -24,7 +24,6 @@ outside the markers is still hand-written, and refers to bots by **role id** (`c
 | [`relay.md`](relay.md) | Registered handles, how to register a bot, the round-trip test |
 | [`setup/grokbot.md`](setup/grokbot.md) | Grokbot instruction stubs, connectors, schedules, first-run check |
 | [`setup/devin.md`](setup/devin.md) | Devin instruction stubs, plugin, secrets, Bot-to-Bot, tech-lead bootstrap |
-| [`avatars/`](avatars/AVATARS.md) | The one avatar style, prompt, per-bot faces, and `pixelate.py` |
 | [`naming.md`](naming.md) | The **Shoulders of Giants** theme: rules for naming new bots, why each name, the bench |
 | [`decisions.md`](decisions.md) | Dated log of what was decided and why |
 | [`open-issues.md`](open-issues.md) | Known problems and their fixes |

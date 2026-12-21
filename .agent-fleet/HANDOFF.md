@@ -50,8 +50,7 @@ that has to be clicked in a UI.
    `tools.github.api.repos.getContent` (not `tools.github.mcp.get_file_contents`, which returns a
    handle without text inside Grokbot). See `open-issues.md`.
 3. **Update `setup/grokbot.md` and `setup/devin.md`** with the Giants stubs, and the avatar prompts
-   from `avatars/AVATARS.md` (each prompt is the shared prompt with the bot's row filled in; Kevin
-   attaches a reference image and runs `avatars/pixelate.py` on the result).
+   (rendered from `fleet.ts`; Kevin attaches a reference image to each).
 4. **Commit and push `~/.dotfiles`**, then run `dot skills publish` (opens a PR on
    `SuppleCo/ai-tools`). **Ask Kevin before merging that PR.**
 5. **Guide Kevin through creating the bots**, one platform at a time, giving him exact text to
