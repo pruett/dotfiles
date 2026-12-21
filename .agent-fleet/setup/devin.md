@@ -189,8 +189,8 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
    - **Fleet coach:** GitHub read on the target repos and `SuppleCo/ai-tools` (write/PR for
      `evals/`; fleet/skill upgrade PRs go to `pruett/dotfiles` via
      `tools.fleet.proposeChange`), Linear (read).
-4. **Relay webhook and schedules** (generated from `wakeable` and `schedules` in `fleet.ts`): add an
-   incoming webhook trigger on each bot marked yes and register it in Executor **Relay →
+4. **Board webhook and schedules** (generated from `wakeable` and `schedules` in `fleet.ts`): add an
+   incoming webhook trigger on each bot marked yes and register it in Executor **Board →
    Accounts** under that handle; set up the schedules as Devin Automations.
 
 <!-- fleet:setup-devin -->
@@ -223,10 +223,10 @@ Initialize your Memory Drive with the following structure, keeping MEMORY.md und
 5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
 6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
-Federer was retired on 2026-12-18. K2 (k2-devin, with Builder and Verifier) keeps running until the Giants workflow is proven: never touch its tickets, PRs or Memory Drive. Take only tickets Kevin hands you directly or that come over relay.
+You are the only tech lead: Federer and K2 are retired. Take tickets Kevin hands you directly or that come over Board.
 
 Then confirm you can see:
-- the executor MCP server (run tools.relay.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
+- the executor MCP server (run tools.board.listAccounts({}) and tools.memory.search({ query: "kevin", limit: 3 }))
 - TYPESAFE_API_KEY (run sdlc-triage's scripts/classify.mjs --dry-run --title "test")
 - Linear and GitHub access
 - Bot-to-Bot messaging to Archimedes, Turing, Edison, Hammurabi, Gutenberg and Euclid
@@ -244,7 +244,7 @@ Load your manual from the pruett plugin, then confirm in a short checklist: (1) 
 
 The side-by-side plan is in [`../rollout.md`](../rollout.md).
 
-## Status (2026-12-18)
+## Status (2026-12-21)
 
-Federer, Alcaraz and Djokovic deleted; K2, Builder and Verifier keep running until the Giants workflow is proven. All 8 Giants Devin bots
-created; 7 on plugin `pruett` v0.6.0 (Turing re-installing). Aristotle's Relay round trip passed.
+Every tennis and legacy Devin bot is retired (K2, Builder and Verifier on 2026-12-21). All 8 Giants Devin bots
+created; 7 on plugin `pruett` v0.6.0 (Turing re-installing). Aristotle's round trip passed.

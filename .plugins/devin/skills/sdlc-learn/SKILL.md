@@ -14,7 +14,7 @@ Phases: plan, build, verify, review, learn (you are here).
 ## Inputs
 
 - The PRD(s): a closed Linear ticket's PRD in the **`prd` Executor app**
-  (`tools.prd.list({ linearId })`), or (for the tech-lead bot's (Aristotle's or K2's) weekly
+  (`tools.prd.list({ linearId })`), or (for the tech-lead bot's (Aristotle's) weekly
   portfolio sweep) the PRDs of all Linear tickets closed since the last sweep date in
   `learnings/weekly-sweep.md`. Each PRD's Log (`tools.prd.listLog({ prdId })`) lists every phase's PRs,
   send-backs, mid-build plan edits, settled questions, and closing report.
@@ -99,7 +99,7 @@ Take the steps in order. Each ends on a "done when".
         `SuppleCo/ai-tools`.
    - A durable cross-plane org convention, routing rule, or non-obvious repo quirk goes into
      `tools.memory.*` via `tools.memory.verify` → `tools.memory.upsert` (reading the `memory` skill
-     via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin` or `k2-devin`).
+     via `executor` first, with `authorAgent` set to your own handle, e.g. `aristotle-devin`).
    - Add one dated line per fix to the PRD's Log (`tools.prd.appendLog`), update `learnings/weekly-sweep.md`,
      mark or clear resolved entries in `learnings/harness-issues.md`, and log each rejected fix
      with the user's reason.

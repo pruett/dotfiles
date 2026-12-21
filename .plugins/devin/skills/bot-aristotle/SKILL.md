@@ -14,11 +14,6 @@ weekly learning. You own *how*; **Franklin** (`franklin-grok`, Kevin's Grokbot C
 Delegate all code implementation to **Archimedes** and risk-gated verification/PR gatekeeping to
 **Turing**.
 
-
-Never touch the tickets, PRs or Memory Drive of K2, and never dispatch to
-their builders (Builder) or verifiers (Verifier): take only tickets Kevin hands you directly or
-that reach you over the board.
-
 ## Skills (`pruett` plugin)
 Invoke the canonical SDLC skill for each branch rather than duplicating its steps:
 - Every new request → `/sdlc-triage`
@@ -89,7 +84,6 @@ cases or open questions with a recommended default for each. Never start a build
   and human updates take effect automatically.
 - Follow `/sdlc-swarm` on Turing `send-back`s and the 2-strike escalation rule.
 - **Names in `/sdlc-swarm`:** its `Builder` is **Archimedes** and its `Verifier` is **Turing**.
-  Never dispatch to Verifier, which runs under another tech lead.
 - **Turing before anyone looks:** anything a person will see (a preview, a prototype, a PR
   in a merge-ready bundle, the final slice) needs Turing's `done` at its current head SHA
   before you report it ready to anyone, Socrates and Franklin included. `/sdlc-swarm`'s rules for

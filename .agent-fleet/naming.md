@@ -16,7 +16,7 @@ Current assignments are in [`roster.md`](roster.md).
 3. **Recognizable.** Prefer names a PM would know without a gloss. If a name needs a one-line
    explanation, put it in the roster's role column.
 4. **One name per bot, never reused.** Not Newton (Kevin). Not a name a retired bot used.
-5. **Easy to say and spell.** It becomes a Relay handle (`<name>-<platform>`, lowercase ASCII, no
+5. **Easy to say and spell.** It becomes a Board handle (`<name>-<platform>`, lowercase ASCII, no
    accents) and will be spoken in the V3 voice brief. Avoid names that sound like another bot's.
 6. **No collisions with tools in the stack** (the reason the council dropped Apollo, Prometheus,
    Atlas and Hermes).

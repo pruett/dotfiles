@@ -9,14 +9,14 @@ Roles, not names (see `roster.md`). Why it is shaped this way: `decisions.md`.
                ┌────────── chief-of-staff (Grokbot) ──────────┐
                │   the ONLY bot allowed to message Kevin      │
                └───┬───────────────┬───────────────┬──────────┘
-          relay    │       relay   │       relay   │
+          board    │       board   │       board   │
                    ▼               ▼               ▼
              shaper (Grok)    scribe (Grok)   analyst (Grok)
-                   │ relay: code probes before asking PMs
+                   │ board: code probes before asking PMs
                    ▼
-   ═══════════ Executor + Relay (the bridge) ═══════════
+   ═══════════ Executor + Board (the bridge) ═══════════
                    ▼
-               tech-lead (Devin) ── "needs Kevin" ──► chief-of-staff (relay)
+               tech-lead (Devin) ── "needs Kevin" ──► chief-of-staff (board)
                │        ▲     │        ▲
    Bot-to-Bot  ▼ result │     ▼ result │   (one-way: only tech-lead assigns)
              builder ───┘   verifier ──┘
@@ -55,8 +55,8 @@ Generated from `channels` in `fleet.ts`; the interactive map is [`fleet.html`](f
 
 ## Ledger kinds
 Each kind's writer and reader, from `ledgerKinds` in `fleet.ts`. `dot agent-fleet render` fails
-when a named bot's manual never mentions its kind, or when the list drifts from Relay's
-`LEDGER_KINDS`.
+when a named bot's manual never mentions its kind, or when the list drifts from Board's
+`MESSAGE_KINDS`.
 
 <!-- fleet:ledger -->
 | Kind | Written by | Read by | Records |

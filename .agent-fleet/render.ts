@@ -160,15 +160,15 @@ const sections: Record<string, () => string> = {
     ...legacy.map((l) =>
       `| ${l.name} (${platformLabel[l.platform]}) | \`${l.replacedBy}\` | ${l.handle ? `\`${l.handle}\`` : "—"} | ${l.manual ? `\`.plugins/${l.platform}/skills/${l.manual}\`` : "none in repo"} | ${l.status} |`),
   ].join("\n"),
-  "relay-handles": () => [
+  "board-handles": () => [
     "| Handle | Role | Registered / tested | Notes |",
     "|---|---|---|---|",
     ...bots.filter((b) => b.manual).flatMap((b) => [
-      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.relay)} | ${b.workerOnly ? "Nothing dispatches to it over Board; only Bot-to-Bot" : ""} |`,
-      ...(b.liveAs ? [`| \`${b.liveAs.handle}\` | ${b.role} (${b.liveAs.name}, until ${b.name} is proven) | ${yesNo(b.liveAs.relay)} | |`] : []),
+      `| \`${handle(b)}\` | ${b.role} | ${yesNo(b.board)} | ${b.workerOnly ? "Nothing dispatches to it over Board; only Bot-to-Bot" : ""} |`,
+      ...(b.liveAs ? [`| \`${b.liveAs.handle}\` | ${b.role} (${b.liveAs.name}, until ${b.name} is proven) | ${yesNo(b.liveAs.board)} | |`] : []),
     ]),
-    ...legacy.filter((l) => l.relay?.registered).map((l) =>
-      `| \`${l.handle}\` | legacy ${l.replacedBy} (${l.name}) | ${yesNo(l.relay!)} | |`),
+    ...legacy.filter((l) => l.board?.registered).map((l) =>
+      `| \`${l.handle}\` | legacy ${l.replacedBy} (${l.name}) | ${yesNo(l.board!)} | |`),
     ...harnesses.map((h) => `| \`${h}\` | local harness | no webhook | Dispatches and takes over tasks |`),
   ].join("\n"),
   why: () => [
@@ -216,7 +216,7 @@ function avatar(b: Bot) {
 
 // ---------------------------------------------------------------- channels
 
-const viaLabel: Record<Via, string> = { slack: "Slack", relay: "Board", "bot-to-bot": "Devin Bot-to-Bot", ledger: "Board Log", none: "none" };
+const viaLabel: Record<Via, string> = { slack: "Slack", board: "Board", "bot-to-bot": "Devin Bot-to-Bot", ledger: "Board Log", none: "none" };
 const specialEnds = ["kevin", "harnesses", "ledger", "all"];
 
 // Every endpoint is a role id or a special one, and Bot-to-Bot channels say exactly what `usedBy` says.
@@ -278,7 +278,7 @@ sections.ledger = () => [
 ].join("\n");
 
 // Markdown docs: replace each <!-- fleet:NAME --> … <!-- /fleet:NAME --> block.
-const docs = ["roster.md", "topology.md", "relay.md", "naming.md", "setup/grokbot.md", "setup/devin.md"];
+const docs = ["roster.md", "topology.md", "board.md", "naming.md", "setup/grokbot.md", "setup/devin.md"];
 for (const doc of docs) {
   const path = join(fleetDir, doc);
   let text = readFileSync(path, "utf8");
@@ -294,7 +294,7 @@ for (const doc of docs) {
 
 /** Roles named as an endpoint of a channel of this kind. */
 const inChannels = (via: Via) => new Set(channels.filter((c) => c.via === via).flatMap((c) => [...c.from, ...c.to]));
-const onRelay = inChannels("relay");
+const onBoard = inChannels("board");
 
 function fleetData() {
   return {
@@ -310,7 +310,7 @@ function fleetData() {
         status: b.status, summary: b.summary, why: b.why,
         schedules: b.schedules ?? ["Dispatch only"],
         wakeable: !!b.wakeable, workerOnly: !!b.workerOnly, merge: b.merge ?? "never",
-        relay: { ...b.relay, uses: onRelay.has(b.role) },
+        board: { ...b.board, uses: onBoard.has(b.role) },
         memory: !!b.stub?.includes("`memory`"),
         // The stub's standing lines (not the intro or the loader), then the merge rule.
         rules: b.stub ? [...b.stub.split("\n").slice(1).filter((l) => !l.startsWith(LOADER)), mergeRule(b)].map((l) => expand(l, b)) : [],

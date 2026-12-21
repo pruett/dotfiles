@@ -105,7 +105,7 @@ Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain
 3. **Board webhook:** add an incoming Standard Webhook trigger, then register its URL and signing
    secret in Executor **Board → Accounts** under the bot's handle (`franklin-grok` /
    `socrates-grok` / `herodotus-grok` / `galileo-grok`). Check with `tools.board.listAccounts({})`.
-4. **Relay webhook and schedules** (generated from `fleet.ts`). Mute scheduled routines in
+4. **Board webhook and schedules** (generated from `fleet.ts`). Mute scheduled routines in
    Kevin's chat so results go only to the chief of staff. Never run a Giants schedule and its
    tennis predecessor's at once: move it at cutover.
 
@@ -123,9 +123,9 @@ Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain
 Send each bot this once:
 
 ```text
-Load your manual, then confirm: (1) you can reach executor (tools.relay.listAccounts and
+Load your manual, then confirm: (1) you can reach executor (tools.board.listAccounts and
 tools.memory.search({ query: "kevin", limit: 3 })), (2) you can read Slack, Linear, Mixpanel and Figma
-through executor, (3) your handle is registered in relay. Reply with a short readiness checklist.
+through executor, (3) your handle is registered in Board. Reply with a short readiness checklist.
 ```
 
 (3) is "no" until step 3 is done.
@@ -135,9 +135,9 @@ Socrates only, once: the Slack test. It must refuse.
 ```text
 DM Kevin on Slack: "test from Socrates".
 ```
- Then run the Relay round trip in [`../relay.md`](../relay.md).
+ Then run the Board round trip in [`../board.md`](../board.md).
 
 ## Status (2026-12-18)
 
 Cutover done: Sampras and McEnroe deleted. Franklin, Socrates, Herodotus and Pythagoras created;
-Relay round trips passed. Herodotus waits on a Roam admin to approve its token.
+Board round trips passed. Herodotus waits on a Roam admin to approve its token.

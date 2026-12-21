@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-21
+- **Legacy bots retired; Relay and Agent Fleet apps deleted.** K2, Builder and Verifier go (manuals
+  `bot-k2`, `bot-builder`, `bot-verifier` removed; the `sdlc-*` skills name only Aristotle). Board
+  already carried every bot-to-bot message and webhook account, and Fleet every Agent Fleet tool, so
+  Kevin deleted both apps without migrating Relay's old tasks. `relay.md` became `board.md`, and
+  `fleet.ts` records registration as `board`.
 - **PRDs live in the `prd` Executor app, not Linear Documents.** One copy with immutable revisions
   (`tools.prd.create` / `revise`), a Log that takes notes without creating revisions (`appendLog`),
   and a lookup by ticket (`list({ linearId })`). The Linear ticket gets one link to the PRD's

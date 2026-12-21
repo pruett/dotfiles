@@ -23,7 +23,7 @@ Phases: plan, build (you are here), verify, review, learn.
   brief.
 <!-- endif -->
 <!-- if:devin -->
-- The PRD: in the **`prd` Executor app** (passed by Aristotle or K2 as ticket URL + `prdId`). Read
+- The PRD: in the **`prd` Executor app** (passed by Aristotle as ticket URL + `prdId`). Read
   it with `tools.prd.getRevision({ prdId })`. When requirements change, save a new revision (see
   Updating the PRD mid-build) — never overwrite the ticket description or create a second PRD.
 - The task: the row of the PRD's Tasks with the id passed (e.g. `T1`). With one row, that row.
@@ -191,8 +191,8 @@ PR link and head SHA, or why the build stopped. Then end with one of:
 - The question you are waiting on.
 <!-- endif -->
 <!-- if:devin -->
-When run standalone (not dispatched by Aristotle or K2), add one dated line to the PRD's Log with
-`tools.prd.appendLog` (skip for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Aristotle or K2, return these
+When run standalone (not dispatched by Aristotle), add one dated line to the PRD's Log with
+`tools.prd.appendLog` (skip for a brief): the task id, PR link, head SHA, and verdict. When dispatched by Aristotle, return these
 fields so that bot records the canonical phase Log line without racing parallel workers:
 - **Verdict:** `done` | `blocked`
 - **PR:** `<PR URL> @ <head SHA>`

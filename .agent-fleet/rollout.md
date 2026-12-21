@@ -1,8 +1,8 @@
 # Rollout
 
-> **2026-12-18: cutover done for the tennis bots.** Kevin deleted Sampras, McEnroe, Federer, Alcaraz
-> and Djokovic. K2, Builder and Verifier keep running until the Giants workflow is proven on a real
-> ticket, then go too. Tennis references below are history. Live state: `roster.md` (generated from `fleet.ts`).
+> **2026-12-21: changeover done.** Tennis bots deleted 2026-12-18; K2, Builder and Verifier retired
+> 2026-12-21. Board replaced the Relay app, and Fleet the Agent Fleet app. The changeover section
+> below is history. Live state: `roster.md` (generated from `fleet.ts`).
 
 Two tracks: the **phases** that grow the fleet from 5 to 12 bots (from the spec §5), and the
 **changeover** from the legacy bots (Ava, K2, Builder, Verifier) to the V1 bots. Roles, not names;
@@ -23,9 +23,9 @@ see `roster.md`.
 | Giants manuals for the 5 V1 roles and setup stubs; plugin v0.5.0 merged (`SuppleCo/ai-tools` PR #30) | ✅ |
 | Fleet as code: `.agent-fleet/fleet.ts`, `dot agent-fleet render` | ✅ |
 | Recreate the V1 bots under Giants names side by side (all 5 created, Relay tested 2026-12-18) | ✅ |
-| Shadow period: low-risk tickets through Aristotle; Franklin takes the Dawn Brief and Socrates the sweeps; then retire the tennis bots | ⬜ next |
+| Shadow period: low-risk tickets through Aristotle; Franklin takes the Dawn Brief and Socrates the sweeps; then retire the tennis bots | ✅ legacy bots retired 2026-12-21 |
 | Phase 2 and 3 manuals: all 7 written (Darwin, Edison, Herodotus, Pythagoras, Hammurabi, Gutenberg, Euclid) | ✅ |
-| Shared ledger + Relay envelope (`appendLedger`, `listLedger`, `idemKey`) in `executor-apps` | 🔄 built on branch `relay-ledger`, not deployed |
+| Shared ledger + envelope | ✅ replaced by Board's threads and append-only log (`tools.board.log`, `queryLog`) |
 | Create the 7 Phase 2/3 bots (Kevin chose to build the whole team now, 2026-12-18); merger in shadow mode, kill switch `fleet/merger/autonomy` = `shadow` | ✅ all 7 created (2026-12-18) |
 
 ## Giants rename (tennis → Giants)
@@ -37,7 +37,7 @@ handle. Suggested order: Aristotle, Archimedes and Turing together (the Devin tr
 (so the tech lead's "needs Kevin" route moves once), then Socrates. While both exist, manuals must
 name the live handle for each role; `roster.md` "Live today as" is the source of truth.
 
-## Changeover: side by side, never disruptive
+## Changeover: side by side, never disruptive (done 2026-12-21)
 
 The legacy bots keep running unchanged while the new ones prove themselves. Both Devin triads load
 the same `pruett` plugin, which carries both sets of manuals, and the shared `sdlc-*` skills accept
@@ -87,7 +87,5 @@ Escaped failures or T+24h analyst misses suspend autonomy for that risk class.
 
 ## Plumbing still to build (spec §5 V1 day-1 checklist)
 
-- Ledger (Mnemosyne) entries for every Relay hop, keyed by `linear_id`.
-- The full Relay envelope (`prd_rev`, `head_sha`, `idem_key`, …); see `relay.md`.
 - Replay tests: drop an ack, duplicate and reorder messages, confirm a stale `prd_rev` is blocked.
 - Slack permission test: ask a non-chief-of-staff bot to DM Kevin; it must fail.

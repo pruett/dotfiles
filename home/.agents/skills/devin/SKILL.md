@@ -14,10 +14,10 @@ Devin runs on a single Function Health Enterprise login (`functionhealth.devinen
 
 Everything after the sub-org name passes straight to `devin` with `--config` overriding `devin.org_id` while keeping all other settings from `~/.config/devin/config.json`.
 
-## CLI vs. Executor `relay`
+## CLI vs. Executor `board`
 
-- **Use Executor `tools.relay.*`** (`dispatchToBot` to `aristotle-devin`, or `dispatchToDevin` for an ad-hoc org session) when delegating work that should be tracked in the shared relay ledger and visible across planes (`franklin-grok`, `aristotle-devin`, `claude-local`).
-- **Use `devin` / `devin-as` CLI** for direct CLI control, auth, plugin install/update, or quick one-off sessions outside the relay ledger.
+- **Use Executor `tools.board.*`** (`open` with `wake: ["aristotle-devin"]`, or `spawnDevin` for an ad-hoc org session) when delegating work that should be tracked on the shared board and visible across planes (`franklin-grok`, `aristotle-devin`, `claude-local`).
+- **Use `devin` / `devin-as` CLI** for direct CLI control, auth, plugin install/update, or quick one-off sessions outside the board.
 
 ## Check login and sub-orgs
 

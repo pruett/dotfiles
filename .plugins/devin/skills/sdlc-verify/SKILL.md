@@ -14,7 +14,7 @@ Phases: plan, build, verify (you are here), review (optional adversarial review 
 
 ## Inputs
 
-- The PRD: in the **`prd` Executor app** (passed by Aristotle or K2 as ticket URL + `prdId`, or
+- The PRD: in the **`prd` Executor app** (passed by Aristotle as ticket URL + `prdId`, or
   found with `tools.prd.list({ linearId })` for the ticket linked in the PR body's `Why`). Read it
   with `tools.prd.getRevision({ prdId })` and its Log with `tools.prd.listLog({ prdId })`. With no PRD at all,
   the PR body's `Acceptance` rows are the items.
@@ -111,9 +111,9 @@ Executor ops still belong to the user.
 
 ## Finishing
 
-When run standalone (not dispatched by Aristotle or K2), add one dated line to the PRD's Log with
+When run standalone (not dispatched by Aristotle), add one dated line to the PRD's Log with
 `tools.prd.appendLog`: the task id, PR link, head SHA, and verdict (runtime proof counts + bot/CI gate status). When
-dispatched by Aristotle or K2, return these fields so that bot records the canonical phase Log line without racing
+dispatched by Aristotle, return these fields so that bot records the canonical phase Log line without racing
 parallel workers:
 - **Verdict:** `done` (merge-ready: all proven/waiting, green CI, bot threads resolved, `Act on`
   empty) | `send-back` (failed verification or non-empty `Act on`) | `blocked` (unreachable item,

@@ -14,16 +14,17 @@ export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto"
 export type MergeMode = "never" | "on-approval" | "shadow";
 
 
-/** A bot that is (or was) running: a Relay handle plus where its manual lives. */
+/** A bot that is (or was) running: a Board handle plus where its manual lives. */
 export interface Predecessor {
   name: string;
   handle: string;
   /** Hand-written manual, kept frozen until the bot is retired. */
   manual: string;
-  relay: Relay;
+  board: BoardAccount;
 }
 
-export interface Relay {
+/** Webhook registration in Executor Board → Accounts. */
+export interface BoardAccount {
   registered: boolean;
   /** Round-trip test task id, or a short note. */
   tested?: string;
@@ -41,10 +42,10 @@ export interface Bot {
   why: string;
   /** Short status for the roster. */
   status: string;
-  relay: Relay;
+  board: BoardAccount;
   /** The tennis-named bot doing this job until this one is proven. Remove at retirement. */
   liveAs?: Predecessor;
-  /** Nothing dispatches to it over Relay (only the tech lead gives it work). */
+  /** Nothing dispatches to it over Board (only the tech lead gives it work). */
   workerOnly?: boolean;
   /** Has a manual template at manuals/<role>.md. */
   manual?: boolean;
@@ -61,7 +62,7 @@ export interface Bot {
   usedBy?: string[];
   /** Schedules and triggers to set up on the platform. */
   schedules?: string[];
-  /** Needs an incoming webhook registered in Relay (woken by other bots). */
+  /** Needs an incoming webhook registered in Board (woken by other bots). */
   wakeable?: boolean;
 }
 
@@ -74,7 +75,7 @@ export interface LegacyBot {
   status: string;
   /** Still running in parallel (counts as a predecessor in manuals). */
   running: boolean;
-  relay?: Relay;
+  board?: BoardAccount;
 }
 
 /** One-word job title per role, shown as the bot's display name: "<Name> • <Title>". Locked 2026-12-18. */
@@ -96,7 +97,7 @@ export const referenceLine = (r?: { image: string; what: string }) =>
 
 export const kevin = { name: "Kevin", alias: "Newton" };
 
-/** Local harnesses that use Relay. */
+/** Local harnesses that use Board. */
 export const harnesses = ["claude-local", "codex-local"];
 
 /**
@@ -131,8 +132,8 @@ export const bots: Bot[] = [
     name: "Franklin",
     phase: "V1",
     why: "Diplomat and America's first Postmaster General: every message to Kevin goes through him",
-    status: "Live 2026-12-18; Relay round trip passed; owns the Dawn Brief",
-    relay: { registered: true, tested: "tsk_1834970f37" },
+    status: "Live 2026-12-18; Board round trip passed; owns the Dawn Brief",
+    board: { registered: true, tested: "tsk_1834970f37" },
     manual: true,
     avatar: {
       figure: "Benjamin Franklin",
@@ -154,8 +155,8 @@ export const bots: Bot[] = [
     name: "Socrates",
     phase: "V1",
     why: "The Socratic method: asks questions until the idea holds up",
-    status: "Live 2026-12-18; Relay round trip and Slack refusal test passed; owns the ticket sweeps",
-    relay: { registered: true, tested: "tsk_d4d2a08ec6" },
+    status: "Live 2026-12-18; Board round trip and Slack refusal test passed; owns the ticket sweeps",
+    board: { registered: true, tested: "tsk_d4d2a08ec6" },
     manual: true,
     avatar: {
       figure: "Socrates",
@@ -177,8 +178,8 @@ export const bots: Bot[] = [
     name: "Aristotle",
     phase: "V1",
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
-    status: "Created 2026-12-18; Relay round trip and bootstrap passed",
-    relay: { registered: true, tested: "tsk_20dc7e190a" },
+    status: "Created 2026-12-18; Board round trip and bootstrap passed",
+    board: { registered: true, tested: "tsk_20dc7e190a" },
     manual: true,
     avatar: {
       figure: "Aristotle",
@@ -201,7 +202,7 @@ export const bots: Bot[] = [
     phase: "V1",
     why: "The engineer: \"Give me a lever and I'll move the world\"",
     status: "Created 2026-12-18; quick check passed",
-    relay: { registered: false, note: "Can't reply over Relay by design; nothing should dispatch to it" },
+    board: { registered: false, note: "Can't reply over Board by design; nothing should dispatch to it" },
     workerOnly: true,
     manual: true,
     avatar: {
@@ -224,7 +225,7 @@ export const bots: Bot[] = [
     phase: "V1",
     why: "The Turing test: is it really what it claims to be?",
     status: "Created 2026-12-18; quick check passed",
-    relay: { registered: false, note: "Same as builder" },
+    board: { registered: false, note: "Same as builder" },
     workerOnly: true,
     manual: true,
     avatar: {
@@ -242,7 +243,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: created, wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, relay: { registered: false },
+      status: created, wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
@@ -254,7 +255,7 @@ export const bots: Bot[] = [
     "Tried thousands of filaments before one worked",
     { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
     {
-      status: created, usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
+      status: created, usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
         "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
@@ -264,7 +265,7 @@ export const bots: Bot[] = [
     "The first historian: records what happened and who decided it",
     { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
     {
-      status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, relay: { registered: true, tested: "tsk_4eb8fa0714" },
+      status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, board: { registered: true, tested: "tsk_4eb8fa0714" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.",
         grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
@@ -276,7 +277,7 @@ export const bots: Bot[] = [
     "Father of the experimental method: measures instead of trusting authority",
     { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Renamed from Pythagoras 2026-12-19: rename the Grok bot, paste the new stub and avatar prompt, register `galileo-grok` in Board (same webhook), then rerun the round trip", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, relay: { registered: false, note: "was `pythagoras-grok` (`tsk_d99c8012bf`); register as `galileo-grok` in Board" },
+      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board 2026-12-21", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, board: { registered: true },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
         grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
@@ -288,7 +289,7 @@ export const bots: Bot[] = [
     "Wrote the first code of laws in stone",
     { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, relay: { registered: false },
+      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
         "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
@@ -298,7 +299,7 @@ export const bots: Bot[] = [
     "The press that released work to the world",
     { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", relay: { registered: false },
+      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
@@ -310,7 +311,7 @@ export const bots: Bot[] = [
     "Axioms and proofs",
     { figure: "Euclid", face: "Euclid: long gray beard, receding hair, calm focused eyes, faint smile", expression: "faint smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Italian_-_Euclid_-_Google_Art_Project.jpg", license: "Public domain", what: "Italian painting, Google Art Project" } },
     {
-      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, relay: { registered: false },
+      status: "Created 2026-12-18; manual loads from the pruett plugin (0.6.0)", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.",
         "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
@@ -324,20 +325,20 @@ export const legacy: LegacyBot[] = [
   { name: "Federer", platform: "devin", replacedBy: "tech-lead", handle: "federer-devin", status: "Deleted 2026-12-18 at cutover", running: false },
   { name: "Alcaraz", platform: "devin", replacedBy: "builder", handle: "alcaraz-devin", status: "Deleted 2026-12-18 at cutover", running: false },
   { name: "Djokovic", platform: "devin", replacedBy: "verifier", handle: "djokovic-devin", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "Ava", platform: "grokbot", replacedBy: "chief-of-staff", handle: "ava-grok", status: "`ava-grok` no longer in Relay (2026-12-18); bot likely deleted", running: false },
-  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", manual: "bot-k2", status: "Running alongside the Giants until their workflow is proven; owns its tickets and triggers", running: true, relay: { registered: true, note: "in use; remove at retirement" } },
-  { name: "Builder", platform: "devin", replacedBy: "builder", manual: "bot-builder", status: "Running under K2", running: true },
-  { name: "Verifier", platform: "devin", replacedBy: "verifier", manual: "bot-verifier", status: "Running under K2", running: true },
+  { name: "Ava", platform: "grokbot", replacedBy: "chief-of-staff", handle: "ava-grok", status: "`ava-grok` removed from Relay 2026-12-18; bot likely deleted", running: false },
+  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", status: "Retired 2026-12-21", running: false },
+  { name: "Builder", platform: "devin", replacedBy: "builder", status: "Retired 2026-12-21 with K2", running: false },
+  { name: "Verifier", platform: "devin", replacedBy: "verifier", status: "Retired 2026-12-21 with K2", running: false },
 ];
 
 /**
  * How a message travels. `none` records a link that must not exist.
  *   slack       Kevin's front door (Grokbot's Slack connector)
- *   relay       Executor's Relay app: wakes a bot on either platform
+ *   board       Executor's Board app: wakes a bot on either platform
  *   bot-to-bot  Devin's own Bot-to-Bot; must match `usedBy` (render.ts checks)
  *   ledger      the shared append-only ledger (Mnemosyne)
  */
-export type Via = "slack" | "relay" | "bot-to-bot" | "ledger" | "none";
+export type Via = "slack" | "board" | "bot-to-bot" | "ledger" | "none";
 
 /**
  * Who talks to whom. Endpoints are role ids, or `kevin`, `harnesses` (the local harnesses),
@@ -359,23 +360,23 @@ export interface Channel {
 export const channels: Channel[] = [
   { from: ["kevin"], to: ["chief-of-staff"], via: "slack", how: "Slack DM, `@mention`, Grokbot chat", note: "Replies go privately to Kevin; public posts only on \"send it\"" },
   { from: ["chief-of-staff"], to: ["kevin"], via: "slack", how: "Slack (Grokbot `Slack--suppco` connector)", note: "Max 3 routine pings/day; P0, security/PII, blocking merge approvals are exempt" },
-  { from: ["chief-of-staff"], to: ["shaper", "tech-lead"], via: "relay", both: true, how: "Board `open` / `post`", note: "One shared thread per ticket; chief of staff owns priorities, tech lead owns technical sequencing" },
-  { from: ["shaper"], to: ["tech-lead"], via: "relay", note: "Codebase probe before any PM question" },
-  { from: ["shaper"], to: ["chief-of-staff"], via: "relay", note: "Spec Readiness Memos for Kevin's approval (V1 draft-only); 8:30am ranked list" },
-  { from: ["tech-lead"], to: ["chief-of-staff"], via: "relay", note: "The 4 \"needs Kevin\" moments. Falls back to Kevin directly only if the chief of staff isn't in Board" },
+  { from: ["chief-of-staff"], to: ["shaper", "tech-lead"], via: "board", both: true, how: "Board `open` / `post`", note: "One shared thread per ticket; chief of staff owns priorities, tech lead owns technical sequencing" },
+  { from: ["shaper"], to: ["tech-lead"], via: "board", note: "Codebase probe before any PM question" },
+  { from: ["shaper"], to: ["chief-of-staff"], via: "board", note: "Spec Readiness Memos for Kevin's approval (V1 draft-only); 8:30am ranked list" },
+  { from: ["tech-lead"], to: ["chief-of-staff"], via: "board", note: "The 4 \"needs Kevin\" moments. Falls back to Kevin directly only if the chief of staff isn't in Board" },
   { from: ["tech-lead"], to: ["builder", "verifier"], via: "bot-to-bot", note: "One-way. Workers return results in the conversation the tech lead started" },
   { from: ["verifier"], to: ["builder"], via: "none", note: "Send-backs go through the tech lead, which owns the 2-strike rule" },
   { from: ["tech-lead"], to: ["merger", "prover", "hill-climber", "lintsmith"], via: "bot-to-bot", note: "Merger after verifier `done` (shadow decision); prover for `invariant` PRDs; hill-climber for metric tickets; lintsmith on a 3rd repeated critique" },
   { from: ["fleet-coach"], to: ["lintsmith"], via: "bot-to-bot", note: "Repeated critiques become rules" },
-  { from: ["fleet-coach"], to: ["chief-of-staff"], via: "relay", note: "Regressions (daily) and Friday upgrade PRs" },
-  { from: ["fleet-coach"], to: ["tech-lead"], via: "relay", both: true, note: "Harness friction for the weekly retro" },
-  { from: ["scribe"], to: ["shaper"], via: "relay", note: "Meeting decisions that change a ticket" },
-  { from: ["scribe"], to: ["chief-of-staff"], via: "relay", note: "Kevin's action items, OKR evidence" },
-  { from: ["analyst"], to: ["chief-of-staff"], via: "relay", note: "8:15am pulse; PII or revenue-event incidents (exempt from the ping budget)" },
-  { from: ["analyst"], to: ["tech-lead"], via: "relay", note: "Missing events or sample-ratio mismatches to fix" },
-  { from: ["tech-lead", "merger"], either: true, to: ["analyst"], via: "relay", note: "A merged analytics change: schedule T+2h and T+24h audits" },
+  { from: ["fleet-coach"], to: ["chief-of-staff"], via: "board", note: "Regressions (daily) and Friday upgrade PRs" },
+  { from: ["fleet-coach"], to: ["tech-lead"], via: "board", both: true, note: "Harness friction for the weekly retro" },
+  { from: ["scribe"], to: ["shaper"], via: "board", note: "Meeting decisions that change a ticket" },
+  { from: ["scribe"], to: ["chief-of-staff"], via: "board", note: "Kevin's action items, OKR evidence" },
+  { from: ["analyst"], to: ["chief-of-staff"], via: "board", note: "8:15am pulse; PII or revenue-event incidents (exempt from the ping budget)" },
+  { from: ["analyst"], to: ["tech-lead"], via: "board", note: "Missing events or sample-ratio mismatches to fix" },
+  { from: ["tech-lead", "merger"], either: true, to: ["analyst"], via: "board", note: "A merged analytics change: schedule T+2h and T+24h audits" },
   { from: ["all"], to: ["ledger"], via: "ledger", how: "`tools.board.post` / `tools.board.log` (unified append-only log)", note: "Builder, hill-climber and prover don't call Board; the tech lead logs for them. The verifier writes only its `evidence` rows and the lintsmith only its `lint_rule` rows" },
-  { from: ["harnesses"], to: ["all"], via: "relay", note: "For tests, `board.inbox`, and takeover" },
+  { from: ["harnesses"], to: ["all"], via: "board", note: "For tests, `board.inbox`, and takeover" },
 ];
 
 /**
@@ -469,6 +470,6 @@ function planned(
   role: string, platform: Platform, name: string, phase: Phase, summary: string, why: string,
   avatar: Bot["avatar"], extra: Partial<Bot> = {},
 ): Bot {
-  return { role, platform, name, phase, summary, why, status: "Planned", avatar, relay: { registered: false }, ...extra };
+  return { role, platform, name, phase, summary, why, status: "Planned", avatar, board: { registered: false }, ...extra };
 }
 
