@@ -178,7 +178,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 
 3. **Other access** (*What it can access*), every bot: `pruett` plugin and `EXECUTOR_PAT`. Plus:
    - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
-     `pruett/dotfiles` via `tools["agent-fleet"].proposeChange`), org MCP servers,
+     `pruett/dotfiles` via `tools.fleet.proposeChange`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved).
    - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read), the
      `prd` Executor app (read, `revise`, `appendLog`), build/test env.
@@ -188,7 +188,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
      mode. The Executor app holds Heroku; its mutating ops stay approval-gated.
    - **Fleet coach:** GitHub read on the target repos and `SuppleCo/ai-tools` (write/PR for
      `evals/`; fleet/skill upgrade PRs go to `pruett/dotfiles` via
-     `tools["agent-fleet"].proposeChange`), Linear (read).
+     `tools.fleet.proposeChange`), Linear (read).
 4. **Relay webhook and schedules** (generated from `wakeable` and `schedules` in `fleet.ts`): add an
    incoming webhook trigger on each bot marked yes and register it in Executor **Relay →
    Accounts** under that handle; set up the schedules as Devin Automations.
