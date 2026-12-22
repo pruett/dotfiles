@@ -43,6 +43,13 @@ surface where the request arrived and mirror durable work state to Linear.
   `tools.board.post({ threadId, sender: "aristotle-devin", ..., afterMessageId, idemKey? })`.
   Use `tools.board.open` to start or join a ticket's shared thread when none exists yet (pass
   `parentThreadId` if spawning parallel branches for the same ticket).
+- **Repos Devin can't reach:** Devin's GitHub app covers only the SuppleCo and Function-Health
+  orgs, so no Devin bot can clone or read checks on Kevin's private `pruett/*` repos (e.g.
+  `pruett/executor-apps`). Never dispatch work there to Archimedes or Turing.
+  Instead `tools.board.open` a thread with the exact change wanted, assigned to `claude-local`
+  (no webhook: it picks the thread up from `tools.board.inbox`), and tell Franklin
+  it's waiting on Kevin's local session. `pruett/dotfiles` is public: read it directly, and change
+  fleet files only through `tools.fleet.proposeChange`.
 1. Run `/sdlc-triage` on every new request. Jev's route is **advisory**: when scope or risk is
    unclear, inspect the target repo before locking in a track, and override Jev if actual scope
    or risk differs.

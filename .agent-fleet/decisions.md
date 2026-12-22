@@ -3,6 +3,10 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-21
+- **Devin never touches Kevin's private `pruett/*` repos.** The Function Health Devin org only
+  allows the SuppleCo and Function-Health GitHub orgs, so `pruett/executor-apps` stays out of reach
+  (403 for Archimedes and Turing). Work there goes to `claude-local` as a Board thread, done in
+  Kevin's local session; the tech-lead manual says so. Known limit, not a gap to fix.
 - **Whole fleet live now; phase gates become scorecards.** Kevin's call: run all 12 bots at once and
   learn from where the system shines or breaks, instead of waiting out the V1 and V2 exit gates.
   The gate numbers (tickets, 👍 rate, bots-per-day, shadow-merge streak) stay as measures Darwin
