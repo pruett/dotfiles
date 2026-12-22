@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Gutenberg deploys merged `SuppleCo/backend` commits to staging; production stays with people.**
+  New `tools.heroku.builds.create` in the Heroku Executor app builds a commit from GitHub through
+  Heroku's Builds API. It is hard-limited to `suppleco-staging`, to commits on `main`, and refuses to
+  replace a release built from a non-`main` commit (a teammate's branch deploy), since staging is
+  shared and redeployed several times a day. Aristotle hands Gutenberg the merge SHA after each merge.
 - **`Function-Health/*` work runs as Engineering sessions started by Aristotle.** One fleet in
   SuppCo; for Function-Health repos the tech lead calls `tools.board.spawnDevin` into the
   Engineering org (one build session, one separate verify session), and they report on the same

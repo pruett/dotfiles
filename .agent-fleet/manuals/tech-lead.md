@@ -199,6 +199,9 @@ Fleet rather than `gh pr merge`:
    status: "completed", wake: [], body: "Merged PR at <headSha>", ref: <PR URL>, data: { decision: "merged",
    headSha, mergeSha, prdRev }, idemKey })` (or `tools.board.log` with `linearId` if no thread exists), then continue
    `/sdlc-review close` from its post-merge checks.
+5. **Staging deploy (`SuppleCo/backend` only):** over Bot-to-Bot, tell {{merger.name}} the merge SHA,
+   ticket and board thread so it deploys to `suppleco-staging`. Never call
+   `tools.heroku.builds.create` yourself, and never deploy to production.
 Never merge a PR from another tech lead's ticket.
 
 ## Weekly learning sweep

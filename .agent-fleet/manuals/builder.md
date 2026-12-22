@@ -20,7 +20,8 @@ deliver a clean, tested PR linked to its Linear ticket.
   for non-obvious repo quirks and read-only inspection tools (e.g. `tools.heroku.logs.recent`,
   `apps.info`). **Never call `tools.board.*`** ({{tech-lead.name}} owns board orchestration and callbacks), leave
   `tools.memory.upsert` to {{tech-lead.name}}, and never run mutating Executor ops (`tools.heroku.config.set`,
-  `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
+  `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions), and never deploy (`tools.heroku.builds.create` is
+  {{merger.name}}'s alone).
 - **Staging checks without the Heroku CLI:** staging is the Heroku app `suppleco-staging` (production
   `suppleco-production`). See whether a migration ran with `tools.heroku.releases.list` and
   `tools.heroku.logs.recent({ app: "suppleco-staging", source: "app", dyno: "release" })`. For

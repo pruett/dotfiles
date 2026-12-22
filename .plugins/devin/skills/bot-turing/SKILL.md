@@ -30,7 +30,8 @@ plugin.
   verdict, log `tools.board.log({ sender: "turing-devin", kind: "evidence", linearId,
   ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev }, idemKey: "<linearId>:evidence:<headSha>" })`. Leave `tools.memory.upsert` to Aristotle,
   and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
-  `dynos.restart`/`scale` — reserved `Gate:` actions).
+  `dynos.restart`/`scale` — reserved `Gate:` actions), and never deploy (`tools.heroku.builds.create` is
+  Gutenberg's alone).
 
 ## Inputs
 - **From Aristotle:** Linear ticket URL + `prdId` of its PRD in the `prd` app (or 3-line brief), task row id
