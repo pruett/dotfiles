@@ -3,6 +3,11 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **`Function-Health/*` work runs as Engineering sessions started by Aristotle.** One fleet in
+  SuppCo; for Function-Health repos the tech lead calls `tools.board.spawnDevin` into the
+  Engineering org (one build session, one separate verify session), and they report on the same
+  Board thread. Tested 2026-12-22 (`thr_46374bc996`): fh-common loads, repos readable, Board
+  post-back works once `EXECUTOR_PAT` is saved on the executor MCP installation in Engineering.
 - **Devin fleet stays in the SuppCo sub-org for now.** Engineering has everything the bots need
   (SuppleCo and Function-Health GitHub, fh-common), but Devin Bots appear scoped to one org, so
   teammates' SuppCo bots (e.g. Jeeves's group chat with Turing) couldn't reach them. Instead ask a

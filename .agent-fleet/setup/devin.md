@@ -160,6 +160,9 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
    `.mcp.json` pointing at the `executor` MCP server (`org/pruett-work`), which reads
    `EXECUTOR_PAT` from each bot's Secrets — mint **one** Executor PAT and paste that same value
    into each bot's Secrets (Devin isolates bot secrets per bot).
+   Ad-hoc sessions (`tools.board.spawnDevin`, e.g. in Engineering) don't read Secrets for this:
+   connect the `executor` MCP server under the org's MCP settings and save `EXECUTOR_PAT` on that
+   installation, or the session can't post back to Board. Done for Engineering 2026-12-22.
 2. **Bot-to-Bot** (generated from `usedBy` in `fleet.ts`). One-way only: a bot reaches only the
    bots in its row. Never give a Giants bot access to the tennis or legacy bots, or the reverse.
 
