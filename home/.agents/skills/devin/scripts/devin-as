@@ -4,7 +4,7 @@
 #
 # All sub-orgs share one Function Health Enterprise login (~/.local/share/devin,
 # functionhealth.devinenterprise.com) and one base config (~/.config/devin/config.json).
-# Plain `devin` uses the default `devin.org_id` in ~/.config/devin/config.json (SuppCo).
+# Plain `devin` uses the default `devin.org_id` in ~/.config/devin/config.json (Engineering).
 #
 # Usage:
 #   devin-as                           show login status and configured sub-orgs
