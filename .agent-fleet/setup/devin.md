@@ -183,6 +183,8 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- /fleet:bot-to-bot -->
 
 3. **Other access** (*What it can access*), every bot: the `pruett` plugin and the `executor` MCP server (step 1). Plus:
+   Secrets go in each bot's own Secrets (Devin labels them `secret:personal:<NAME>` inside the bot);
+   paste values with no trailing newline (`tr -d '\n' | pbcopy`).
    - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
      `pruett/dotfiles` via `tools.fleet.proposeChange`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved).

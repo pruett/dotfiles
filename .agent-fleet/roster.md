@@ -24,7 +24,7 @@ under their tennis names until each is recreated under its Giants name (`rollout
 | `scribe` | Scribe | Silent meeting notetaker (Roam): joins, listens, records decisions, owners, action items | Grokbot | **Herodotus** | `herodotus-grok` | `bot-herodotus` | V2 | Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then |  |
 | `analyst` | Analyst | Mixpanel OKR deltas, post-deploy ingestion (T+2h) and A/B SRM (T+24h) | Grokbot | **Galileo** | `galileo-grok` | `bot-galileo` | V2 | Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board and round trip passed 2026-12-21 |  |
 | `lintsmith` | Lintsmith | Turns repeated review critiques into lint/CI rules; weekly staleness sweep | Devin | **Hammurabi** | `hammurabi-devin`¹ | `bot-hammurabi` | V2 | Live 2026-12-21; readiness check passed (`thr_0d0637ce3b`); Monday stale-sweep schedule not created yet |  |
-| `merger` | Merger | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin`¹ | `bot-gutenberg` | V2 shadow → V3 bounded auto | Live 2026-12-21 in shadow mode; readiness check passed (`thr_0d0637ce3b`) |  |
+| `merger` | Merger | Merge queue, deploy window, canary and rollback | Devin | **Gutenberg** | `gutenberg-devin`¹ | `bot-gutenberg` | V2 shadow → V3 bounded auto | Recreated in Engineering 2026-12-22, shadow mode; read-only readiness check passed (autonomy `shadow`, staging releases readable) |  |
 | `prover` | Prover | Formal verification (TLA+, Lean) and Kevin's tutor for it | Devin | **Euclid** | `euclid-devin`¹ | `bot-euclid` | V3 | Live 2026-12-21; readiness check passed (`thr_0d0637ce3b`); TLA+ and Lean not preinstalled |  |
 <!-- /fleet:roster -->
 

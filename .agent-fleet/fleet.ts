@@ -299,7 +299,7 @@ export const bots: Bot[] = [
     "The press that released work to the world",
     { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
-      status: "Live 2026-12-21 in shadow mode; readiness check passed (`thr_0d0637ce3b`)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
+      status: "Recreated in Engineering 2026-12-22, shadow mode; read-only readiness check passed (autonomy `shadow`, staging releases readable)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
