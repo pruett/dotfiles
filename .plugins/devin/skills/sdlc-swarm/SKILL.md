@@ -23,19 +23,22 @@ review in those sessions.
 
 ## Verification gating policy
 
-Match verification weight to risk and slice position instead of running full end-to-end
-verification on every trivial or intermediate PR:
+Verify once, when the work is about to be seen or merged, not on every PR while it's still
+moving. Builder's own tests and CI gate everything before that:
 
-- **Skip separate Verifier for trivial low-risk work:** For trivial `quick-fix` or low-risk
-  chores (docs, copy, lint/test-only tweaks) where Builder's automated checks, CI, and automated
-  PR bots are all green and no UI/runtime behavior changed, go straight from Builder's green PR
-  to `/sdlc-review close`.
-- **Require fresh-session Verifier for real risk:** Always run `/sdlc-verify` in a fresh session
-  for bugs, features, UI behavior changes, multi-file changes, and high-risk domains (auth,
-  billing, data, migrations).
-- **Intermediate vs final slices:** Gate intermediate dependent slices (rows that another slice
-  builds on before shipping) on fast unit/CI checks; run full end-to-end app verification once on
-  the final integrated slice (and on any slice that ships independently).
+- **Skip Verifier for trivial low-risk work:** For trivial `quick-fix` or low-risk chores (docs,
+  copy, lint/test-only tweaks) where Builder's checks, CI, and automated PR bots are all green and
+  no UI/runtime behavior changed, go straight from Builder's green PR to `/sdlc-review close`.
+- **While rows are in progress:** gate every row, risky or not, on Builder's green checks and CI
+  at its head SHA. Don't run Verifier per row or per PR update.
+- **One full verification at the merge-ready point:** once every row in the bundle has green
+  checks, run `/sdlc-verify` in a fresh session across the integrated bundle, for bugs, features,
+  UI behavior changes, multi-file changes, and high-risk domains (auth, billing, data,
+  migrations). A row that ships on its own gets the same pass when it's merge-ready.
+- **Before a person sees it:** a preview or prototype shown to anyone gets the same full pass at
+  its head SHA first.
+- **After a send-back:** Builder fixes on the same branch; re-verify only the findings plus CI at
+  the new head SHA. The full pass runs again only if the fix changed other behavior.
 
 ## Goal and completion criteria
 
@@ -50,13 +53,14 @@ approval, and surface lessons if anything went wrong. Preserve causal wave order
    policy above) in separate fresh sessions so verification never shares Builder's context.
 2. **Execute in dependency waves:** Re-read `Tasks` before each new wave so mid-build edits
    (updated `files`, split rows, or new follow-up rows) take effect automatically. A row is ready
-   when every id in `after` has a `done` verdict comment at its current full head SHA (or is
+   when every id in `after` has green Builder checks and CI at its current full head SHA (or is
    merged, when the later row cuts from its changes).
    Dispatch ready rows in parallel:
    - **Build:** dispatch **Builder** (`/sdlc-build` in a fresh isolated child session) using the
      Child session handoff fields below. Wait for its PR URL, head SHA, and session URL.
-   - **Verify & gate (when gated on):** once a PR opens or updates, dispatch **Verifier**
-     (`/sdlc-verify` in a fresh isolated child session) at that exact `PR URL @ head SHA`.
+   - **Verify & gate (when gated on):** at the merge-ready point (see the gating policy),
+     dispatch **Verifier** (`/sdlc-verify` in a fresh isolated child session) with every
+     `PR URL @ head SHA` in the bundle.
    - **Send-backs:** on a Verifier `send-back`, re-dispatch **Builder** on the **same PR branch**
      with `PR URL @ head SHA` and the findings URL. After 2 failures or send-backs on the same
      row, pause that row, summarize what both attempts assumed, and escalate to the user.

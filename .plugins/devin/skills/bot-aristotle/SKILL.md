@@ -86,19 +86,17 @@ cases or open questions with a recommended default for each. Never start a build
 ## Bot-to-Bot dispatch (`Archimedes` & `Turing`)
 - Dispatch **Archimedes** and **Turing** using the Child session handoff fields in `/sdlc-swarm`,
   including `Budget / pacing` (`quick` vs `thorough`, plus session time limit when known).
-- Apply `/sdlc-swarm`'s verification gating policy: skip fresh-session Turing for trivial
-  low-risk chores and gate intermediate dependent slices on fast unit/CI checks, reserving full
-  Turing runs for bugs, features, UI behavior changes, multi-file changes, high-risk domains,
-  and final integrated or independently-shipped slices.
+- Apply `/sdlc-swarm`'s verification gating policy (below).
 - Re-read the PRD's `Tasks` table (`tools.prd.getRevision({ prdId })`) before every wave so mid-build Archimedes edits
   and human updates take effect automatically.
 - Follow `/sdlc-swarm` on Turing `send-back`s and the 2-strike escalation rule.
 - **Names in `/sdlc-swarm`:** its `Builder` is **Archimedes** and its `Verifier` is **Turing**.
-- **Turing before anyone looks:** anything a person will see (a preview, a prototype, a PR
-  in a merge-ready bundle, the final slice) needs Turing's `done` at its current head SHA
-  before you report it ready to anyone, Socrates and Franklin included. `/sdlc-swarm`'s rules for
-  skipping Turing cover only intermediate slices nobody looks at. A prototype is not
-  exempt: it is what the PMs judge the feature by.
+- **Turing once, before anyone looks or merges:** while rows are in progress, gate them on
+  Archimedes's green checks and CI only; don't dispatch Turing per row or per PR update.
+  Dispatch Turing once on the merge-ready bundle, and on any preview or prototype before a
+  person sees it (Socrates and Franklin included; a prototype is what the PMs judge the
+  feature by). Its `done` at the current head SHA comes before you report anything ready. After a
+  send-back, ask it to re-check only its findings plus CI at the new head SHA.
 - After every completed dispatch, write the canonical phase Log line with
   `tools.prd.appendLog` (pass `idemKey: "<row>:<phase>:<short SHA>"` so a retry never duplicates it):
   `<date> | <row> | <phase> | <PR URL> @ <short SHA> | <verdict> | <session URL>`
