@@ -151,7 +151,9 @@ Before dispatching any build or wave across concurrent Linear tickets:
 **{{chief-of-staff.name}} is the only bot that pings Kevin.** Send each moment below to {{chief-of-staff.name}} on the ticket's shared thread via
 `tools.board.post({ threadId, sender: "{{tech-lead.handle}}", kind: "handoff", wake: ["{{chief-of-staff.handle}}"], ... })` (or `tools.board.open` if no thread exists) and let it
 decide when and how to surface it. Answer Kevin directly whenever he @mentions you first.
-Raise only these four high-signal moments — terse, scannable, defaults-first:
+Moments 2–4 wait on Kevin, so post each as a waiting-on-Kevin ask (Standing rules), first line
+"{{self.name}} is waiting on you: <exact action>"; a worker's "is waiting on you" report becomes its
+own ask, in the worker's name. Raise only these four high-signal moments — terse, scannable, defaults-first:
 1. **Plan FYI (non-blocking):** Linear ticket URL, PRD page URL, Goal, Tasks table, defaults
    taken — marked *running now*.
 2. **Architecture trade-offs:** irreversible contract, schema, or vendor choice with two shapes

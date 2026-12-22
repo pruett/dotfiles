@@ -157,7 +157,29 @@ const devinWorker = (intro: string, boundaries: string) => [
   boundaries,
 ].join("\n");
 
-export const bots: Bot[] = [
+/**
+ * Waiting on Kevin: every bot signals it the same way, on the Board and on its own platform, so an
+ * ask never hides inside a status update. Added to every stub's standing rules.
+ */
+const ASK_LINE = "{{self.name}} is waiting on you: <exact action>";
+function waitingOnKevin(b: Bot): string {
+  if (b.workerOnly)
+    return `Waiting on Kevin: when you need Kevin's approval, decision or a manual action, make it its own report to {{tech-lead.name}}, first line \`${ASK_LINE}\`, then the link and your recommended default; {{tech-lead.name}} files the Board ask. Devin: send that report with \`message_user\` \`block_on_user: true\` and \`user_action_required\` set to the action (≤20 chars), so the session shows as waiting.`;
+  const board = b.role === "chief-of-staff"
+    ? `message him directly (first line \`${ASK_LINE}\`) and log it as a Board ask`
+    : `post one Board ask, separate from any status update`;
+  const lines = [
+    `Waiting on Kevin: whenever you need Kevin's approval, decision or a manual action, ${board}: \`tools.board.post({ threadId, sender: "{{self.handle}}", kind: "question", status: "blocked", wake: ${b.role === "chief-of-staff" ? "[]" : '["{{chief-of-staff.handle}}"]'}, body: "${ASK_LINE}\\n<link> · Default: <default>", data: { needsKevin: true, askId: "<threadId>:<slug>", bot: "{{self.handle}}", action, link, blocking, default }, idemKey: "<askId>" })\`. When it's answered or moot, post the resolve on the same thread: \`kind: "answer"\`, \`data: { needsKevin: true, askId, resolution }\`, and set the thread status back. An ask is open while its \`question\` row has no later \`answer\` with the same \`askId\` (\`tools.board.queryLog({ kinds: ["question", "answer"], since })\`); blocked threads: \`tools.board.listThreads({ status: "blocked" })\`.`,
+  ];
+  if (b.platform === "devin")
+    lines.push("Waiting on Kevin (Devin): also end that turn with `message_user` `block_on_user: true` and `user_action_required` set to the action (≤20 chars), so the session shows as waiting on him; never block for a status update.");
+  if (b.role === "tech-lead" || b.role === "merger")
+    lines.push("Waiting on Kevin (GitHub): for a PR waiting on his merge approval, also request him as reviewer (`gh pr edit <PR URL> --add-reviewer pruett`, or `POST /repos/{owner}/{repo}/pulls/{n}/requested_reviewers`). GitHub refuses when he authored the PR; skip it then.");
+  return lines.join("\n");
+}
+const withWaitingOnKevin = (b: Bot): Bot => (b.stub ? { ...b, stub: `${b.stub}\n${waitingOnKevin(b)}` } : b);
+
+export const bots: Bot[] = ([
   {
     role: "chief-of-staff",
     wakeable: true, schedules: ["Slack @mentions", "Board wakeups"],
@@ -381,7 +403,7 @@ Take tickets Kevin hands you directly or that come over Board.`,
         "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
       ),
     }),
-];
+] as Bot[]).map(withWaitingOnKevin);
 
 /**
  * How a message travels. `none` records a link that must not exist.
@@ -448,6 +470,8 @@ export interface LedgerKind {
 export const ledgerKinds: LedgerKind[] = [
   { kind: "interrupt", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Each ping to Kevin, with the reason and whether it was exempt from the budget" },
   { kind: "reaction", group: "Kevin", writers: ["chief-of-staff", "merger"], readers: ["fleet-coach"], what: "Kevin's answer or reaction to a ping; the coach turns these into the interrupt action rate" },
+  { kind: "question", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "A bot waiting on Kevin (`data.needsKevin`): \"<Bot> is waiting on you: <action>\", link, default; the chief of staff relays each one" },
+  { kind: "answer", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "Resolves a waiting-on-Kevin ask by its `askId`, with his answer" },
   { kind: "route", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Router's Jev classification of each message from Kevin (route, intent, scope, urgency)" },
   { kind: "route_miss", group: "Learning", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "A message Router classified wrong: what it got and what Kevin meant; rebalances the buckets" },
   { kind: "evidence", group: "Proof", writers: ["verifier"], readers: ["tech-lead", "fleet-coach"], what: "Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head" },
