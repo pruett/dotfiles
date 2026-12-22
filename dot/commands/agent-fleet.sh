@@ -1,9 +1,9 @@
-# dot agent-fleet: render the agent fleet from .agent-fleet/fleet.ts.
+# dot agent-fleet: render and set up the agent fleet from .agent-fleet/fleet.ts.
 
-# fleet.ts is the one source for bot names, handles, status, stubs and avatars.
-# render.ts writes the Giants bot manuals (from .agent-fleet/manuals/<role>.md)
-# and the generated <!-- fleet:NAME --> sections of the .agent-fleet docs, and
-# fleet.html, the interactive map (from .agent-fleet/viz/template.html).
+# fleet.ts is the one source for every bot's name, handle, status, stub, access,
+# schedules and avatar. render.ts writes the bot manuals (from
+# .agent-fleet/manuals/<role>.md) and fleet.html, the interactive map (from
+# .agent-fleet/viz/template.html), and prints one bot's setup steps.
 cmd_agent_fleet() {
   local sub="${1:-render}"
   [[ $# -gt 0 ]] && shift
@@ -19,6 +19,7 @@ cmd_agent_fleet() {
       if command -v open >/dev/null 2>&1; then open "$repo_root/.agent-fleet/fleet.html"
       else echo "$repo_root/.agent-fleet/fleet.html"; fi
       ;;
-    *) fail "Usage: dot agent-fleet render [--check] | dot agent-fleet check | dot agent-fleet open" ;;
+    setup) node "$repo_root/.agent-fleet/render.ts" setup "${1:-}" ;;
+    *) fail "Usage: dot agent-fleet render [--check] | check | open | setup <bot>" ;;
   esac
 }

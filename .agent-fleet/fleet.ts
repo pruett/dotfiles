@@ -1,6 +1,13 @@
-// The agent fleet, as data. Every name, handle, status, stub and avatar lives here;
-// `dot agent-fleet render` fans it out to the bot manuals (from manuals/<role>.md) and to the
-// generated sections of the markdown docs. Edit this file, never the generated output.
+// The agent fleet, as data: the one source of truth for every bot's name, handle, status, stub,
+// access, schedules and avatar. Each bot's behavior lives in its manual template, manuals/<role>.md.
+//
+//   dot agent-fleet render        write the bot manuals (.plugins/<platform>/skills/bot-<name>/) and fleet.html
+//   dot agent-fleet check         fail if anything generated is out of date (CI, dot doctor)
+//   dot agent-fleet open          render, then open fleet.html (the map: roster, channels, log kinds)
+//   dot agent-fleet setup <name>  print everything to create or repair one bot (stub, access, webhook, schedules, avatar)
+//
+// Bots boot their manual live from main via `tools.fleet.boot`, so a merged manual change reaches
+// every bot on its next run. Only the stub intro and loader line are pasted into a platform.
 
 export type Platform = "grokbot" | "devin";
 export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto" | "V3";
@@ -12,16 +19,6 @@ export type Phase = "V1" | "V2" | "V2 (first)" | "V2 shadow → V3 bounded auto"
  *   shadow       records the decision it would make; Kevin makes the real one
  */
 export type MergeMode = "never" | "on-approval" | "shadow";
-
-
-/** A bot that is (or was) running: a Board handle plus where its manual lives. */
-export interface Predecessor {
-  name: string;
-  handle: string;
-  /** Hand-written manual, kept frozen until the bot is retired. */
-  manual: string;
-  board: BoardAccount;
-}
 
 /** Webhook registration in Executor Board → Accounts. */
 export interface BoardAccount {
@@ -38,13 +35,15 @@ export interface Bot {
   platform: Platform;
   name: string;
   phase: Phase;
-  /** Why the name fits (naming.md). */
+  /**
+   * Why the name fits. Naming rules (Shoulders of Giants, locked 2026-12-18; Kevin is Newton):
+   * a real historical man; the one thing he's famous for is the bot's one job; recognizable to a
+   * PM; never reuse a retired name; easy to say and spell as a lowercase ASCII handle.
+   */
   why: string;
   /** Short status for the roster. */
   status: string;
   board: BoardAccount;
-  /** The tennis-named bot doing this job until this one is proven. Remove at retirement. */
-  liveAs?: Predecessor;
   /** Nothing dispatches to it over Board (only the tech lead gives it work). */
   workerOnly?: boolean;
   /** Has a manual template at manuals/<role>.md. */
@@ -67,6 +66,12 @@ export interface Bot {
   runs?: ScheduledRun[];
   /** Needs an incoming webhook registered in Board (woken by other bots). */
   wakeable?: boolean;
+  /** What to turn on under the bot's access settings, beyond what every bot on its platform gets (`setup`). */
+  access?: string[];
+  /** Bot secrets (Devin: the bot's own Secrets, seen inside as `secret:personal:<NAME>`). */
+  secrets?: string[];
+  /** Sent once in the bot's chat after it's created, before the readiness check. */
+  firstMessage?: string;
 }
 
 export interface ScheduledRun {
@@ -86,17 +91,28 @@ const WEEKDAYS = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
 const at = (days: string, h: number | string, m = 0) => `${days};BYHOUR=${h};BYMINUTE=${m}`;
 const hours = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i).join(",");
 
-export interface LegacyBot {
-  name: string;
-  platform: Platform;
-  replacedBy: string;
-  handle?: string;
-  manual?: string;
-  status: string;
-  /** Still running in parallel (counts as a predecessor in manuals). */
-  running: boolean;
-  board?: BoardAccount;
-}
+/** Where the Devin bots live: a Function Health sub-org whose GitHub covers SuppleCo and Function-Health. The SuppCo copies (org-55c927aacc88411392a8b728edfd4ff1) were archived 2026-12-22. */
+export const devinOrg = { name: "Engineering", id: "org-a94de963e237474b80860f8ebaf8546c" };
+
+/** What every bot on a platform gets, printed by `dot agent-fleet setup <name>` before the bot's own `access`. */
+export const platformSetup: Record<Platform, { create: string; access: string[]; secrets?: string; check: string }> = {
+  devin: {
+    create: `In Devin's ${devinOrg.name} org (\`${devinOrg.id}\`), create the bot.`,
+    access: [
+      "The `pruett` plugin: installed under Customize → Plugins → Personal (never Org) from `SuppleCo/ai-tools`, subpath `plugins/pruett`. Re-index it on the bot when `version` in `.plugins/devin/.devin-plugin/plugin.json` changes.",
+      "The `executor` MCP server. It reads `EXECUTOR_PAT` only from Kevin's own (\"Myself\") installation credential, so no bot needs it in Secrets.",
+    ],
+    secrets: "Paste values with no trailing newline (`tr -d '\\n' | pbcopy`). Inside the bot they're `secret:personal:<NAME>`, not env vars: the manual binds them into the exec env.",
+    check: "Boot your manual, then reply with a short readiness checklist: (1) the manual loaded, (2) the executor MCP works (tools.board.listAccounts({})), (3) you can read Linear and GitHub, (4) each secret your manual names is bound, (5) who you report back to. Flag anything missing.",
+  },
+  grokbot: {
+    create: "In Grokbot, create the bot.",
+    access: [
+      "Connectors are shared by every Grokbot bot. Once: the Executor MCP (`https://mcp.executor.sh/mcp`, Streamable HTTP, shows as `user-Executor--pruett-work`) for Linear, Mixpanel, Figma, Calendar, GitHub and the fleet apps; Slack comes from Grokbot's own `Slack--suppco` connector. Only the chief of staff may use Slack: the other manuals forbid it.",
+    ],
+    check: "Boot your manual, then reply with a short readiness checklist: (1) the executor MCP works (tools.board.listAccounts({}) and tools.memory.search({ query: \"kevin\", limit: 3 })), (2) you can read Linear, Mixpanel and Figma through executor, (3) your handle is registered in Board.",
+  },
+};
 
 /** One-word job title per role, shown as the bot's display name: "<Name> • <Title>". Locked 2026-12-18. */
 export const titles: Record<string, string> = {
@@ -105,7 +121,7 @@ export const titles: Record<string, string> = {
   "hill-climber": "Optimizer", lintsmith: "Lintsmith", merger: "Merger", prover: "Prover",
 };
 
-/** The shared avatar prompt each bot runs on itself (rendered per bot into setup/*.md); {figure}, {reference}, {expression}, {face}. */
+/** The shared avatar prompt each bot runs on itself (`dot agent-fleet setup <name>` prints it per bot); {figure}, {reference}, {expression}, {face}. */
 export const avatarPrompt =
   "Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of {figure}. {reference} Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.\n\n{face}";
 
@@ -132,8 +148,6 @@ const load = (trigger: string, fail: string) =>
   "; never work from a remembered or older manual.";
 const devinLoad = load;
 const grokLoad = load;
-
-const created = "Created; confirmed by Kevin 2026-12-18, not yet tested";
 
 const grokBoardLine = "Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })` (passing `afterMessageId` and `idemKey`).";
 const noSlack = "never use Slack (not even to read)";
@@ -190,9 +204,9 @@ export const bots: Bot[] = [
     },
     stub: [
       "You are {{self.name}} (`{{self.handle}}`), the Linear and Figma ticket shaper for Kevin's tickets.",
-      grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+      grokLoad("trigger or board wakeup", "report blocked to the chief of staff (`{{chief-of-staff.handle}}`)"),
       grokBoardLine,
-      "Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead ({{tech-lead.ref}}) before asking any question.",
+      "Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`{{tech-lead.handle}}`) before asking any question.",
     ].join("\n"),
   },
   {
@@ -209,6 +223,18 @@ export const bots: Bot[] = [
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
     status: "Moved to Engineering 2026-12-22; Board round trip and bootstrap passed; Friday sdlc-learn automation created",
     board: { registered: true, tested: "thr_7387f9098b" },
+    access: ["Linear", "GitHub: the target repos", "Slack (only once Kevin approves)"],
+    secrets: ["TYPESAFE_API_KEY"],
+    firstMessage: `Initialize your Memory Drive with the following structure, keeping MEMORY.md under 80 lines as an always-loaded index with pointers to the subfiles:
+
+1. MEMORY.md: your role ({{self.name}} / {{self.handle}}, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: {{chief-of-staff.handle}}), your Bot-to-Bot roster ({{builder.name}}, {{verifier.name}}, {{hill-climber.name}}, {{lintsmith.name}}, {{merger.name}}, {{prover.name}}), Executor tools.memory.* as the cross-platform system of record, and pointers to the 5 files below.
+2. portfolio/active.md: empty active-workstreams table with columns Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On.
+3. org/repos.md: Devin-specific repo pointers and caches only (default branch, verify skill health, known CI flakes, high-risk domains).
+4. org/channels-and-linear.md: Devin-specific Linear and Slack pointers (teams, workflow states, labels, Slack intake status).
+5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
+6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
+
+Take tickets Kevin hands you directly or that come over Board.`,
     manual: true,
     avatar: {
       figure: "Aristotle",
@@ -216,7 +242,7 @@ export const bots: Bot[] = [
       expression: "composed confident expression", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg", license: "Public domain", what: "Marble bust after Lysippos, Palazzo Altemps" },
     },
     stub: [
-      "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff ({{chief-of-staff.ref}}) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via the board.",
+      "You are {{self.name}} (`{{self.handle}}`), Kevin's Lead: tech lead, PRD keeper and SDLC orchestrator. The chief of staff (`{{chief-of-staff.handle}}`) is the only bot that pings Kevin; route \"needs Kevin\" moments to it via the board.",
       devinLoad("new thread or trigger", "stop and tell Kevin"),
       "Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: \"{{self.handle}}\", ... })` (passing `afterMessageId` and `idemKey`).",
       "Hard boundaries: delegate code to **{{builder.name}}** and verification to **{{verifier.name}}**; never touch other tech leads' tickets, PRs or Memory Drive; never run reserved `Gate:` actions without Kevin's explicit approval.",
@@ -232,6 +258,8 @@ export const bots: Bot[] = [
     why: "The engineer: \"Give me a lever and I'll move the world\"",
     status: "Recreated in Engineering 2026-12-22: readiness and dry dispatch passed (`agent_ro`, Function-Health git ok)",
     board: { registered: false, note: "Can't reply over Board by design; nothing should dispatch to it" },
+    access: ["GitHub: the target repos (push, open PRs)", "Linear (read)", "the build and test environment"],
+    secrets: ["STAGING_DATABASE_URL_RO"],
     workerOnly: true,
     manual: true,
     avatar: {
@@ -255,6 +283,8 @@ export const bots: Bot[] = [
     why: "The Turing test: is it really what it claims to be?",
     status: "Recreated in Engineering 2026-12-22: readiness and dry dispatch passed (`agent_ro`, Function-Health git ok)",
     board: { registered: false, note: "Same as builder" },
+    access: ["GitHub: the target repos (read, comment, resolve threads)", "Linear (read)", "staging and QA browser logins"],
+    secrets: ["STAGING_DATABASE_URL_RO"],
     workerOnly: true,
     manual: true,
     avatar: {
@@ -273,6 +303,7 @@ export const bots: Bot[] = [
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
       status: "Moved to Engineering 2026-12-22; Board round trip passed; daily scan and Friday retro automations created", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "daily-scan", when: "Weekdays 6pm ET", rrule: at(WEEKDAYS, 18) }, { id: "weekly-retro", when: "Fridays 3pm ET", rrule: at("FREQ=WEEKLY;BYDAY=FR", 15) }], manual: true, board: { registered: true, tested: "thr_30aacf2494" },
+      access: ["GitHub: the target repos (read) and SuppleCo/ai-tools (PRs to `evals/`)", "Linear (read)"],
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
@@ -285,6 +316,7 @@ export const bots: Bot[] = [
     { figure: "Thomas Edison", face: "Thomas Edison: swept-back gray hair, clean-shaven, strong brow, determined half-smile", expression: "determined half-smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Thomas_Edison2.jpg", license: "Public domain", what: "Photograph, Library of Congress" } },
     {
       status: "Recreated in Engineering 2026-12-22; readiness check via Aristotle passed", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
+      access: ["GitHub: the target repos (push, open PRs)", "Linear (read)", "the build and test environment"],
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the Optimizer: you build eval harnesses for a product component and improve it one measured PR at a time.",
         "Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to {{tech-lead.name}}.",
@@ -297,7 +329,7 @@ export const bots: Bot[] = [
       status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "process-meetings", when: "Hourly, weekdays 9am\u20137pm ET", rrule: at(WEEKDAYS, hours(9, 19)), paused: "Roam returns 403 until a Roam admin approves the token" }], manual: true, board: { registered: true, tested: "tsk_4eb8fa0714" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.",
-        grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+        grokLoad("trigger or board wakeup", "report blocked to the chief of staff (`{{chief-of-staff.handle}}`)"),
         grokBoardLine,
         "Hard boundaries: " + noSlack + "; you may join a meeting but never speak, unmute, turn on video, chat or react in it; never message a person; never write to Linear, Figma, Google Docs or Slack; skip 1:1s and private or HR meetings.",
       ].join("\n"),
@@ -306,10 +338,10 @@ export const bots: Bot[] = [
     "Father of the experimental method: measures instead of trusting authority",
     { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board and round trip passed 2026-12-21", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "daily-pulse", when: "Weekdays 8:15am ET", rrule: at(WEEKDAYS, 8, 15) }, { id: "due-audits", when: "Hourly, weekdays 8am\u20137pm ET", rrule: at(WEEKDAYS, hours(8, 19)) }], manual: true, board: { registered: true, tested: "thr_f4583c53aa" },
+      status: "Live; Board round trip passed 2026-12-21", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "daily-pulse", when: "Weekdays 8:15am ET", rrule: at(WEEKDAYS, 8, 15) }, { id: "due-audits", when: "Hourly, weekdays 8am\u20137pm ET", rrule: at(WEEKDAYS, hours(8, 19)) }], manual: true, board: { registered: true, tested: "thr_f4583c53aa" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
-        grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
+        grokLoad("trigger or board wakeup", "report blocked to the chief of staff (`{{chief-of-staff.handle}}`)"),
         grokBoardLine,
         "Hard boundaries: " + noSlack + "; read-only in Mixpanel; never invent causality (\"unknown\" and \"inconclusive\" are correct answers); never message a person.",
       ].join("\n"),
@@ -319,6 +351,7 @@ export const bots: Bot[] = [
     { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
       status: "Recreated in Engineering 2026-12-22; readiness via Aristotle and Bot-to-Bot from Darwin passed; Monday stale-sweep automation created", usedBy: ["tech-lead", "fleet-coach"], runs: [{ id: "stale-docs-sweep", when: "Mondays 9am ET", rrule: at("FREQ=WEEKLY;BYDAY=MO", 9) }], manual: true, workerOnly: true, board: { registered: false },
+      access: ["GitHub: the target repos (push, open PRs)", "Linear (read)", "the build and test environment"],
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
         "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
@@ -329,6 +362,7 @@ export const bots: Bot[] = [
     { figure: "Johannes Gutenberg", face: "Johannes Gutenberg: long forked beard, fur-trimmed cap, serious steady gaze", expression: "serious steady gaze", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg", license: "Public domain", what: "Posthumous copper engraving" } },
     {
       status: "Recreated in Engineering 2026-12-22, shadow mode; read-only readiness check passed (autonomy `shadow`, staging releases readable)", usedBy: ["tech-lead"], manual: true, workerOnly: true, merge: "shadow", board: { registered: false },
+      access: ["GitHub: the target repos (read checks and threads; no merge rights)", "Linear (read)"],
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
@@ -341,6 +375,7 @@ export const bots: Bot[] = [
     { figure: "Euclid", face: "Euclid: long gray beard, receding hair, calm focused eyes, faint smile", expression: "faint smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/7/73/Italian_-_Euclid_-_Google_Art_Project.jpg", license: "Public domain", what: "Italian painting, Google Art Project" } },
     {
       status: "Recreated in Engineering 2026-12-22; readiness check via Aristotle passed; TLA+ and Lean not preinstalled", usedBy: ["tech-lead"], manual: true, workerOnly: true, board: { registered: false },
+      access: ["GitHub: the target repos (push, open PRs)", "Linear (read)", "the build and test environment"],
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the prover: you model high-risk workflows in TLA+, model-check them, turn counterexamples into tests, and tutor Kevin.",
         "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
@@ -348,30 +383,18 @@ export const bots: Bot[] = [
     }),
 ];
 
-export const legacy: LegacyBot[] = [
-  { name: "Sampras", platform: "grokbot", replacedBy: "chief-of-staff", handle: "sampras-grok", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "McEnroe", platform: "grokbot", replacedBy: "shaper", handle: "mcenroe-grok", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "Federer", platform: "devin", replacedBy: "tech-lead", handle: "federer-devin", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "Alcaraz", platform: "devin", replacedBy: "builder", handle: "alcaraz-devin", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "Djokovic", platform: "devin", replacedBy: "verifier", handle: "djokovic-devin", status: "Deleted 2026-12-18 at cutover", running: false },
-  { name: "Ava", platform: "grokbot", replacedBy: "chief-of-staff", handle: "ava-grok", status: "`ava-grok` removed from Relay 2026-12-18; bot likely deleted", running: false },
-  { name: "K2", platform: "devin", replacedBy: "tech-lead", handle: "k2-devin", status: "Retired 2026-12-21", running: false },
-  { name: "Builder", platform: "devin", replacedBy: "builder", status: "Retired 2026-12-21 with K2", running: false },
-  { name: "Verifier", platform: "devin", replacedBy: "verifier", status: "Retired 2026-12-21 with K2", running: false },
-];
-
 /**
  * How a message travels. `none` records a link that must not exist.
  *   slack       Kevin's front door (Grokbot's Slack connector)
  *   board       Executor's Board app: wakes a bot on either platform
  *   bot-to-bot  Devin's own Bot-to-Bot; must match `usedBy` (render.ts checks)
- *   ledger      the shared append-only ledger (Mnemosyne)
+ *   ledger      Board's shared append-only log
  */
 export type Via = "slack" | "board" | "bot-to-bot" | "ledger" | "none";
 
 /**
  * Who talks to whom. Endpoints are role ids, or `kevin`, `harnesses` (the local harnesses),
- * `ledger`, `all` (every bot). render.ts writes these to topology.md and fleet.html.
+ * `ledger`, `all` (every bot). render.ts draws them in fleet.html.
  */
 export interface Channel {
   from: string[];
@@ -381,7 +404,7 @@ export interface Channel {
   both?: boolean;
   /** `from` lists alternatives ("a or b"), not a group. */
   either?: boolean;
-  /** The Channel column in topology.md when the default label for `via` isn't enough (markdown). */
+  /** The channel label in fleet.html when the default for `via` isn't enough (markdown). */
   how?: string;
   note: string;
 }

@@ -1,72 +1,10 @@
-# Devin plugin
+# `pruett` Devin plugin
 
-Personal [Devin plugin](https://docs.devin.ai/cli/extensibility/plugins/overview). It lives under a dot-directory so `dot link` doesn't stow it into `~`.
+Generated; don't edit here. `skills/sdlc-*` come from `.skills/` (`dot skills sync`) and `skills/bot-*`
+from `.agent-fleet/` (`dot agent-fleet render`) in `pruett/dotfiles`. Pushes to `main` mirror this
+folder one-way to `SuppleCo/ai-tools` `plugins/pruett` (`publish-devin-plugin.yml`, or
+`dot skills publish`); never edit it there.
 
-```
-.devin-plugin/plugin.json   manifest (only `name` is required)
-skills/sdlc-*/              7 SDLC phase skills (rendered from `.skills/` via `dot skills sync`)
-skills/bot-*/               Devin bot operating manuals, generated from .agent-fleet/manuals/ by `dot agent-fleet render`:
-                            Giants fleet (`bot-aristotle`, `bot-archimedes`, `bot-turing`, `bot-darwin`, `bot-edison`,
-                            `bot-hammurabi`, `bot-gutenberg`, `bot-euclid`)
-```
-
-Fleet roster, topology, Devin UI stubs, permissions and bootstrap prompts live in
-`.agent-fleet/` in `pruett/dotfiles` (setup: `.agent-fleet/setup/devin.md`).
-
-21 skills total (`sdlc-*` and `bot-*`), with no mirrored vendor sub-skills.
-
-## Sharing skills with `~/.agents/skills`
-
-Two patterns:
-
-1. **Conditional template (different for local vs. Devin Cloud):** put the canonical file in
-   `.skills/<name>/` using `<!-- if:local -->` / `<!-- if:devin -->` / `<!-- else -->` /
-   `<!-- endif -->` blocks, then run `dot skills sync` (or `dot link`) to render both
-   `home/.agents/skills/<name>/` and `.plugins/devin/skills/<name>/` (used by the 7 `sdlc-*` skills).
-2. **Devin-only skill (`bot-*`, or listed in `devin_only_skills`):** lives directly in
-   `.plugins/devin/skills/<name>/` and is skipped by `link_plugin_skills` so local harnesses are
-   unaffected (used by the `bot-*` manuals). Any other skill placed here is symlinked back into
-   `home/.agents/skills/<name>/` by `dot link`. (To mirror an upstream vendor skill from
-   `home/.agents/skills/` into the plugin, add its name to `devin_shared_skills` in
-   `dot/lib/links.sh`; currently empty.)
-
-## Publish to `SuppleCo/ai-tools` (`pruett` plugin)
-
-This plugin is mirrored **one-way** from `pruett/dotfiles` to `SuppleCo/ai-tools` under
-`plugins/pruett/` (plugin name `pruett`) so Devin bots get `.mcp.json` (`executor` MCP), plugin
-slash-skills, and runnable scripts (like `sdlc-triage/scripts/classify.mjs`):
-
-```bash
-dot skills sync                 # render .skills/ templates into home/.agents/skills/ and .plugins/devin/skills/
-dot skills publish [--dry-run]  # open/update one-way sync PR to SuppleCo/ai-tools
-```
-
-`pruett/dotfiles` is the single source of truth — never edit `plugins/pruett/` directly in
-`SuppleCo/ai-tools`. Bots proposing manual, roster, or SDLC skill changes open PRs straight against
-`pruett/dotfiles` via `tools.fleet.proposeChange`
-(`.github/workflows/generate-fleet-instructions.yml` auto-renders generated files onto the PR branch).
-
-Pushes to `pruett/dotfiles` `main` touching `.plugins/devin/**`, `.agent-fleet/**`, `.skills/**`,
-or `dot/lib/links.sh` run `.github/workflows/publish-devin-plugin.yml` automatically (requires the
-`AI_TOOLS_PR_TOKEN` repo secret scoped to `SuppleCo/ai-tools`).
-
-## Install
-
-CLI (Personal scope by default):
-
-```bash
-devin plugins install SuppleCo/ai-tools#plugins/pruett
-devin plugins update pruett   # re-fetch latest HEAD
-```
-
-Web app: **Customize → Plugins → Personal → Add plugin → From repository**, then enter
-`https://github.com/SuppleCo/ai-tools` with subpath `plugins/pruett`. Never install it at
-Organization scope.
-
-New cloud sessions pick up merges to `SuppleCo/ai-tools` `main`. Use **Reindex plugins** in plugin
-settings to refresh the Customize listing.
-
-## Automations
-
-Devin Automations (schedule, Slack, GitHub, Linear and webhook triggers) are set up in the web app, not shipped in a plugin. See https://docs.devin.ai/product-guides/automations.
-
+Install at Personal scope, never Organization: `devin plugins install SuppleCo/ai-tools#plugins/pruett`,
+or in the web app Customize → Plugins → Personal, subpath `plugins/pruett`. Each bot's setup:
+`dot agent-fleet setup <bot>`.

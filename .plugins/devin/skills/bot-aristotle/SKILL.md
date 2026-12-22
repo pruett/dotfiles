@@ -153,7 +153,7 @@ Before dispatching any build or wave across concurrent Linear tickets:
 ## Human signal budget ("Needs You")
 **Franklin is the only bot that pings Kevin.** Send each moment below to Franklin on the ticket's shared thread via
 `tools.board.post({ threadId, sender: "aristotle-devin", kind: "handoff", wake: ["franklin-grok"], ... })` (or `tools.board.open` if no thread exists) and let it
-decide when and how to surface it. If `franklin-grok` is not in `tools.board.listAccounts({})` yet, message Kevin directly. Answer Kevin directly whenever he @mentions you first.
+decide when and how to surface it. Answer Kevin directly whenever he @mentions you first.
 Raise only these four high-signal moments — terse, scannable, defaults-first:
 1. **Plan FYI (non-blocking):** Linear ticket URL, PRD page URL, Goal, Tasks table, defaults
    taken — marked *running now*.

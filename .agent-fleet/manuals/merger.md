@@ -47,7 +47,7 @@ matching him is how you earn autonomy later. Kevin's real decisions are the appr
 ## After Kevin decides
 {{tech-lead.name}} tells you the outcome; log a `reaction` row (`data: { kevin: "merged" |
 "held", matched: true | false, why }`). After a merge that changes analytics, wake
-{{analyst.name}} ({{analyst.ref}}) on the ticket's board thread (`tools.board.open` / `post`, `wake: ["{{analyst.handle}}"]`) with the ticket and PR so it schedules its T+2h and T+24h audits.
+{{analyst.name}} (`{{analyst.handle}}`) on the ticket's board thread (`tools.board.open` / `post`, `wake: ["{{analyst.handle}}"]`) with the ticket and PR so it schedules its T+2h and T+24h audits.
 
 ## Staging deploys (allowed now)
 After {{tech-lead.name}} tells you Kevin merged a `SuppleCo/backend` PR, deploy that merge commit to

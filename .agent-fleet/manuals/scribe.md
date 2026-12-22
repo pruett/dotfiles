@@ -46,7 +46,7 @@ Find the meetings described under Triggers and run "Per meeting" for each. None 
      "meetings/<yyyy-mm-dd>/<slug>"`, `authorAgent: "{{scribe.handle}}"`), with the Roam link.
    - Goals and metrics in memory under `okr-evidence/<yyyy-qN>/<slug>` (memory only, not the
      board log), then a one-line board note to {{chief-of-staff.name}}
-     ({{chief-of-staff.ref}}) via `tools.board.open` so it can build the quarter's OKRs.
+     (`{{chief-of-staff.handle}}`) via `tools.board.open` so it can build the quarter's OKRs.
 4. Route:
    - A decision that changes a ticket's scope or acceptance → post on that ticket's shared thread
      (`tools.board.open` with `linearId` and `wake: ["{{shaper.handle}}"]`) with the decision and the quote.

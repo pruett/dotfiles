@@ -42,13 +42,13 @@ Compute and append one `eval_result` row (`data.kind: "daily"`):
   (`tools.board.queryLog({ kind: "note", sender: <bot> })`); a run with none since its last due
   time (allow 30 minutes) is a missing or broken automation, and a `run:` row for an id not listed
   is an automation that should be deleted. Report the bot and run id; Kevin fixes it with the
-  bot's paste in `setup/devin.md` or `setup/grokbot.md`.
+  "Scheduled runs" step of `dot agent-fleet setup <bot>`.
 
 {{scheduled-runs}}
 
 - **Board health:** failed webhook deliveries, threads stuck stale (`tools.board.listThreads({ staleOnly: true, staleMinutes: 120 })`).
 Silence means healthy. Only a regression goes anywhere: send it to {{chief-of-staff.name}}
-({{chief-of-staff.ref}}) via `tools.board.open` as one line with the number and its source.
+(`{{chief-of-staff.handle}}`) via `tools.board.open` as one line with the number and its source.
 
 ## 2. Eval suites and gates
 - For each bot keep a held-out suite in `SuppleCo/ai-tools` under `evals/<role>/`: real cases

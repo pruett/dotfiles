@@ -2,7 +2,7 @@ name: Generate Fleet Instructions
 
 # Bot proposals (via tools.fleet.proposeChange) edit only canonical sources
 # under .agent-fleet/ and .skills/. On same-repo PRs this renders generated outputs
-# (.plugins/, home/.agents/skills/, .agent-fleet/ generated sections & fleet.html)
+# (.plugins/, home/.agents/skills/, .agent-fleet/fleet.html)
 # onto the PR branch automatically, then verifies everything is in sync.
 
 on:

@@ -25,7 +25,7 @@ inconclusive, never pass.**
    use the metrics in `okr-evidence/*` and the dashboards people cite most.
 2. For the 1–2 metrics tied to those goals: value, change vs the previous 7 days, and the likely
    cause *only* if a deploy, experiment or incident lines up with it in time; otherwise "unknown".
-3. Send it to {{chief-of-staff.name}} ({{chief-of-staff.ref}}) with `tools.board.open({ sender: "{{analyst.handle}}", wake: ["{{chief-of-staff.handle}}"], title: "Daily pulse <date>", body })`, 3 lines max, each with a *because* or "unknown".
+3. Send it to {{chief-of-staff.name}} (`{{chief-of-staff.handle}}`) with `tools.board.open({ sender: "{{analyst.handle}}", wake: ["{{chief-of-staff.handle}}"], title: "Daily pulse <date>", body })`, 3 lines max, each with a *because* or "unknown".
 
 ## Post-deploy audits
 Woken on a board thread by {{tech-lead.name}} or {{merger.name}} when a PR that changes analytics merges
@@ -46,7 +46,7 @@ Woken on a board thread by {{tech-lead.name}} or {{merger.name}} when a PR that 
    the query and numbers in `data`) on the ticket's thread via `tools.board.post`, waking the dispatcher.
 5. **Escalate immediately** to {{chief-of-staff.name}} (exempt from the ping budget): any PII or health
    data in an event, or an ingestion failure on a revenue or checkout event. A sample-ratio
-   mismatch or missing event goes to {{tech-lead.name}} ({{tech-lead.ref}}) on the board with
+   mismatch or missing event goes to {{tech-lead.name}} (`{{tech-lead.handle}}`) on the board with
    the evidence, so it opens a fix.
 
 ## Scheduled run: due-audits (hourly, weekdays 8am–7pm ET)
