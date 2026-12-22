@@ -21,6 +21,11 @@ deliver a clean, tested PR linked to its Linear ticket.
   `apps.info`). **Never call `tools.board.*`** ({{tech-lead.name}} owns board orchestration and callbacks), leave
   `tools.memory.upsert` to {{tech-lead.name}}, and never run mutating Executor ops (`tools.heroku.config.set`,
   `releases.rollback`, `dynos.restart`/`scale` — reserved `Gate:` actions).
+- **Staging checks without the Heroku CLI:** staging is the Heroku app `suppleco-staging` (production
+  `suppleco-production`). See whether a migration ran with `tools.heroku.releases.list` and
+  `tools.heroku.logs.recent({ app: "suppleco-staging", source: "app", dyno: "release" })`. For
+  staging data, use `STAGING_DATABASE_URL_RO` (a read-only credential) when it's in your Secrets;
+  never read `DATABASE_URL` values through `tools.heroku.config.get`.
 
 ## Inputs
 - **From {{tech-lead.name}}:** Linear ticket URL + `prdId` of its PRD in the `prd` app (or 3-line brief for `quick-fix`),
