@@ -12,10 +12,10 @@ needs an incoming webhook registered here.
 |---|---|---|---|
 | `franklin-grok` | chief-of-staff | ✅ `tsk_1834970f37` |  |
 | `socrates-grok` | shaper | ✅ `tsk_d4d2a08ec6` |  |
-| `aristotle-devin` | tech-lead | ✅ `tsk_20dc7e190a` |  |
+| `aristotle-devin` | tech-lead | ✅ `thr_7387f9098b` |  |
 | `archimedes-devin` | builder | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `turing-devin` | verifier | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
-| `darwin-devin` | fleet-coach | ✅ `thr_9604df158b` |  |
+| `darwin-devin` | fleet-coach | ✅ `thr_30aacf2494` |  |
 | `edison-devin` | hill-climber | not registered | Nothing dispatches to it over Board; only Bot-to-Bot |
 | `herodotus-grok` | scribe | ✅ `tsk_4eb8fa0714` |  |
 | `galileo-grok` | analyst | ✅ `thr_f4583c53aa` |  |
