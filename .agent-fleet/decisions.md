@@ -2,6 +2,14 @@
 
 Newest first. Each line: what was decided, and why.
 
+## 2026-12-22
+- **Devin fleet stays in the SuppCo sub-org for now.** Engineering has everything the bots need
+  (SuppleCo and Function-Health GitHub, fh-common), but Devin Bots appear scoped to one org, so
+  teammates' SuppCo bots (e.g. Jeeves's group chat with Turing) couldn't reach them. Instead ask a
+  Devin admin to add Function-Health to SuppCo's GitHub connection (or make it enterprise-wide);
+  move with everyone when SuppCo merges into Engineering. Until then, Function-Health work runs as
+  ad-hoc Engineering sessions via `tools.board.spawnDevin`.
+
 ## 2026-12-21
 - **Devin never touches Kevin's private `pruett/*` repos.** The Function Health Devin org only
   allows the SuppleCo and Function-Health GitHub orgs, so `pruett/executor-apps` stays out of reach
