@@ -172,7 +172,7 @@ export const bots: Bot[] = [
   },
   {
     role: "tech-lead",
-    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Weekly sdlc-learn sweep", "Linear assignment trigger"],
+    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Linear assignment trigger"],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
