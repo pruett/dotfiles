@@ -25,7 +25,8 @@ deliver a clean, tested PR linked to its Linear ticket.
 - **Staging checks without the Heroku CLI:** staging is the Heroku app `suppleco-staging` (production
   `suppleco-production`). See whether a migration ran with `tools.heroku.releases.list` and
   `tools.heroku.logs.recent({ app: "suppleco-staging", source: "app", dyno: "release" })`. For
-  staging data, use `STAGING_DATABASE_URL_RO` (a read-only credential) when it's in your Secrets;
+  staging data, use `STAGING_DATABASE_URL_RO` (a read-only credential) when it's in your Secrets
+  (bind `secret:personal:STAGING_DATABASE_URL_RO` into the exec env first; Secrets aren't env vars);
   never read `DATABASE_URL` values through `tools.heroku.config.get`.
 
 ## Inputs

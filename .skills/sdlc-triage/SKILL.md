@@ -39,6 +39,8 @@ node scripts/classify.mjs \
   [--labels "<Linear labels>"]
 ```
 Or pipe a JSON object (`{ title, body, repo, labels, comments }`) on stdin.
+Devin bot Secrets are not in the environment: bind `secret:personal:TYPESAFE_API_KEY` into the
+command's exec env as `TYPESAFE_API_KEY` (strip any trailing newline) before running it.
 <!-- endif -->
 
 If `classify.mjs` fails (missing `TYPESAFE_API_KEY`, network error, or non-2xx API response),
