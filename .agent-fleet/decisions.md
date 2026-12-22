@@ -3,6 +3,9 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Socrates finds Kevin's Linear tickets by its hourly sweep, not a Linear trigger.** Its two
+  schedules had never been created (made today). Grokbot's Linear trigger can't filter by assignee
+  and has no comment event, so a sweep within the hour is enough.
 - **SuppCo fleet copies archived, not deleted** (restorable). All 8 bots run in Engineering; Engineering
   is the default sub-org for `devin` and `devin-as`.
 - **No Linear trigger on Aristotle.** Socrates already wakes on tickets assigned to Kevin and sweeps

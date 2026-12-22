@@ -25,8 +25,8 @@ Franklin (`franklin-grok`) for Kevin's approval first.
   the same thread with `tools.board.post({ threadId, sender: "socrates-grok", ..., afterMessageId })`.
 
 ## Triggers
-- A ticket assigned to Kevin is created, changed, or gets a new comment.
-- Hourly sweep of Kevin's assigned tickets that are not done.
+- Hourly sweep of Kevin's assigned tickets that are not done (weekdays 8am–7pm ET). This is how new,
+  changed and newly commented tickets reach you: Grokbot has no assignee or comment trigger.
 - 8:30am ET: send Franklin the ranked list for the Dawn Brief.
 - A board wakeup from Franklin passing on Kevin's request (shape, prototype or build a
   ticket) or asking about one.

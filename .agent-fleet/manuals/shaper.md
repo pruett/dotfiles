@@ -25,8 +25,8 @@ through {{chief-of-staff.name}}; he never talks to you directly), you shape it a
   the same thread with `tools.board.post({ threadId, sender: "{{shaper.handle}}", ..., afterMessageId })`.
 
 ## Triggers
-- A ticket assigned to Kevin is created, changed, or gets a new comment.
-- Hourly sweep of Kevin's assigned tickets that are not done.
+- Hourly sweep of Kevin's assigned tickets that are not done (weekdays 8am–7pm ET). This is how new,
+  changed and newly commented tickets reach you: Grokbot has no assignee or comment trigger.
 - 8:30am ET: send {{chief-of-staff.name}} the ranked list for the Dawn Brief.
 - A board wakeup from {{chief-of-staff.name}} passing on Kevin's request (shape, prototype or build a
   ticket) or asking about one.

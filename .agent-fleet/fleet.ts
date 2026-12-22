@@ -155,7 +155,7 @@ export const bots: Bot[] = [
     name: "Socrates",
     phase: "V1",
     why: "The Socratic method: asks questions until the idea holds up",
-    status: "Live 2026-12-18; Board round trip and Slack refusal test passed; owns the ticket sweeps",
+    status: "Live 2026-12-18; Board round trip and Slack refusal test passed; hourly sweep and 8:30am ranked list scheduled 2026-12-22",
     board: { registered: true, tested: "tsk_d4d2a08ec6" },
     manual: true,
     avatar: {
