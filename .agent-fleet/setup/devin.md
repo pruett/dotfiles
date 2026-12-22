@@ -6,9 +6,10 @@ is in [`grokbot.md`](grokbot.md). Every Giants bot loads its manual live from `p
 one-way PR to `SuppleCo/ai-tools`) wires the `executor` MCP server and mirrors plugin slash-skills
 and scripts.
 
-Standing setup for the 3-bot Devin Enterprise architecture (Fusion model). One triad per Function
-Health sub-org (SuppCo `org-55c927aacc88411392a8b728edfd4ff1`; clone the same stubs for
-Engineering `org-a94de963e237474b80860f8ebaf8546c`).
+Standing setup for the Devin bots. Home org: the Function Health **Engineering** sub-org
+(`org-a94de963e237474b80860f8ebaf8546c`), whose GitHub covers both SuppleCo and Function-Health.
+The bots move there from SuppCo (`org-55c927aacc88411392a8b728edfd4ff1`) one at a time starting
+2026-12-22 (`../decisions.md`); `fleet.ts` status says which have moved.
 
 ## Plugin & live manual loading
 
@@ -157,12 +158,14 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 1. **Plugin (Personal scope — never Org scope):** Install `SuppleCo/ai-tools` subpath
    `plugins/pruett` under **Customize → Plugins → Personal** so it stays isolated to Kevin's
    sessions and bots. Re-index it on each bot after every plugin merge (see above). The plugin bundles
-   `.mcp.json` pointing at the `executor` MCP server (`org/pruett-work`), which reads
-   `EXECUTOR_PAT` from each bot's Secrets — mint **one** Executor PAT and paste that same value
-   into each bot's Secrets (Devin isolates bot secrets per bot).
-   Ad-hoc sessions (`tools.board.spawnDevin`, e.g. in Engineering) don't read Secrets for this:
-   connect the `executor` MCP server under the org's MCP settings and save `EXECUTOR_PAT` on that
-   installation, or the session can't post back to Board. Done for Engineering 2026-12-22.
+   `.mcp.json` pointing at the `executor` MCP server (`org/pruett-work`). The server reads
+   `EXECUTOR_PAT` only from the credential saved on its MCP installation, never from a session,
+   org or bot Secret. Save it once on Kevin's own ("Myself") executor MCP installation; then on
+   each bot, under *What it can access*, turn on both the `pruett` plugin and the `executor` MCP
+   server, which reuses that credential (tested on Aristotle in Engineering, 2026-12-22). Installing
+   the plugin for "Myself" alone does **not** reach bots: a bot without its own access shows no
+   `executor` server. No bot needs `EXECUTOR_PAT` in its Secrets. Ad-hoc sessions
+   (`tools.board.spawnDevin`) use the same "Myself" installation. Done for Engineering 2026-12-22.
 2. **Bot-to-Bot** (generated from `usedBy` in `fleet.ts`). One-way only: a bot reaches only the
    bots in its row. Never give a Giants bot access to the tennis or legacy bots, or the reverse.
 
@@ -179,7 +182,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 | Euclid | Kevin, **Aristotle** | none |
 <!-- /fleet:bot-to-bot -->
 
-3. **Other access** (*What it can access*), every bot: `pruett` plugin and `EXECUTOR_PAT`. Plus:
+3. **Other access** (*What it can access*), every bot: the `pruett` plugin and the `executor` MCP server (step 1). Plus:
    - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
      `pruett/dotfiles` via `tools.fleet.proposeChange`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved).
