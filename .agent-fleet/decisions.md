@@ -3,6 +3,14 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Move to Engineering paused; the fleet stays in SuppCo for the foreseeable future.** All 8 bots
+  were recreated and verified in Engineering (webhooks created on Aristotle and Darwin), but the
+  Engineering org ran out of credits before the Board switch. Its credits are shared with every
+  Function Health engineer, so the fleet would compete with them and stop whenever the pool runs
+  dry. Board still points at the SuppCo bots; the Engineering copies sit idle. Kept from the
+  attempt: bots reach Executor through the `executor` MCP access on each bot (reusing Kevin's
+  "Myself" credential), not a Secret; and the SuppCo backend blueprint fails in Engineering
+  because Linuxbrew is on PATH there.
 - **Devin fleet moves to the Engineering sub-org today** (reverses "stays in SuppCo for now",
   below). SuppCo's GitHub connection covers only SuppleCo, so the org-required fh-common plugin
   403s on every SuppCo session and no SuppCo bot can touch `Function-Health/*`; Engineering's
