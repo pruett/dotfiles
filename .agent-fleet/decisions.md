@@ -3,6 +3,8 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Grokbot schedules were never created; made 2026-12-22.** Franklin's Dawn Brief (8:45am) and
+  Socrates's sweep and ranked list existed only in `fleet.ts`. Galileo's pulse was the only one running.
 - **Socrates finds Kevin's Linear tickets by its hourly sweep, not a Linear trigger.** Its two
   schedules had never been created (made today). Grokbot's Linear trigger can't filter by assignee
   and has no comment event, so a sweep within the hour is enough.

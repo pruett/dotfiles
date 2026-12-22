@@ -132,7 +132,7 @@ export const bots: Bot[] = [
     name: "Franklin",
     phase: "V1",
     why: "Diplomat and America's first Postmaster General: every message to Kevin goes through him",
-    status: "Live 2026-12-18; Board round trip passed; owns the Dawn Brief",
+    status: "Live 2026-12-18; Board round trip passed; Dawn Brief scheduled 2026-12-22 (weekdays 8:45am ET)",
     board: { registered: true, tested: "tsk_1834970f37" },
     manual: true,
     avatar: {

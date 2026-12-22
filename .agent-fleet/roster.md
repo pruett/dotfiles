@@ -14,7 +14,7 @@ under their tennis names until each is recreated under its Giants name (`rollout
 <!-- fleet:roster -->
 | Role id | Title | Role | Platform | Name | Board handle | Manual | Phase | Status | Live today as |
 |---|---|---|---|---|---|---|---|---|---|
-| `chief-of-staff` | Wingman | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Live 2026-12-18; Board round trip passed; owns the Dawn Brief |  |
+| `chief-of-staff` | Wingman | Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin | Grokbot | **Franklin** | `franklin-grok` | `bot-franklin` | V1 | Live 2026-12-18; Board round trip passed; Dawn Brief scheduled 2026-12-22 (weekdays 8:45am ET) |  |
 | `shaper` | Shaper | Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only) | Grokbot | **Socrates** | `socrates-grok` | `bot-socrates` | V1 | Live 2026-12-18; Board round trip and Slack refusal test passed; hourly sweep and 8:30am ranked list scheduled 2026-12-22 |  |
 | `tech-lead` | Lead | Tech lead, single writer of the Living PRD, orchestrates builder and verifier | Devin | **Aristotle** | `aristotle-devin` | `bot-aristotle` | V1 | Moved to Engineering 2026-12-22; Board round trip and bootstrap passed; Friday sdlc-learn automation created |  |
 | `builder` | Builder | Implements one task, opens the PR | Devin | **Archimedes** | `archimedes-devin`¹ | `bot-archimedes` | V1 | Recreated in Engineering 2026-12-22: readiness and dry dispatch passed (`agent_ro`, Function-Health git ok) |  |
