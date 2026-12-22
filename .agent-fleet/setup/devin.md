@@ -6,10 +6,10 @@ is in [`grokbot.md`](grokbot.md). Every Giants bot loads its manual live from `p
 one-way PR to `SuppleCo/ai-tools`) wires the `executor` MCP server and mirrors plugin slash-skills
 and scripts.
 
-Standing setup for the Devin bots. Home org: the Function Health **SuppCo** sub-org
-(`org-55c927aacc88411392a8b728edfd4ff1`). A full copy of the 8 bots also exists, idle and not
-registered in Board, in **Engineering** (`org-a94de963e237474b80860f8ebaf8546c`) from the paused
-2026-12-22 move (`../decisions.md`).
+Standing setup for the Devin bots. Home org: the Function Health **Engineering** sub-org
+(`org-a94de963e237474b80860f8ebaf8546c`), whose GitHub covers both SuppleCo and Function-Health.
+The bots moved there from SuppCo (`org-55c927aacc88411392a8b728edfd4ff1`) on 2026-12-22
+(`../decisions.md`); the SuppCo copies are paused.
 
 ## Plugin & live manual loading
 

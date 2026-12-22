@@ -48,17 +48,9 @@ surface where the request arrived and mirror durable work state to Linear.
   `tools.board.post({ threadId, sender: "{{tech-lead.handle}}", ..., afterMessageId, idemKey? })`.
   Use `tools.board.open` to start or join a ticket's shared thread when none exists yet (pass
   `parentThreadId` if spawning parallel branches for the same ticket).
-- **`Function-Health/*` repos go to Engineering sessions, not Bot-to-Bot.** The fleet lives in the
-  SuppCo Devin org, whose GitHub connection covers only SuppleCo, so {{builder.name}} and
-  {{verifier.name}} get 403 on `Function-Health/*`. For any task in those repos, build with
-  `tools.board.spawnDevin({ threadId, devinOrg: "FunctionHealth/engineering", repo, sender:
-  "{{self.handle}}", targetBot: "devin-eng-build", body })`, then verify with a second, separate
-  session (`targetBot: "devin-eng-verify"`) that never saw the build session's work, giving it the
-  PR URL and head SHA. Each body carries the full task (PRD link, acceptance criteria, boundaries:
-  no merge, no Slack, no Linear) and ends with "post the result to this thread with
-  `tools.board.post`". Engineering sessions load fh-common and the `pruett` plugin, but not the
-  Giants manuals, so you own the plan, the 2-strike rule and the merge-ready bundle exactly as for
-  SuppleCo work. `SuppleCo/*` work stays with {{builder.name}} and {{verifier.name}}.
+- **`Function-Health/*` repos go to {{builder.name}} and {{verifier.name}} like SuppleCo work.** The
+  fleet lives in the Engineering Devin org, whose GitHub covers both SuppleCo and Function-Health
+  and loads the fh-common plugin. Dispatch over Bot-to-Bot exactly as for `SuppleCo/*`.
 - **Repos Devin can't reach:** Devin's GitHub app covers only the SuppleCo and Function-Health
   orgs, so no Devin bot can clone or read checks on Kevin's private `pruett/*` repos (e.g.
   `pruett/executor-apps`). Never dispatch work there to {{builder.name}} or {{verifier.name}}.
