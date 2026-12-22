@@ -3,6 +3,8 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **SuppCo fleet copies archived, not deleted** (restorable). All 8 bots run in Engineering; Engineering
+  is the default sub-org for `devin` and `devin-as`.
 - **No Linear trigger on Aristotle.** Socrates already wakes on tickets assigned to Kevin and sweeps
   them hourly; work reaches Aristotle through Socrates → Franklin (Kevin's approval) → Board. A
   direct Linear trigger would skip shaping and approval. It was listed in `fleet.ts` but never set up.

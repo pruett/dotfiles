@@ -9,7 +9,7 @@ and scripts.
 Standing setup for the Devin bots. Home org: the Function Health **Engineering** sub-org
 (`org-a94de963e237474b80860f8ebaf8546c`), whose GitHub covers both SuppleCo and Function-Health.
 The bots moved there from SuppCo (`org-55c927aacc88411392a8b728edfd4ff1`) on 2026-12-22
-(`../decisions.md`); the SuppCo copies are paused.
+(`../decisions.md`); the SuppCo copies are archived (restorable).
 
 ## Plugin & live manual loading
 
