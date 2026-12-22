@@ -3,6 +3,16 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Scheduled runs live in the repo, not in Grokbot or Devin.** Two failures today came from
+  instructions kept only on the platforms: Franklin's Monday routine still called the deleted
+  `relay` app, and four schedules in `fleet.ts` had never been created. Now `runs` in `fleet.ts`
+  holds each run (id, rrule); the platform automation's whole message is `Scheduled run: <id>`;
+  the steps are a `## Scheduled run: <id>` section in the manual (render fails if one is missing);
+  `setup/*.md` has a generated paste per bot that makes its schedules match exactly; each run logs
+  `run:<id>` and Darwin's daily scan flags runs that didn't happen.
+- **Aristotle owns the SUP-5158 weekly readiness tick** (Mondays 9am ET), replacing Franklin's
+  `sup-5158-agent-readiness-weekly-check` routine. It reports through Franklin until the loop is
+  live (production backend deploy + web#2933), then runs the PRD's loop tick itself.
 - **Grokbot schedules were never created; made 2026-12-22.** Franklin's Dawn Brief (8:45am) and
   Socrates's sweep and ranked list existed only in `fleet.ts`. Galileo's pulse was the only one running.
 - **Socrates finds Kevin's Linear tickets by its hourly sweep, not a Linear trigger.** Its two

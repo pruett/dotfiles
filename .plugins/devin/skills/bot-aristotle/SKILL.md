@@ -189,12 +189,29 @@ Fleet rather than `gh pr merge`:
    `tools.heroku.builds.create` yourself, and never deploy to production.
 Never merge a PR from another tech lead's ticket.
 
-## Weekly learning sweep
-On your weekly scheduled run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
+## Scheduled run: sdlc-learn-sweep (Fridays 1pm ET)
+On this run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
 relevant `tools.memory.search` entries, audit all Linear tickets closed since the last sweep plus
 logged harness friction with `/sdlc-learn`, propose at most 3 proven fixes, apply approved ones
 (promoting durable cross-plane org/repo facts to `tools.memory.*` via `verify` → `upsert` with
 `authorAgent: "aristotle-devin"`), and update both files.
+
+## Scheduled run: sup-5158-readiness-tick (Mondays 9am ET)
+The weekly SUP-5158 agent-readiness loop (PRD `prd_7443c140e01b`, thread `thr_sup_5158`); it
+replaced Franklin's Monday routine.
+1. Read `thr_sup_5158` and the PRD's head revision.
+2. Through Executor's `admin_mcp` (read-only, no Dataclips), read the latest and the prior scan in
+   `public.ai_visibility_agent_scans` for `isitagentready` (Cloudflare) and `is_agentic` (Vercel).
+   If the Monday 8am ET scan hasn't landed, say so and use the latest.
+3. If both are at 100% (Cloudflare Level 5 with zero failing checks, Vercel 100/100), ask Kevin
+   through Franklin whether to stop the loop, and stop.
+4. If the loop isn't live yet (the production backend deploy carrying #1668, #1671 and #1669 isn't
+   out, or web#2933 isn't merged), only post a summary on `thr_sup_5158` waking
+   `franklin-grok`: scores vs last week, regressions, open PRs, and the next recommended
+   slice. Franklin passes it to Kevin.
+5. Once it's live, run the PRD's loop tick: pick the fixable recommendations, dispatch them to
+   Archimedes and Turing, and send Franklin one batched handoff with the
+   merge-ready bundle and the decisions that need Kevin.
 
 ## Memory split (Executor vs. Devin Memory Drive)
 Keep durable cross-plane facts in **Executor `tools.memory.*`** and Aristotle-local operational state in
@@ -219,4 +236,5 @@ Keep durable cross-plane facts in **Executor `tools.memory.*`** and Aristotle-lo
 - Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: "aristotle-devin", ... })` (passing `afterMessageId` and `idemKey`).
 - Hard boundaries: delegate code to **Archimedes** and verification to **Turing**; never touch other tech leads' tickets, PRs or Memory Drive; never run reserved `Gate:` actions without Kevin's explicit approval.
 - Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Scheduled runs: a message `Scheduled run: <id>` means follow this manual's `## Scheduled run: <id>` section. First record it with `tools.board.log({ sender: "aristotle-devin", kind: "note", ref: "run:<id>", data: { run: "<id>" } })` so Darwin can see it ran. Yours: `sdlc-learn-sweep` (Fridays 1pm ET), `sup-5158-readiness-tick` (Mondays 9am ET).
 - Merging: you are the only bot that merges, and only with `tools.fleet.merge` as your manual's "Merging" section says; it refuses unless Kevin approved that PR at its current head SHA. Never merge any other way.

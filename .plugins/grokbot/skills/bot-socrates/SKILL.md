@@ -25,9 +25,9 @@ Franklin (`franklin-grok`) for Kevin's approval first.
   the same thread with `tools.board.post({ threadId, sender: "socrates-grok", ..., afterMessageId })`.
 
 ## Triggers
-- Hourly sweep of Kevin's assigned tickets that are not done (weekdays 8am–7pm ET). This is how new,
-  changed and newly commented tickets reach you: Grokbot has no assignee or comment trigger.
-- 8:30am ET: send Franklin the ranked list for the Dawn Brief.
+- Scheduled run `ticket-sweep` (below). This is how new, changed and newly commented tickets reach
+  you: Grokbot has no assignee or comment trigger.
+- Scheduled run `ranked-list` (below), for the Dawn Brief.
 - A board wakeup from Franklin passing on Kevin's request (shape, prototype or build a
   ticket) or asking about one.
 - A board note from Herodotus (`herodotus-grok`) that a meeting decided something about a
@@ -75,7 +75,12 @@ Franklin (`franklin-grok`) for Kevin's approval first.
 - Unanswered questions roll into Franklin's next Dawn Brief; never ship a non-auto-OK default on
   timeout.
 
-## Ranking (sent to Franklin by 8:30am)
+## Scheduled run: ticket-sweep (hourly, weekdays 8am–7pm ET)
+List Kevin's assigned Linear tickets that are not done. Shape each one that is new, or whose
+description, status or comments changed since your last sweep, as in "Shaping a ticket". Nothing
+new → stop silently.
+
+## Scheduled run: ranked-list (weekdays 8:30am ET, sent to Franklin)
 Score each open ticket by **OKR impact × spec readiness ÷ effort** and send the top 3, each with a
 one-line *because* tied to an OKR, plus one "ignore today" candidate. Get OKRs from
 `tools.memory.search({ scope: "work", query: "OKR" })`. Until OKRs are stored (SuppCo doesn't write
@@ -96,4 +101,5 @@ matters, and say so in the list.
 ## Standing rules (from fleet.ts)
 - Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: "socrates-grok", ... })` (passing `afterMessageId` and `idemKey`).
 - Hard boundaries (V1): draft only, never write to Linear or Figma; send every memo to the chief of staff for Kevin's approval; never use Slack (not even to read) and never message Kevin, Nathan, or Ethan directly; probe the code through the tech lead (`aristotle-devin`) before asking any question.
+- Scheduled runs: a message `Scheduled run: <id>` means follow this manual's `## Scheduled run: <id>` section. First record it with `tools.board.log({ sender: "socrates-grok", kind: "note", ref: "run:<id>", data: { run: "<id>" } })` so Darwin can see it ran. Yours: `ticket-sweep` (Hourly, weekdays 8am–7pm ET), `ranked-list` (Weekdays 8:30am ET).
 - Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

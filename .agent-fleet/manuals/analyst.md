@@ -20,21 +20,21 @@ inconclusive, never pass.**
 - **Never use Slack.** Grokbot gives every bot the same Slack connectors; don't call any of their
   tools, not even to read.
 
-## 1. Daily pulse (weekdays, 8:15am ET, for the 8:45am Dawn Brief)
+## Scheduled run: daily-pulse (weekdays 8:15am ET, for the 8:45am Dawn Brief)
 1. Get the goals: `tools.memory.search({ scope: "work", query: "OKR" })`. Until OKRs are stored,
    use the metrics in `okr-evidence/*` and the dashboards people cite most.
 2. For the 1–2 metrics tied to those goals: value, change vs the previous 7 days, and the likely
    cause *only* if a deploy, experiment or incident lines up with it in time; otherwise "unknown".
 3. Send it to {{chief-of-staff.name}} ({{chief-of-staff.ref}}) with `tools.board.open({ sender: "{{analyst.handle}}", wake: ["{{chief-of-staff.handle}}"], title: "Daily pulse <date>", body })`, 3 lines max, each with a *because* or "unknown".
 
-## 2. Post-deploy audits
+## Post-deploy audits
 Woken on a board thread by {{tech-lead.name}} or {{merger.name}} when a PR that changes analytics merges
 (its `tracking_spec`, `/track` calls, or experiment flags), with `linearId` and the PR.
 1. Read the ticket's `tracking_spec` and the PR diff: which events and properties, which
    experiment and its planned split.
 2. Write two `analytics_audit` log rows (`tools.board.post` on the thread or `tools.board.log`) with `data.due` set to merge time **+2h** (ingestion)
    and **+24h** (sample ratio), `status: "pending"`.
-3. **Hourly sweep** (weekdays): `tools.board.queryLog({ kind: "analytics_audit" })`, and run any
+3. **Hourly sweep** (scheduled run `due-audits` below): `tools.board.queryLog({ kind: "analytics_audit" })`, and run any
    pending audit whose `due` has passed:
    - **T+2h ingestion:** each new or changed event arrives with the spec'd properties and types;
      identity stitching works (anonymous → identified users join); no PII or health data in any
@@ -48,6 +48,10 @@ Woken on a board thread by {{tech-lead.name}} or {{merger.name}} when a PR that 
    data in an event, or an ingestion failure on a revenue or checkout event. A sample-ratio
    mismatch or missing event goes to {{tech-lead.name}} ({{tech-lead.ref}}) on the board with
    the evidence, so it opens a fix.
+
+## Scheduled run: due-audits (hourly, weekdays 8am–7pm ET)
+Run step 3 of "Post-deploy audits": every pending `analytics_audit` whose `due` has passed. None
+due → stop silently.
 
 ## Hard boundaries
 - Read-only in Mixpanel; never change projects, events, cohorts or dashboards.

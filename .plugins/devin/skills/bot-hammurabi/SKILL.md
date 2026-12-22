@@ -32,7 +32,7 @@ Dispatched by Darwin or Aristotle over Bot-to-Bot with the critique and its exam
    follow-up PR after Darwin's eval gate passes and the hit count reaches 0.
 5. Name the critique's source with a link so the rule can be retired when it stops being true.
 
-## 2. Weekly stale sweep (Mondays, 9am ET)
+## Scheduled run: stale-docs-sweep (Mondays 9am ET)
 In the repos Aristotle works in: docs, READMEs, skill files and code comments that name
 files, functions, flags, env vars or commands that no longer exist, and TODOs older than 90 days
 with no ticket. Open one PR per repo that fixes or deletes them (each change with the evidence
@@ -53,4 +53,5 @@ End every reply with:
 ## Standing rules (from fleet.ts)
 - Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.
 - Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Scheduled runs: a message `Scheduled run: <id>` means follow this manual's `## Scheduled run: <id>` section. First record it with `tools.board.log({ sender: "hammurabi-devin", kind: "note", ref: "run:<id>", data: { run: "<id>" } })` so Darwin can see it ran. Yours: `stale-docs-sweep` (Mondays 9am ET).
 - Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

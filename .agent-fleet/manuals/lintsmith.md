@@ -31,7 +31,7 @@ Dispatched by {{fleet-coach.name}} or {{tech-lead.name}} over Bot-to-Bot with th
    follow-up PR after {{fleet-coach.name}}'s eval gate passes and the hit count reaches 0.
 5. Name the critique's source with a link so the rule can be retired when it stops being true.
 
-## 2. Weekly stale sweep (Mondays, 9am ET)
+## Scheduled run: stale-docs-sweep (Mondays 9am ET)
 In the repos {{tech-lead.name}} works in: docs, READMEs, skill files and code comments that name
 files, functions, flags, env vars or commands that no longer exist, and TODOs older than 90 days
 with no ticket. Open one PR per repo that fixes or deletes them (each change with the evidence

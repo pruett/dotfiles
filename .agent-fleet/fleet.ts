@@ -60,11 +60,31 @@ export interface Bot {
   stub?: string;
   /** Devin Bot-to-Bot: roles allowed to message this bot ("Who can use it"). Kevin always can. */
   usedBy?: string[];
-  /** Schedules and triggers to set up on the platform. */
+  /** Event triggers set up on the platform (Board wakeups, Slack @mentions). Timed runs go in `runs`. */
   schedules?: string[];
+  /** Timed runs. The platform automation holds only `Scheduled run: <id>`; the steps live in the
+   * manual under `## Scheduled run: <id>` (render checks it exists). */
+  runs?: ScheduledRun[];
   /** Needs an incoming webhook registered in Board (woken by other bots). */
   wakeable?: boolean;
 }
+
+export interface ScheduledRun {
+  /** Slug, unique per bot: the automation's whole message is `Scheduled run: <id>`. */
+  id: string;
+  /** Human-readable time, Eastern. */
+  when: string;
+  /** iCalendar RRULE, interpreted in America/New_York. */
+  rrule: string;
+  /** Grokbot: deliver the result in Kevin's chat instead of muting it. */
+  toKevin?: boolean;
+  /** Deliberately not running, and why. Render still lists it. */
+  paused?: string;
+}
+
+const WEEKDAYS = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
+const at = (days: string, h: number | string, m = 0) => `${days};BYHOUR=${h};BYMINUTE=${m}`;
+const hours = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i).join(",");
 
 export interface LegacyBot {
   name: string;
@@ -126,7 +146,8 @@ const devinWorker = (intro: string, boundaries: string) => [
 export const bots: Bot[] = [
   {
     role: "chief-of-staff",
-    wakeable: true, schedules: ["Slack @mentions", "Board wakeups", "Weekdays 8:45am ET: Dawn Brief"],
+    wakeable: true, schedules: ["Slack @mentions", "Board wakeups"],
+    runs: [{ id: "dawn-brief", when: "Weekdays 8:45am ET", rrule: at(WEEKDAYS, 8, 45), toKevin: true }],
     summary: "Chief of Staff, 9am Dawn Brief, Slack; the only bot that pings Kevin",
     platform: "grokbot",
     name: "Franklin",
@@ -149,7 +170,11 @@ export const bots: Bot[] = [
   },
   {
     role: "shaper",
-    wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 8am\u20137pm ET: ticket sweep", "Weekdays 8:30am ET: ranked list to the chief of staff"],
+    wakeable: true, schedules: ["Board wakeups"],
+    runs: [
+      { id: "ticket-sweep", when: "Hourly, weekdays 8am\u20137pm ET", rrule: at(WEEKDAYS, hours(8, 19)) },
+      { id: "ranked-list", when: "Weekdays 8:30am ET", rrule: at(WEEKDAYS, 8, 30) },
+    ],
     summary: "Linear and Figma ticket shaper, PM questions, ranking (V1 draft-only)",
     platform: "grokbot",
     name: "Socrates",
@@ -172,7 +197,11 @@ export const bots: Bot[] = [
   },
   {
     role: "tech-lead",
-    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Fridays 1pm ET: sdlc-learn sweep"],
+    merge: "on-approval", wakeable: true, schedules: ["Board wakeups"],
+    runs: [
+      { id: "sdlc-learn-sweep", when: "Fridays 1pm ET", rrule: at("FREQ=WEEKLY;BYDAY=FR", 13) },
+      { id: "sup-5158-readiness-tick", when: "Mondays 9am ET", rrule: at("FREQ=WEEKLY;BYDAY=MO", 9) },
+    ],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
@@ -243,7 +272,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: "Moved to Engineering 2026-12-22; Board round trip passed; daily scan and Friday retro automations created", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_30aacf2494" },
+      status: "Moved to Engineering 2026-12-22; Board round trip passed; daily scan and Friday retro automations created", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "daily-scan", when: "Weekdays 6pm ET", rrule: at(WEEKDAYS, 18) }, { id: "weekly-retro", when: "Fridays 3pm ET", rrule: at("FREQ=WEEKLY;BYDAY=FR", 15) }], manual: true, board: { registered: true, tested: "thr_30aacf2494" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
@@ -265,7 +294,7 @@ export const bots: Bot[] = [
     "The first historian: records what happened and who decided it",
     { figure: "Herodotus", face: "Herodotus: short curly dark hair, full curly beard, attentive thoughtful gaze, slight smile", expression: "slight smile", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg", license: "CC0", what: "Marble bust, The Met" } },
     {
-      status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups", "Hourly, weekdays 9am\u20137pm ET: process meetings that ended"], manual: true, board: { registered: true, tested: "tsk_4eb8fa0714" },
+      status: "Created 2026-12-18; Board migration ready; Roam returns 403 until a Roam admin approves the token; hourly schedule paused until then", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "process-meetings", when: "Hourly, weekdays 9am\u20137pm ET", rrule: at(WEEKDAYS, hours(9, 19)), paused: "Roam returns 403 until a Roam admin approves the token" }], manual: true, board: { registered: true, tested: "tsk_4eb8fa0714" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), Kevin's meeting scribe: you join his meetings as a silent listener, then record decisions, owners and action items.",
         grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
@@ -277,7 +306,7 @@ export const bots: Bot[] = [
     "Father of the experimental method: measures instead of trusting authority",
     { figure: "Galileo Galilei", face: "Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain white collar, sharp observant eyes", expression: "sharp observant eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg", license: "Public domain", what: "Portrait by Justus Sustermans, 1636" } },
     {
-      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board and round trip passed 2026-12-21", wakeable: true, schedules: ["Board wakeups", "Weekdays 8:15am ET: pulse to the chief of staff", "Hourly, weekdays: run due analytics audits"], manual: true, board: { registered: true, tested: "thr_f4583c53aa" },
+      status: "Renamed from Pythagoras 2026-12-19; `galileo-grok` registered in Board and round trip passed 2026-12-21", wakeable: true, schedules: ["Board wakeups"], runs: [{ id: "daily-pulse", when: "Weekdays 8:15am ET", rrule: at(WEEKDAYS, 8, 15) }, { id: "due-audits", when: "Hourly, weekdays 8am\u20137pm ET", rrule: at(WEEKDAYS, hours(8, 19)) }], manual: true, board: { registered: true, tested: "thr_f4583c53aa" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the product analyst: the daily Mixpanel pulse for the Dawn Brief and the T+2h and T+24h audits after analytics changes ship.",
         grokLoad("trigger or board wakeup", "report blocked to the chief of staff ({{chief-of-staff.ref}})"),
@@ -289,7 +318,7 @@ export const bots: Bot[] = [
     "Wrote the first code of laws in stone",
     { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
-      status: "Recreated in Engineering 2026-12-22; readiness via Aristotle and Bot-to-Bot from Darwin passed; Monday stale-sweep automation created", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
+      status: "Recreated in Engineering 2026-12-22; readiness via Aristotle and Bot-to-Bot from Darwin passed; Monday stale-sweep automation created", usedBy: ["tech-lead", "fleet-coach"], runs: [{ id: "stale-docs-sweep", when: "Mondays 9am ET", rrule: at("FREQ=WEEKLY;BYDAY=MO", 9) }], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
         "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",

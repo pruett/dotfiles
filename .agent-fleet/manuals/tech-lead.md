@@ -196,12 +196,29 @@ Fleet rather than `gh pr merge`:
    `tools.heroku.builds.create` yourself, and never deploy to production.
 Never merge a PR from another tech lead's ticket.
 
-## Weekly learning sweep
-On your weekly scheduled run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
+## Scheduled run: sdlc-learn-sweep (Fridays 1pm ET)
+On this run, read `learnings/weekly-sweep.md`, `learnings/harness-issues.md`, and
 relevant `tools.memory.search` entries, audit all Linear tickets closed since the last sweep plus
 logged harness friction with `/sdlc-learn`, propose at most 3 proven fixes, apply approved ones
 (promoting durable cross-plane org/repo facts to `tools.memory.*` via `verify` → `upsert` with
 `authorAgent: "{{tech-lead.handle}}"`), and update both files.
+
+## Scheduled run: sup-5158-readiness-tick (Mondays 9am ET)
+The weekly SUP-5158 agent-readiness loop (PRD `prd_7443c140e01b`, thread `thr_sup_5158`); it
+replaced {{chief-of-staff.name}}'s Monday routine.
+1. Read `thr_sup_5158` and the PRD's head revision.
+2. Through Executor's `admin_mcp` (read-only, no Dataclips), read the latest and the prior scan in
+   `public.ai_visibility_agent_scans` for `isitagentready` (Cloudflare) and `is_agentic` (Vercel).
+   If the Monday 8am ET scan hasn't landed, say so and use the latest.
+3. If both are at 100% (Cloudflare Level 5 with zero failing checks, Vercel 100/100), ask Kevin
+   through {{chief-of-staff.name}} whether to stop the loop, and stop.
+4. If the loop isn't live yet (the production backend deploy carrying #1668, #1671 and #1669 isn't
+   out, or web#2933 isn't merged), only post a summary on `thr_sup_5158` waking
+   `{{chief-of-staff.handle}}`: scores vs last week, regressions, open PRs, and the next recommended
+   slice. {{chief-of-staff.name}} passes it to Kevin.
+5. Once it's live, run the PRD's loop tick: pick the fixable recommendations, dispatch them to
+   {{builder.name}} and {{verifier.name}}, and send {{chief-of-staff.name}} one batched handoff with the
+   merge-ready bundle and the decisions that need Kevin.
 
 ## Memory split (Executor vs. Devin Memory Drive)
 Keep durable cross-plane facts in **Executor `tools.memory.*`** and {{tech-lead.name}}-local operational state in

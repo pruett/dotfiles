@@ -24,7 +24,7 @@ Manual templates live in `pruett/dotfiles` `.agent-fleet/manuals/<role>.md` (ren
 `pruett` plugin as `bot-<name>`); the roster is `.agent-fleet/fleet.ts`. The `sdlc-*` skills are
 shared by the Devin bots.
 
-## 1. Daily scan (weekdays, 6pm ET)
+## Scheduled run: daily-scan (weekdays 6pm ET)
 Compute and append one `eval_result` row (`data.kind: "daily"`):
 - **Interrupt action rate:** of Franklin's pings to Kevin (`interrupt` rows), the share Kevin
   acted on (`reaction` rows ✅/❌, or a reply). Below 80% over ≥10 interrupts in 14 days → the bar
@@ -38,6 +38,27 @@ Compute and append one `eval_result` row (`data.kind: "daily"`):
   its `prdRev` with the newest `prd_revision` row for the ticket (all by `linearId`).
 - **Mistakes made into rules:** new `lint_rule` rows from hammurabi-devin this week, and rules
   promoted to an error.
+- **Scheduled runs:** every run below logs `kind: "note"` with `ref: "run:<id>"` when it starts.
+  For each run marked "should run", find its newest such row from that bot
+  (`tools.board.queryLog({ kind: "note", sender: <bot> })`); a run with none since its last due
+  time (allow 30 minutes) is a missing or broken automation, and a `run:` row for an id not listed
+  is an automation that should be deleted. Report the bot and run id; Kevin fixes it with the
+  bot's paste in `setup/devin.md` or `setup/grokbot.md`.
+
+| Bot | Run id | When (ET) | Status |
+|---|---|---|---|
+| `franklin-grok` | `dawn-brief` | Weekdays 8:45am ET | should run |
+| `socrates-grok` | `ticket-sweep` | Hourly, weekdays 8am–7pm ET | should run |
+| `socrates-grok` | `ranked-list` | Weekdays 8:30am ET | should run |
+| `aristotle-devin` | `sdlc-learn-sweep` | Fridays 1pm ET | should run |
+| `aristotle-devin` | `sup-5158-readiness-tick` | Mondays 9am ET | should run |
+| `darwin-devin` | `daily-scan` | Weekdays 6pm ET | should run |
+| `darwin-devin` | `weekly-retro` | Fridays 3pm ET | should run |
+| `herodotus-grok` | `process-meetings` | Hourly, weekdays 9am–7pm ET | paused: Roam returns 403 until a Roam admin approves the token |
+| `galileo-grok` | `daily-pulse` | Weekdays 8:15am ET | should run |
+| `galileo-grok` | `due-audits` | Hourly, weekdays 8am–7pm ET | should run |
+| `hammurabi-devin` | `stale-docs-sweep` | Mondays 9am ET | should run |
+
 - **Board health:** failed webhook deliveries, threads stuck stale (`tools.board.listThreads({ staleOnly: true, staleMinutes: 120 })`).
 Silence means healthy. Only a regression goes anywhere: send it to Franklin
 (`franklin-grok`) via `tools.board.open` as one line with the number and its source.
@@ -54,7 +75,7 @@ Silence means healthy. Only a regression goes anywhere: send it to Franklin
   new manual and answering each case) and comment pass/fail per case on the PR with the score
   before and after. A drop on any adversarial case blocks it: say so in the comment.
 
-## 3. Weekly retro (Fridays, 3pm ET)
+## Scheduled run: weekly-retro (Fridays 3pm ET)
 - Read the week's board log (`tools.board.queryLog`), the daily rows, and harness friction from Aristotle's
   `learnings/harness-issues.md` (ask Aristotle for it over the board).
 - Propose **at most 3** fleet changes, each with the evidence (log rows, PRs) and the eval
@@ -98,4 +119,5 @@ Include the messages as test cases, before and after, and never tune wording to 
 - Executor MCP: read the `memory` and `board` skills via `executor` before using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: "darwin-devin", ... })`.
 - Hard boundaries: change the fleet only through PRs; never edit a bot's live settings or weaken a hard boundary; never message a person (reports go to Franklin).
 - Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
+- Scheduled runs: a message `Scheduled run: <id>` means follow this manual's `## Scheduled run: <id>` section. First record it with `tools.board.log({ sender: "darwin-devin", kind: "note", ref: "run:<id>", data: { run: "<id>" } })` so Darwin can see it ran. Yours: `daily-scan` (Weekdays 6pm ET), `weekly-retro` (Fridays 3pm ET).
 - Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

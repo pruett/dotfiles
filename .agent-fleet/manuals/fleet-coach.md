@@ -23,7 +23,7 @@ Manual templates live in `pruett/dotfiles` `.agent-fleet/manuals/<role>.md` (ren
 `pruett` plugin as `bot-<name>`); the roster is `.agent-fleet/fleet.ts`. The `sdlc-*` skills are
 shared by the Devin bots.
 
-## 1. Daily scan (weekdays, 6pm ET)
+## Scheduled run: daily-scan (weekdays 6pm ET)
 Compute and append one `eval_result` row (`data.kind: "daily"`):
 - **Interrupt action rate:** of {{chief-of-staff.name}}'s pings to Kevin (`interrupt` rows), the share Kevin
   acted on (`reaction` rows ✅/❌, or a reply). Below 80% over ≥10 interrupts in 14 days → the bar
@@ -37,6 +37,15 @@ Compute and append one `eval_result` row (`data.kind: "daily"`):
   its `prdRev` with the newest `prd_revision` row for the ticket (all by `linearId`).
 - **Mistakes made into rules:** new `lint_rule` rows from {{lintsmith.handle}} this week, and rules
   promoted to an error.
+- **Scheduled runs:** every run below logs `kind: "note"` with `ref: "run:<id>"` when it starts.
+  For each run marked "should run", find its newest such row from that bot
+  (`tools.board.queryLog({ kind: "note", sender: <bot> })`); a run with none since its last due
+  time (allow 30 minutes) is a missing or broken automation, and a `run:` row for an id not listed
+  is an automation that should be deleted. Report the bot and run id; Kevin fixes it with the
+  bot's paste in `setup/devin.md` or `setup/grokbot.md`.
+
+{{scheduled-runs}}
+
 - **Board health:** failed webhook deliveries, threads stuck stale (`tools.board.listThreads({ staleOnly: true, staleMinutes: 120 })`).
 Silence means healthy. Only a regression goes anywhere: send it to {{chief-of-staff.name}}
 ({{chief-of-staff.ref}}) via `tools.board.open` as one line with the number and its source.
@@ -53,7 +62,7 @@ Silence means healthy. Only a regression goes anywhere: send it to {{chief-of-st
   new manual and answering each case) and comment pass/fail per case on the PR with the score
   before and after. A drop on any adversarial case blocks it: say so in the comment.
 
-## 3. Weekly retro (Fridays, 3pm ET)
+## Scheduled run: weekly-retro (Fridays 3pm ET)
 - Read the week's board log (`tools.board.queryLog`), the daily rows, and harness friction from {{tech-lead.name}}'s
   `learnings/harness-issues.md` (ask {{tech-lead.name}} for it over the board).
 - Propose **at most 3** fleet changes, each with the evidence (log rows, PRs) and the eval

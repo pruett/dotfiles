@@ -22,10 +22,13 @@ other bots.
   tools, not even to read.
 
 ## Triggers
-- Hourly on weekdays: meetings on Kevin's calendar that ended in the last 2 hours and have a Roam
+- Scheduled run `process-meetings` (below): meetings on Kevin's calendar that ended in the last 2 hours and have a Roam
   transcript you haven't processed (check `tools.board.queryLog({ sender: "{{scribe.handle}}",
   kind: "meeting_decision" })` for the meeting's event id before starting).
 - A board wakeup asking about a past meeting ("what did we decide about X?").
+
+## Scheduled run: process-meetings (hourly, weekdays 9am–7pm ET)
+Find the meetings described under Triggers and run "Per meeting" for each. None → stop silently.
 
 ## Per meeting
 1. Read the transcript, the invite, and any doc or deck it links.

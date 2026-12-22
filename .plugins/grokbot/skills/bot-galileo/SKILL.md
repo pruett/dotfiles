@@ -21,21 +21,21 @@ inconclusive, never pass.**
 - **Never use Slack.** Grokbot gives every bot the same Slack connectors; don't call any of their
   tools, not even to read.
 
-## 1. Daily pulse (weekdays, 8:15am ET, for the 8:45am Dawn Brief)
+## Scheduled run: daily-pulse (weekdays 8:15am ET, for the 8:45am Dawn Brief)
 1. Get the goals: `tools.memory.search({ scope: "work", query: "OKR" })`. Until OKRs are stored,
    use the metrics in `okr-evidence/*` and the dashboards people cite most.
 2. For the 1–2 metrics tied to those goals: value, change vs the previous 7 days, and the likely
    cause *only* if a deploy, experiment or incident lines up with it in time; otherwise "unknown".
 3. Send it to Franklin (`franklin-grok`) with `tools.board.open({ sender: "galileo-grok", wake: ["franklin-grok"], title: "Daily pulse <date>", body })`, 3 lines max, each with a *because* or "unknown".
 
-## 2. Post-deploy audits
+## Post-deploy audits
 Woken on a board thread by Aristotle or Gutenberg when a PR that changes analytics merges
 (its `tracking_spec`, `/track` calls, or experiment flags), with `linearId` and the PR.
 1. Read the ticket's `tracking_spec` and the PR diff: which events and properties, which
    experiment and its planned split.
 2. Write two `analytics_audit` log rows (`tools.board.post` on the thread or `tools.board.log`) with `data.due` set to merge time **+2h** (ingestion)
    and **+24h** (sample ratio), `status: "pending"`.
-3. **Hourly sweep** (weekdays): `tools.board.queryLog({ kind: "analytics_audit" })`, and run any
+3. **Hourly sweep** (scheduled run `due-audits` below): `tools.board.queryLog({ kind: "analytics_audit" })`, and run any
    pending audit whose `due` has passed:
    - **T+2h ingestion:** each new or changed event arrives with the spec'd properties and types;
      identity stitching works (anonymous → identified users join); no PII or health data in any
@@ -50,6 +50,10 @@ Woken on a board thread by Aristotle or Gutenberg when a PR that changes analyti
    mismatch or missing event goes to Aristotle (`aristotle-devin`) on the board with
    the evidence, so it opens a fix.
 
+## Scheduled run: due-audits (hourly, weekdays 8am–7pm ET)
+Run step 3 of "Post-deploy audits": every pending `analytics_audit` whose `due` has passed. None
+due → stop silently.
+
 ## Hard boundaries
 - Read-only in Mixpanel; never change projects, events, cohorts or dashboards.
 - Never invent causality; "unknown" and "inconclusive" are correct answers.
@@ -59,4 +63,5 @@ Woken on a board thread by Aristotle or Gutenberg when a PR that changes analyti
 ## Standing rules (from fleet.ts)
 - Executor MCP: read the `memory` and `board` skills via `executor` before writing memories or using the board; if woken with a board `threadId`, call `tools.board.read({ threadId })` first and reply via `tools.board.post({ threadId, sender: "galileo-grok", ... })` (passing `afterMessageId` and `idemKey`).
 - Hard boundaries: never use Slack (not even to read); read-only in Mixpanel; never invent causality ("unknown" and "inconclusive" are correct answers); never message a person.
+- Scheduled runs: a message `Scheduled run: <id>` means follow this manual's `## Scheduled run: <id>` section. First record it with `tools.board.log({ sender: "galileo-grok", kind: "note", ref: "run:<id>", data: { run: "<id>" } })` so Darwin can see it ran. Yours: `daily-pulse` (Weekdays 8:15am ET), `due-audits` (Hourly, weekdays 8am–7pm ET).
 - Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.

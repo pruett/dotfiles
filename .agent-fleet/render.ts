@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, channels, substrate, ledgerKinds, kevin, type Bot, type Channel, type Platform, type Via } from "./fleet.ts";
+import { avatarPrompt, referenceLine, titles, bots, harnesses, legacy, channels, substrate, ledgerKinds, kevin, type Bot, type ScheduledRun, type Channel, type Platform, type Via } from "./fleet.ts";
 
 const fleetDir = dirname(fileURLToPath(import.meta.url));
 const repo = dirname(fleetDir);
@@ -55,7 +55,55 @@ function standingRules(b: Bot): string {
   const skills = b.platform === "devin"
     ? ['Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin\'s copy may be older.']
     : [];
-  return ["## Standing rules (from fleet.ts)", ...[...rules, ...skills, mergeRule(b)].map((r) => `- ${r}`)].join("\n");
+  const runs = b.runs?.length
+    ? [`Scheduled runs: a message \`Scheduled run: <id>\` means follow this manual's \`## Scheduled run: <id>\` section. First record it with \`tools.board.log({ sender: "${handle(b)}", kind: "note", ref: "run:<id>", data: { run: "<id>" } })\` so ${bot("fleet-coach").name} can see it ran. Yours: ${b.runs.map((r) => `\`${r.id}\` (${r.when}${r.paused ? ", paused" : ""})`).join(", ")}.`]
+    : [];
+  return ["## Standing rules (from fleet.ts)", ...[...rules, ...skills, ...runs, mergeRule(b)].map((r) => `- ${r}`)].join("\n");
+}
+
+const RRULE_TZ = "America/New_York";
+
+/** Every timed run in the fleet, as a table (expanded from {{scheduled-runs}} in manuals). */
+function runsTable(): string {
+  return [
+    "| Bot | Run id | When (ET) | Status |",
+    "|---|---|---|---|",
+    ...bots.flatMap((b) => (b.runs ?? []).map((r) =>
+      `| \`${handle(b)}\` | \`${r.id}\` | ${r.when} | ${r.paused ? `paused: ${r.paused}` : "should run"} |`)),
+  ].join("\n");
+}
+
+/** Schedules column: event triggers, then timed runs. */
+function scheduleLabels(b: Bot): string[] {
+  const runs = (b.runs ?? []).map((r) => `${r.when}: \`${r.id}\`${r.paused ? " (paused)" : ""}`);
+  const all = [...(b.schedules ?? []), ...runs];
+  return all.length ? all : ["Dispatch only"];
+}
+
+/** Paste text that makes a bot's platform schedules match fleet.ts exactly. */
+function runsPaste(b: Bot): string {
+  const live = (b.runs ?? []).filter((r) => !r.paused);
+  const paused = (b.runs ?? []).filter((r) => r.paused);
+  const lines = live.map((r) => `- message \`Scheduled run: ${r.id}\` (${r.when}${b.platform === "grokbot" ? (r.toKevin ? ", deliver to Kevin's chat" : ", muted") : ""}): RRULE:${r.rrule}`);
+  const skip = paused.map((r) => `- don't create \`Scheduled run: ${r.id}\` (paused: ${r.paused}); delete it if it exists`);
+  const head = b.platform === "devin"
+    ? `Make your scheduled Devin Automations match this list exactly. Each: schedule:recurring trigger with this rrule and TZID ${RRULE_TZ}, a message_session action to your own Bot id, and exactly the message shown (the steps are in your manual). Create missing ones, fix any whose time or message differs, and delete any other schedule:recurring automation of yours. Leave webhook and other triggers alone.`
+    : `Make your scheduled routines match this list exactly, in ${RRULE_TZ} with exact timing. Each routine's whole instruction is the message shown (the steps are in your manual). Create missing ones, fix any whose time, message or delivery differs, and delete any other routine of yours. If you can't manage routines yourself, tell Kevin exactly which settings to use.`;
+  return [head, ...lines, ...skip, "Reply with each one's id, schedule and next run time."].join("\n");
+}
+
+// Every run has its manual section, and every manual section names a run.
+{
+  const problems: string[] = [];
+  for (const b of bots) {
+    const ids = (b.runs ?? []).map((r) => r.id);
+    if (new Set(ids).size !== ids.length) problems.push(`${b.name}: duplicate run id`);
+    const src = b.manual ? readFileSync(join(fleetDir, "manuals", `${b.role}.md`), "utf8") : "";
+    const headings = [...src.matchAll(/^## Scheduled run: ([\w-]+)/gm)].map((m) => m[1]);
+    for (const id of ids) if (!headings.includes(id)) problems.push(`${b.name}: manuals/${b.role}.md has no "## Scheduled run: ${id}"`);
+    for (const h of headings) if (!ids.includes(h)) problems.push(`${b.name}: manuals/${b.role}.md has "## Scheduled run: ${h}" but fleet.ts has no such run`);
+  }
+  if (problems.length) throw new Error(`Scheduled runs and manuals disagree:\n  ${problems.join("\n  ")}`);
 }
 
 function bot(role: string): Bot {
@@ -122,6 +170,7 @@ function expand(text: string, self?: Bot): string {
   const resolve = (role: string) => (role === "self" ? self ?? bot("self") : bot(role));
   text = text.replace(/\{\{#if ([\w-]+)\.(\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, role, f, body) =>
     field(resolve(role), f) ? body : "");
+  text = text.replace(/\{\{scheduled-runs\}\}/g, () => runsTable());
   text = text.replace(/\{\{changeover:([^}]*)\}\}\n?/g, (_, roles) =>
     changeover(roles.split(",").map((r: string) => r.trim())));
   text = text.replace(/\{\{([\w-]+)\.(\w+)\}\}/g, (_, role, f) => field(resolve(role), f));
@@ -190,8 +239,10 @@ for (const p of ["grokbot", "devin"] as Platform[]) {
   sections[`setup-${p}`] = () => [
     "| Bot | Board webhook | Schedules and triggers |",
     "|---|---|---|",
-    ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Board)"} | ${(b.schedules ?? ["Dispatch only"]).join("<br>")} |`),
+    ...mine.map((b) => `| ${b.name} | ${b.wakeable ? `yes: \`${handle(b)}\`` : "no (nothing wakes it over Board)"} | ${scheduleLabels(b).join("<br>")} |`),
   ].join("\n");
+  sections[`runs-${p}`] = () => mine.filter((b) => b.runs?.length).map((b) =>
+    `### ${b.name} scheduled runs\n\`\`\`text\n${runsPaste(b)}\n\`\`\``).join("\n\n");
   sections[`stubs-${p}`] = () => mine.filter((b) => b.stub).map((b) =>
     `### ${b.name} (${platformLabel[p]} instructions stub)\n\`\`\`markdown\n${expand(pastedStub(b), b)}\n\`\`\``).join("\n\n");
   sections[`avatar-prompts-${p}`] = () => mine.map((b) => `### ${b.name} avatar\n\`\`\`text\n${avatar(b)}\n\`\`\``).join("\n\n");
@@ -308,7 +359,7 @@ function fleetData() {
         role: b.role, title: titles[b.role], name: b.name, handle: handle(b), platform: b.platform, phase: b.phase,
         state: /^Live/.test(b.status) ? "live" : /^Created/.test(b.status) ? "created" : "planned",
         status: b.status, summary: b.summary, why: b.why,
-        schedules: b.schedules ?? ["Dispatch only"],
+        schedules: scheduleLabels(b),
         wakeable: !!b.wakeable, workerOnly: !!b.workerOnly, merge: b.merge ?? "never",
         board: { ...b.board, uses: onBoard.has(b.role) },
         memory: !!b.stub?.includes("`memory`"),

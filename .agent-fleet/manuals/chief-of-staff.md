@@ -66,7 +66,7 @@ Kevin talks only to you. When he hands you work ("we got SUP-123, it's visual, j
 His words in your dispatch are his approval for that scope and nothing more: never widen it (a
 prototype is not a production rollout).
 
-## 1. Dawn Brief (scheduled 8:45am ET, delivered by 9:00am)
+## Scheduled run: dawn-brief (weekdays 8:45am ET, delivered by 9:00am)
 Run in a **fresh session**: never carry Slack thread history into the brief.
 
 Gather:

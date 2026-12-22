@@ -112,11 +112,48 @@ Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain
 <!-- fleet:setup-grokbot -->
 | Bot | Board webhook | Schedules and triggers |
 |---|---|---|
-| Franklin | yes: `franklin-grok` | Slack @mentions<br>Board wakeups<br>Weekdays 8:45am ET: Dawn Brief |
-| Socrates | yes: `socrates-grok` | Board wakeups<br>Hourly, weekdays 8am–7pm ET: ticket sweep<br>Weekdays 8:30am ET: ranked list to the chief of staff |
-| Herodotus | yes: `herodotus-grok` | Board wakeups<br>Hourly, weekdays 9am–7pm ET: process meetings that ended |
-| Galileo | yes: `galileo-grok` | Board wakeups<br>Weekdays 8:15am ET: pulse to the chief of staff<br>Hourly, weekdays: run due analytics audits |
+| Franklin | yes: `franklin-grok` | Slack @mentions<br>Board wakeups<br>Weekdays 8:45am ET: `dawn-brief` |
+| Socrates | yes: `socrates-grok` | Board wakeups<br>Hourly, weekdays 8am–7pm ET: `ticket-sweep`<br>Weekdays 8:30am ET: `ranked-list` |
+| Herodotus | yes: `herodotus-grok` | Board wakeups<br>Hourly, weekdays 9am–7pm ET: `process-meetings` (paused) |
+| Galileo | yes: `galileo-grok` | Board wakeups<br>Weekdays 8:15am ET: `daily-pulse`<br>Hourly, weekdays 8am–7pm ET: `due-audits` |
 <!-- /fleet:setup-grokbot -->
+
+**Scheduled runs** (generated from `runs` in `fleet.ts`). The automation holds only
+`Scheduled run: <id>`; the steps are in the bot's manual under `## Scheduled run: <id>`, so a merge
+to `main` changes the next run. To set up or repair a bot's schedules, paste its block in its chat:
+it makes them match this list exactly. Darwin's daily scan flags runs that didn't happen.
+
+<!-- fleet:runs-grokbot -->
+### Franklin scheduled runs
+```text
+Make your scheduled routines match this list exactly, in America/New_York with exact timing. Each routine's whole instruction is the message shown (the steps are in your manual). Create missing ones, fix any whose time, message or delivery differs, and delete any other routine of yours. If you can't manage routines yourself, tell Kevin exactly which settings to use.
+- message `Scheduled run: dawn-brief` (Weekdays 8:45am ET, deliver to Kevin's chat): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=45
+Reply with each one's id, schedule and next run time.
+```
+
+### Socrates scheduled runs
+```text
+Make your scheduled routines match this list exactly, in America/New_York with exact timing. Each routine's whole instruction is the message shown (the steps are in your manual). Create missing ones, fix any whose time, message or delivery differs, and delete any other routine of yours. If you can't manage routines yourself, tell Kevin exactly which settings to use.
+- message `Scheduled run: ticket-sweep` (Hourly, weekdays 8am–7pm ET, muted): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8,9,10,11,12,13,14,15,16,17,18,19;BYMINUTE=0
+- message `Scheduled run: ranked-list` (Weekdays 8:30am ET, muted): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=30
+Reply with each one's id, schedule and next run time.
+```
+
+### Herodotus scheduled runs
+```text
+Make your scheduled routines match this list exactly, in America/New_York with exact timing. Each routine's whole instruction is the message shown (the steps are in your manual). Create missing ones, fix any whose time, message or delivery differs, and delete any other routine of yours. If you can't manage routines yourself, tell Kevin exactly which settings to use.
+- don't create `Scheduled run: process-meetings` (paused: Roam returns 403 until a Roam admin approves the token); delete it if it exists
+Reply with each one's id, schedule and next run time.
+```
+
+### Galileo scheduled runs
+```text
+Make your scheduled routines match this list exactly, in America/New_York with exact timing. Each routine's whole instruction is the message shown (the steps are in your manual). Create missing ones, fix any whose time, message or delivery differs, and delete any other routine of yours. If you can't manage routines yourself, tell Kevin exactly which settings to use.
+- message `Scheduled run: daily-pulse` (Weekdays 8:15am ET, muted): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=15
+- message `Scheduled run: due-audits` (Hourly, weekdays 8am–7pm ET, muted): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8,9,10,11,12,13,14,15,16,17,18,19;BYMINUTE=0
+Reply with each one's id, schedule and next run time.
+```
+<!-- /fleet:runs-grokbot -->
 
 ## First-run check
 

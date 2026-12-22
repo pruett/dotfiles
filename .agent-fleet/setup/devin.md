@@ -204,15 +204,45 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- fleet:setup-devin -->
 | Bot | Board webhook | Schedules and triggers |
 |---|---|---|
-| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Fridays 1pm ET: sdlc-learn sweep |
+| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Fridays 1pm ET: `sdlc-learn-sweep`<br>Mondays 9am ET: `sup-5158-readiness-tick` |
 | Archimedes | no (nothing wakes it over Board) | Dispatch only |
 | Turing | no (nothing wakes it over Board) | Dispatch only |
-| Darwin | yes: `darwin-devin` | Board wakeups<br>Weekdays 6pm ET: daily scan<br>Fridays 3pm ET: weekly retro |
+| Darwin | yes: `darwin-devin` | Board wakeups<br>Weekdays 6pm ET: `daily-scan`<br>Fridays 3pm ET: `weekly-retro` |
 | Edison | no (nothing wakes it over Board) | Dispatch only |
-| Hammurabi | no (nothing wakes it over Board) | Mondays 9am ET: stale-docs sweep |
+| Hammurabi | no (nothing wakes it over Board) | Mondays 9am ET: `stale-docs-sweep` |
 | Gutenberg | no (nothing wakes it over Board) | Dispatch only |
 | Euclid | no (nothing wakes it over Board) | Dispatch only |
 <!-- /fleet:setup-devin -->
+
+**Scheduled runs** (generated from `runs` in `fleet.ts`). The automation holds only
+`Scheduled run: <id>`; the steps are in the bot's manual under `## Scheduled run: <id>`, so a merge
+to `main` changes the next run. To set up or repair a bot's schedules, paste its block in its chat:
+it makes them match this list exactly. Darwin's daily scan flags runs that didn't happen.
+
+<!-- fleet:runs-devin -->
+### Aristotle scheduled runs
+```text
+Make your scheduled Devin Automations match this list exactly. Each: schedule:recurring trigger with this rrule and TZID America/New_York, a message_session action to your own Bot id, and exactly the message shown (the steps are in your manual). Create missing ones, fix any whose time or message differs, and delete any other schedule:recurring automation of yours. Leave webhook and other triggers alone.
+- message `Scheduled run: sdlc-learn-sweep` (Fridays 1pm ET): RRULE:FREQ=WEEKLY;BYDAY=FR;BYHOUR=13;BYMINUTE=0
+- message `Scheduled run: sup-5158-readiness-tick` (Mondays 9am ET): RRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0
+Reply with each one's id, schedule and next run time.
+```
+
+### Darwin scheduled runs
+```text
+Make your scheduled Devin Automations match this list exactly. Each: schedule:recurring trigger with this rrule and TZID America/New_York, a message_session action to your own Bot id, and exactly the message shown (the steps are in your manual). Create missing ones, fix any whose time or message differs, and delete any other schedule:recurring automation of yours. Leave webhook and other triggers alone.
+- message `Scheduled run: daily-scan` (Weekdays 6pm ET): RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=18;BYMINUTE=0
+- message `Scheduled run: weekly-retro` (Fridays 3pm ET): RRULE:FREQ=WEEKLY;BYDAY=FR;BYHOUR=15;BYMINUTE=0
+Reply with each one's id, schedule and next run time.
+```
+
+### Hammurabi scheduled runs
+```text
+Make your scheduled Devin Automations match this list exactly. Each: schedule:recurring trigger with this rrule and TZID America/New_York, a message_session action to your own Bot id, and exactly the message shown (the steps are in your manual). Create missing ones, fix any whose time or message differs, and delete any other schedule:recurring automation of yours. Leave webhook and other triggers alone.
+- message `Scheduled run: stale-docs-sweep` (Mondays 9am ET): RRULE:FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0
+Reply with each one's id, schedule and next run time.
+```
+<!-- /fleet:runs-devin -->
 
 5. **Merger kill switch:** the merger reads `fleet/merger/autonomy` in `tools.memory` (scope
    `work`) and stops unless it says `shadow`. Seeded 2026-12-18; Kevin changes it, nobody else.
