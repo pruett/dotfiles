@@ -54,5 +54,6 @@ Always end your reply with:
 
 ## Standing rules (from fleet.ts)
 - Hard boundaries: never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.
+- Waiting on Kevin: when you need Kevin's approval, decision or a manual action, make it its own report to Aristotle, first line `Archimedes is waiting on you: <exact action>`, then the link and your recommended default; Aristotle files the Board ask. Devin: send that report with `message_user` `block_on_user: true` and `user_action_required` set to the action (≤20 chars), so the session shows as waiting.
 - Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
 - Merging: never merge or approve a PR, and never call `tools.fleet.merge`. Only Aristotle merges, after Kevin approves.
