@@ -178,7 +178,7 @@ export const bots: Bot[] = [
     name: "Aristotle",
     phase: "V1",
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
-    status: "Moved to Engineering 2026-12-22; Board round trip and bootstrap passed",
+    status: "Moved to Engineering 2026-12-22; Board round trip and bootstrap passed; Friday sdlc-learn automation created; Linear trigger not set up",
     board: { registered: true, tested: "thr_7387f9098b" },
     manual: true,
     avatar: {
@@ -243,7 +243,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: "Moved to Engineering 2026-12-22; Board round trip passed; schedules pending", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_30aacf2494" },
+      status: "Moved to Engineering 2026-12-22; Board round trip passed; daily scan and Friday retro automations created", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_30aacf2494" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
@@ -289,7 +289,7 @@ export const bots: Bot[] = [
     "Wrote the first code of laws in stone",
     { figure: "Hammurabi", face: "Hammurabi: long braided Babylonian beard, tall rounded royal cap, stern composed face", expression: "stern composed face", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/9/98/F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg", license: "CC BY 3.0 (Rama, Wikimedia Commons)", what: "Code of Hammurabi stele relief, Louvre" } },
     {
-      status: "Recreated in Engineering 2026-12-22; readiness via Aristotle and Bot-to-Bot from Darwin passed; Monday stale-sweep schedule not created yet", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
+      status: "Recreated in Engineering 2026-12-22; readiness via Aristotle and Bot-to-Bot from Darwin passed; Monday stale-sweep automation created", usedBy: ["tech-lead", "fleet-coach"], schedules: ["Mondays 9am ET: stale-docs sweep"], manual: true, workerOnly: true, board: { registered: false },
       stub: devinWorker(
         "You are {{self.name}} (`{{self.handle}}`), the lintsmith: you turn repeated review critiques into lint and CI rules, and sweep stale docs weekly.",
         "Hard boundaries: never push to the default branch, make a new rule blocking on its first PR, call `tools.board.*` (except your `lint_rule` row), or run reserved `Gate:` actions.",
