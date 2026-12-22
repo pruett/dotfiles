@@ -38,7 +38,7 @@ adding one, run `dot link` for the CLI and the Claude Code links.
 
 Retired and third-party skills kept purely as source material live outside
 `home/` in `.reference/<source>/skills/` (`pstack`, `mattpocock`, `kitlangton`,
-`humanlayer`); they are never stowed into `~` or loaded by agents.
+`emilkowalski`, `humanlayer`); they are never stowed into `~` or loaded by agents.
 
 `zed` is used as the installer target because its global skill directory is the
 shared `~/.agents/skills` directory. `dot link` creates one relative
