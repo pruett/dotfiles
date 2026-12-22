@@ -3,9 +3,6 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
-- **Darwin owns fleet learning; Aristotle's weekly `sdlc-learn` sweep is dropped.** It overlapped
-  Darwin's Friday retro and had never been scheduled. Aristotle still keeps
-  `learnings/harness-issues.md` for Darwin to read. The `/sdlc-learn` skill stays for per-workstream use.
 - **Move to Engineering resumed and switched over** (same day, once Engineering's credits were
   restored). Board → Accounts now points `aristotle-devin` and `darwin-devin` at the Engineering
   bots; the SuppCo Aristotle and Darwin are paused (no rollback webhooks saved: Devin doesn't show a

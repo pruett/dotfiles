@@ -185,7 +185,8 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 3. **Other access** (*What it can access*), every bot: the `pruett` plugin and the `executor` MCP server (step 1). Plus:
    Secrets go in each bot's own Secrets (Devin labels them `secret:personal:<NAME>` inside the bot);
    paste values with no trailing newline (`tr -d '\n' | pbcopy`).
-   - **Tech lead:** Linear, GitHub (target repos), org MCP servers,
+   - **Tech lead:** Linear, GitHub (target repos; `/sdlc-learn` skill/manual PRs go to
+     `pruett/dotfiles` via `tools.fleet.proposeChange`), org MCP servers,
      `TYPESAFE_API_KEY`, Slack (when approved).
    - **Builder, hill-climber, lintsmith, prover:** target repos (push/PR), Linear (read), the
      `prd` Executor app (read, `revise`, `appendLog`), build/test env.
@@ -203,7 +204,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- fleet:setup-devin -->
 | Bot | Board webhook | Schedules and triggers |
 |---|---|---|
-| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Linear assignment trigger |
+| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Weekly sdlc-learn sweep<br>Linear assignment trigger |
 | Archimedes | no (nothing wakes it over Board) | Dispatch only |
 | Turing | no (nothing wakes it over Board) | Dispatch only |
 | Darwin | yes: `darwin-devin` | Board wakeups<br>Weekdays 6pm ET: daily scan<br>Fridays 3pm ET: weekly retro |
@@ -223,11 +224,12 @@ Send once in Aristotle's chat after it's created:
 ```text
 Initialize your Memory Drive with the following structure, keeping MEMORY.md under 80 lines as an always-loaded index with pointers to the subfiles:
 
-1. MEMORY.md: your role (Aristotle / aristotle-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: franklin-grok), Bot-to-Bot roster (Archimedes, Turing, Edison, Hammurabi, Gutenberg, Euclid), Executor tools.memory.* as the cross-plane system of record, and pointers to the 4 files below.
+1. MEMORY.md: your role (Aristotle / aristotle-devin, Tech Lead), Kevin's preferences (concise, defaults-first, 4 high-signal moments routed through the chief of staff: franklin-grok), Bot-to-Bot roster (Archimedes, Turing, Edison, Hammurabi, Gutenberg, Euclid), Executor tools.memory.* as the cross-plane system of record, and pointers to the 5 files below.
 2. portfolio/active.md: empty active-workstreams table with columns Ticket | Slug | Track | Repos & Touched Files | Wave / Status | Active Dispatches | Waiting On.
 3. org/repos.md: Devin-specific repo pointers and caches only (default branch, verify skill health, known CI flakes, high-risk domains).
 4. org/channels-and-linear.md: Devin-specific Linear and Slack pointers (teams, workflow states, labels, Slack intake status).
-5. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
+5. learnings/weekly-sweep.md: "Last sweep: <today's date>", an empty audited-tickets list, and a "1-occurrence misses under watch" section.
+6. learnings/harness-issues.md: empty log with columns Date | Repo/Surface | Reporter | Friction | Ticket/PR.
 
 You are the only tech lead: Federer and K2 are retired. Take tickets Kevin hands you directly or that come over Board.
 
