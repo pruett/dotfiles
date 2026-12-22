@@ -204,7 +204,7 @@ Euclid: long gray beard, receding hair, calm focused eyes, faint smile
 <!-- fleet:setup-devin -->
 | Bot | Board webhook | Schedules and triggers |
 |---|---|---|
-| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Fridays 1pm ET: sdlc-learn sweep<br>Linear assignment trigger |
+| Aristotle | yes: `aristotle-devin` | Board wakeups<br>Fridays 1pm ET: sdlc-learn sweep |
 | Archimedes | no (nothing wakes it over Board) | Dispatch only |
 | Turing | no (nothing wakes it over Board) | Dispatch only |
 | Darwin | yes: `darwin-devin` | Board wakeups<br>Weekdays 6pm ET: daily scan<br>Fridays 3pm ET: weekly retro |

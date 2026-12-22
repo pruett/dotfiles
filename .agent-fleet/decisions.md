@@ -3,6 +3,9 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **No Linear trigger on Aristotle.** Socrates already wakes on tickets assigned to Kevin and sweeps
+  them hourly; work reaches Aristotle through Socrates → Franklin (Kevin's approval) → Board. A
+  direct Linear trigger would skip shaping and approval. It was listed in `fleet.ts` but never set up.
 - **Aristotle keeps the weekly `sdlc-learn` sweep** (Fridays 1pm ET, before Darwin's 3pm retro).
   Briefly dropped in favor of Darwin, then restored the same day: the sweep audits Aristotle's own
   closed tickets; Darwin grades the whole fleet.

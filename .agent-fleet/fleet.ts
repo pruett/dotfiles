@@ -172,13 +172,13 @@ export const bots: Bot[] = [
   },
   {
     role: "tech-lead",
-    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Fridays 1pm ET: sdlc-learn sweep", "Linear assignment trigger"],
+    merge: "on-approval", wakeable: true, schedules: ["Board wakeups", "Fridays 1pm ET: sdlc-learn sweep"],
     summary: "Tech lead, single writer of the Living PRD, orchestrates builder and verifier",
     platform: "devin",
     name: "Aristotle",
     phase: "V1",
     why: "The great systematizer and tutor of Alexander: designs the plan, teaches the builders",
-    status: "Moved to Engineering 2026-12-22; Board round trip and bootstrap passed; Friday sdlc-learn automation created; Linear trigger not set up",
+    status: "Moved to Engineering 2026-12-22; Board round trip and bootstrap passed; Friday sdlc-learn automation created",
     board: { registered: true, tested: "thr_7387f9098b" },
     manual: true,
     avatar: {
