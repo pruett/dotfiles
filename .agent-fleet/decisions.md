@@ -3,6 +3,9 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Aristotle keeps the weekly `sdlc-learn` sweep** (Fridays 1pm ET, before Darwin's 3pm retro).
+  Briefly dropped in favor of Darwin, then restored the same day: the sweep audits Aristotle's own
+  closed tickets; Darwin grades the whole fleet.
 - **Move to Engineering resumed and switched over** (same day, once Engineering's credits were
   restored). Board → Accounts now points `aristotle-devin` and `darwin-devin` at the Engineering
   bots; the SuppCo Aristotle and Darwin are paused (no rollback webhooks saved: Devin doesn't show a
