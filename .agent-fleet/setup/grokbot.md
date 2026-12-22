@@ -120,7 +120,8 @@ Galileo Galilei: receding gray hair, full rounded gray beard and mustache, plain
 
 **Scheduled runs** (generated from `runs` in `fleet.ts`). The automation holds only
 `Scheduled run: <id>`; the steps are in the bot's manual under `## Scheduled run: <id>`, so a merge
-to `main` changes the next run. To set up or repair a bot's schedules, paste its block in its chat:
+to `main` changes the next run. To set up or repair a bot's schedules, paste its block in a direct chat with it (a run started by
+the Board webhook can only edit its own routine, so this can't go over Board):
 it makes them match this list exactly. Darwin's daily scan flags runs that didn't happen.
 
 <!-- fleet:runs-grokbot -->
