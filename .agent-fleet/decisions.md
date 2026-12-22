@@ -3,6 +3,14 @@
 Newest first. Each line: what was decided, and why.
 
 ## 2026-12-22
+- **Devin fleet moves to the Engineering sub-org today** (reverses "stays in SuppCo for now",
+  below). SuppCo's GitHub connection covers only SuppleCo, so the org-required fh-common plugin
+  403s on every SuppCo session and no SuppCo bot can touch `Function-Health/*`; Engineering's
+  covers both. Trade-off Kevin accepted: teammates' SuppCo bots (e.g. Jeeves) likely can't reach
+  ours over Bot-to-Bot once we're in Engineering; Board webhooks work across orgs. Handles don't
+  change; re-registering `aristotle-devin` and `darwin-devin` in Board → Accounts is the cutover.
+  Bots move one at a time, Aristotle first, then Archimedes and Turing at once (Bot-to-Bot can't
+  cross orgs).
 - **Gutenberg deploys merged `SuppleCo/backend` commits to staging; production stays with people.**
   New `tools.heroku.builds.create` in the Heroku Executor app builds a commit from GitHub through
   Heroku's Builds API. It is hard-limited to `suppleco-staging`, to commits on `main`, and refuses to
@@ -13,7 +21,7 @@ Newest first. Each line: what was decided, and why.
   Engineering org (one build session, one separate verify session), and they report on the same
   Board thread. Tested 2026-12-22 (`thr_46374bc996`): fh-common loads, repos readable, Board
   post-back works once `EXECUTOR_PAT` is saved on the executor MCP installation in Engineering.
-- **Devin fleet stays in the SuppCo sub-org for now.** Engineering has everything the bots need
+- **Devin fleet stays in the SuppCo sub-org for now.** (Reversed the same day, above.) Engineering has everything the bots need
   (SuppleCo and Function-Health GitHub, fh-common), but Devin Bots appear scoped to one org, so
   teammates' SuppCo bots (e.g. Jeeves's group chat with Turing) couldn't reach them. Instead ask a
   Devin admin to add Function-Health to SuppCo's GitHub connection (or make it enterprise-wide);
