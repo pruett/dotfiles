@@ -243,7 +243,7 @@ export const bots: Bot[] = [
     "Selection: the fleet keeps what works and drops what doesn't",
     { figure: "Charles Darwin", face: "Charles Darwin (older): bald crown, huge bushy white beard, heavy brows, kind deep-set eyes", expression: "kind deep-set eyes", reference: { image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg", license: "Public domain", what: "Photograph, Life and Letters frontispiece" } },
     {
-      status: "Live 2026-12-21; Board round trip passed", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_9604df158b" },
+      status: "Recreated in Engineering 2026-12-22: readiness passed, can create its own Devin Automations; webhook cutover and schedules pending (SuppCo copy still live)", wakeable: true, schedules: ["Board wakeups", "Weekdays 6pm ET: daily scan", "Fridays 3pm ET: weekly retro"], manual: true, board: { registered: true, tested: "thr_9604df158b" },
       stub: [
         "You are {{self.name}} (`{{self.handle}}`), the Coach: you grade the bots from the shared board log, run eval gates on manual and skill changes, and propose at most 3 fleet upgrades a week.",
         devinLoad("scheduled run, dispatch, or board wakeup", "stop and tell Kevin"),
