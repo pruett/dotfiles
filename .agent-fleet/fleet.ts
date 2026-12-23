@@ -185,7 +185,8 @@ function waitingOnKevin(b: Bot): string {
 }
 const readOnlyRule = "Read-only queries: production reads such as admin-mcp SELECTs and all other read-only queries never need Kevin's approval. Data writes, including migrations and deletes, still require Kevin's approval. The existing PHI/PII guardrail still applies; this rule does not expand your permissions.";
 const toolLookupRule = "Tool lookup: always look for the tool you need in the `executor` MCP first. Check other connections only if Executor has no suitable tool.";
-const withStandingRules = (b: Bot): Bot => (b.stub ? { ...b, stub: [b.stub, readOnlyRule, toolLookupRule, waitingOnKevin(b)].join("\n") } : b);
+const githubAccountRule = "GitHub accounts: use the fine-grained GitHub accounts first and fall back to the classic PAT only when the fine-grained account lacks access. Accounts: Function-Health read `acc_3e59a1eb-f094-4bb9-8edb-4c4289682aae`, SuppleCo write `acc_a97a275d-7cb0-464a-b1d4-0cda8ad7c030` (pending org approval; disabled in fleet app and may 404 until approved), `pruett` dotfiles/executor-apps write `acc_09b5adb8-4612-4afb-a353-2c5dea0d93b4`, classic PAT fallback `acc_cb6c41a4-db6e-4089-b404-b2e768ff65cf`.";
+const withStandingRules = (b: Bot): Bot => (b.stub ? { ...b, stub: [b.stub, readOnlyRule, toolLookupRule, githubAccountRule, waitingOnKevin(b)].join("\n") } : b);
 
 export const bots: Bot[] = ([
   {
