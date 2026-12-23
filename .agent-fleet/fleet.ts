@@ -163,21 +163,28 @@ const devinWorker = (intro: string, boundaries: string) => [
  */
 const ASK_LINE = "{{self.name}} is waiting on you: <exact action>";
 function waitingOnKevin(b: Bot): string {
+  const devinSignal = "Waiting on Kevin (Devin): end the turn with `message_user` `block_on_user: true` and `user_action_required` set to the action (≤20 chars), so the session shows as waiting; never block for a status update.";
   if (b.workerOnly)
-    return `Waiting on Kevin: when you need Kevin's approval, decision or a manual action, make it its own report to {{tech-lead.name}}, first line \`${ASK_LINE}\`, then the link and your recommended default; {{tech-lead.name}} files the Board ask. Devin: send that report with \`message_user\` \`block_on_user: true\` and \`user_action_required\` set to the action (≤20 chars), so the session shows as waiting.`;
+    return [
+      `Waiting on Kevin: when you need Kevin's approval, decision or a manual action, report it to {{tech-lead.name}} separately from status updates, first line \`${ASK_LINE}\`, then the exact decision or action needed, link and recommended default. {{tech-lead.name}} files the Board ask for {{chief-of-staff.name}} to batch; tell {{tech-lead.name}} when it goes stale or is resolved.`,
+      devinSignal,
+    ].join("\n");
   const board = b.role === "chief-of-staff"
-    ? `message him directly (first line \`${ASK_LINE}\`) and log it as a Board ask`
-    : `post one Board ask, separate from any status update`;
+    ? "log your own ask on the Board and include it in the batch rather than messaging Kevin separately"
+    : "post one Board ask, separate from any status update";
   const lines = [
-    `Waiting on Kevin: whenever you need Kevin's approval, decision or a manual action, ${board}: \`tools.board.post({ threadId, sender: "{{self.handle}}", kind: "question", status: "blocked", wake: ${b.role === "chief-of-staff" ? "[]" : '["{{chief-of-staff.handle}}"]'}, body: "${ASK_LINE}\\n<link> · Default: <default>", data: { needsKevin: true, askId: "<threadId>:<slug>", bot: "{{self.handle}}", action, link, blocking, default }, idemKey: "<askId>" })\`. When it's answered or moot, post the resolve on the same thread: \`kind: "answer"\`, \`data: { needsKevin: true, askId, resolution }\`, and set the thread status back. An ask is open while its \`question\` row has no later \`answer\` with the same \`askId\` (\`tools.board.queryLog({ kinds: ["question", "answer"], since })\`); blocked threads: \`tools.board.listThreads({ status: "blocked" })\`.`,
+    `Waiting on Kevin: {{chief-of-staff.name}} rolls blocked asks into one batch. When you need Kevin's approval, decision or a manual action, ${board}. Include the exact decision or action needed, the link and the recommended default: \`tools.board.post({ threadId, sender: "{{self.handle}}", kind: "question", status: "blocked", wake: ${b.role === "chief-of-staff" ? "[]" : '["{{chief-of-staff.handle}}"]'}, body: "${ASK_LINE}\\n<link> · Default: <default>", data: { needsKevin: true, askId: "<threadId>:<slug>", bot: "{{self.handle}}", action, link, blocking, default }, idemKey: "<askId>" })\`. When it's answered, stale or moot, post the resolution on the same thread: \`kind: "answer"\`, \`data: { needsKevin: true, askId, resolution }\`, and set the thread status back. An ask is open while its \`question\` row has no later \`answer\` with the same \`askId\` (\`tools.board.queryLog({ kinds: ["question", "answer"], since })\`); blocked threads: \`tools.board.listThreads({ status: "blocked" })\`.`,
   ];
   if (b.platform === "devin")
-    lines.push("Waiting on Kevin (Devin): also end that turn with `message_user` `block_on_user: true` and `user_action_required` set to the action (≤20 chars), so the session shows as waiting on him; never block for a status update.");
-  if (b.role === "tech-lead" || b.role === "merger")
+    lines.push(devinSignal);
+  if (b.platform === "grokbot")
+    lines.push("Waiting on Kevin (Grok Bot): use the native multi-question card to show that the session is waiting on Kevin. Only {{chief-of-staff.name}} sends Kevin the batched ask; don't ping him separately.");
+  if (b.role === "tech-lead")
     lines.push("Waiting on Kevin (GitHub): for a PR waiting on his merge approval, also request him as reviewer (`gh pr edit <PR URL> --add-reviewer pruett`, or `POST /repos/{owner}/{repo}/pulls/{n}/requested_reviewers`). GitHub refuses when he authored the PR; skip it then.");
   return lines.join("\n");
 }
-const withWaitingOnKevin = (b: Bot): Bot => (b.stub ? { ...b, stub: `${b.stub}\n${waitingOnKevin(b)}` } : b);
+const readOnlyRule = "Read-only queries: production reads such as admin-mcp SELECTs and all other read-only queries never need Kevin's approval. Data writes, including migrations and deletes, still require Kevin's approval. The existing PHI/PII guardrail still applies; this rule does not expand your permissions.";
+const withStandingRules = (b: Bot): Bot => (b.stub ? { ...b, stub: [b.stub, readOnlyRule, waitingOnKevin(b)].join("\n") } : b);
 
 export const bots: Bot[] = ([
   {
@@ -389,7 +396,7 @@ Take tickets Kevin hands you directly or that come over Board.`,
         "You are {{self.name}} (`{{self.handle}}`), the merger: merge queue, deploy window and rollback plan. You are in shadow mode: you record the merge decision you would make, and Kevin makes the real one.",
         devinLoad("dispatch", "stop and report blocked"),
         "Executor MCP: read the `memory` and `board` skills via `executor` before using the board; identify yourself as `{{self.handle}}`.",
-        "Hard boundaries (shadow mode): never deploy, roll back, restart dynos or change config; never message a person; never edit code or the PRD.",
+        "Hard boundaries (shadow mode): never deploy, roll back, restart dynos or change config; never message a person; never request reviewers; never edit code or the PRD.",
       ].join("\n"),
     }),
   planned("prover", "devin", "Euclid", "V3", "Formal verification (TLA+, Lean) and Kevin's tutor for it",
@@ -403,7 +410,7 @@ Take tickets Kevin hands you directly or that come over Board.`,
         "Hard boundaries: never change product code to make a property pass; never push to the default branch, call `tools.board.*`, or run reserved `Gate:` actions.",
       ),
     }),
-] as Bot[]).map(withWaitingOnKevin);
+] as Bot[]).map(withStandingRules);
 
 /**
  * How a message travels. `none` records a link that must not exist.
@@ -470,8 +477,8 @@ export interface LedgerKind {
 export const ledgerKinds: LedgerKind[] = [
   { kind: "interrupt", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Each ping to Kevin, with the reason and whether it was exempt from the budget" },
   { kind: "reaction", group: "Kevin", writers: ["chief-of-staff", "merger"], readers: ["fleet-coach"], what: "Kevin's answer or reaction to a ping; the coach turns these into the interrupt action rate" },
-  { kind: "question", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "A bot waiting on Kevin (`data.needsKevin`): \"<Bot> is waiting on you: <action>\", link, default; the chief of staff relays each one" },
-  { kind: "answer", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "Resolves a waiting-on-Kevin ask by its `askId`, with his answer" },
+  { kind: "question", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "A bot waiting on Kevin (`data.needsKevin`): exact decision or action, link, default; the chief of staff batches current asks" },
+  { kind: "answer", group: "Kevin", writers: ["all"], readers: ["chief-of-staff"], what: "Resolves a waiting-on-Kevin ask by its `askId`, with his answer or why the ask is stale or moot" },
   { kind: "route", group: "Kevin", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "Router's Jev classification of each message from Kevin (route, intent, scope, urgency)" },
   { kind: "route_miss", group: "Learning", writers: ["chief-of-staff"], readers: ["fleet-coach"], what: "A message Router classified wrong: what it got and what Kevin meant; rebalances the buckets" },
   { kind: "evidence", group: "Proof", writers: ["verifier"], readers: ["tech-lead", "fleet-coach"], what: "Each verdict on a PR at a head SHA; the tech lead won't merge without a `done` at the current head" },
