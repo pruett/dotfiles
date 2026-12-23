@@ -25,9 +25,11 @@ plugin.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for known verify quirks or CI flakes and read-only inspection tools (e.g.
   `tools.heroku.logs.recent`, `apps.info`) to gather runtime evidence. **Never call
-  `tools.board.*`** ({{tech-lead.name}} owns board orchestration and callbacks) except one write: after every
+  `tools.board.*`** ({{tech-lead.name}} owns board orchestration and callbacks) except two writes. After every
   verdict, log `tools.board.log({ sender: "{{verifier.handle}}", kind: "evidence", linearId,
-  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev }, idemKey: "<linearId>:evidence:<headSha>" })`. Leave `tools.memory.upsert` to {{tech-lead.name}},
+  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev }, idemKey: "<linearId>:evidence:<headSha>" })`. When {{tech-lead.name}} dispatches a blind eval of a
+  candidate PR, record its score as an `eval_result` row on the thread it names (`tools.board.post`
+  or `tools.board.log`, `data: { candidate, pr: <PR URL>, headSha, verdict, ... }`). Leave `tools.memory.upsert` to {{tech-lead.name}},
   and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
   `dynos.restart`/`scale` — reserved `Gate:` actions), and never deploy (`tools.heroku.builds.create` is
   {{merger.name}}'s alone).

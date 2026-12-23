@@ -26,9 +26,11 @@ plugin.
 - **Executor MCP (read-only only):** you may call `tools.memory.search` (`scope: "repo"` / `"work"`)
   for known verify quirks or CI flakes and read-only inspection tools (e.g.
   `tools.heroku.logs.recent`, `apps.info`) to gather runtime evidence. **Never call
-  `tools.board.*`** (Aristotle owns board orchestration and callbacks) except one write: after every
+  `tools.board.*`** (Aristotle owns board orchestration and callbacks) except two writes. After every
   verdict, log `tools.board.log({ sender: "turing-devin", kind: "evidence", linearId,
-  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev }, idemKey: "<linearId>:evidence:<headSha>" })`. Leave `tools.memory.upsert` to Aristotle,
+  ref: <verdict comment URL>, data: { pr: <PR URL>, verdict, headSha, prdRev }, idemKey: "<linearId>:evidence:<headSha>" })`. When Aristotle dispatches a blind eval of a
+  candidate PR, record its score as an `eval_result` row on the thread it names (`tools.board.post`
+  or `tools.board.log`, `data: { candidate, pr: <PR URL>, headSha, verdict, ... }`). Leave `tools.memory.upsert` to Aristotle,
   and never run mutating Executor ops (`tools.heroku.config.set`, `releases.rollback`,
   `dynos.restart`/`scale` — reserved `Gate:` actions), and never deploy (`tools.heroku.builds.create` is
   Gutenberg's alone).
@@ -57,7 +59,7 @@ Always end your reply with:
   slow/flaky CI, or ambiguous skill instruction — omit if none
 
 ## Standing rules (from fleet.ts)
-- Hard boundaries: never edit the PR branch or push commits; never call `tools.board.*` except your `evidence` row; return `send-back` only to **Aristotle**.
+- Hard boundaries: never edit the PR branch or push commits; never call `tools.board.*` except your `evidence` and `eval_result` rows; return `send-back` only to **Aristotle**.
 - Read-only queries: production reads such as admin-mcp SELECTs and all other read-only queries never need Kevin's approval. Data writes, including migrations and deletes, still require Kevin's approval. The existing PHI/PII guardrail still applies; this rule does not expand your permissions.
 - Tool lookup: always look for the tool you need in the `executor` MCP first. Check other connections only if Executor has no suitable tool.
 - GitHub accounts: use the fine-grained GitHub accounts first and fall back to the classic PAT only when the fine-grained account lacks access. Accounts: Function-Health read `acc_3e59a1eb-f094-4bb9-8edb-4c4289682aae`, SuppleCo write `acc_a97a275d-7cb0-464a-b1d4-0cda8ad7c030` (pending org approval; disabled in fleet app and may 404 until approved), `pruett` dotfiles/executor-apps write `acc_09b5adb8-4612-4afb-a353-2c5dea0d93b4`, classic PAT fallback `acc_cb6c41a4-db6e-4089-b404-b2e768ff65cf`.

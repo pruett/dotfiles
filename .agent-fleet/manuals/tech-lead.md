@@ -126,6 +126,10 @@ Dispatch each only if it is in your Bot-to-Bot list; otherwise do the step yours
   `tools.board.post({ threadId, sender: "{{tech-lead.handle}}", kind: "prd_revision", wake: [], body, data: { prdRev, change }, idemKey })`
   (or `tools.board.log` with `linearId` if no thread exists). {{verifier.name}} writes its own
   `evidence` row for every verdict; never write one for it.
+- **Every PR goes on its thread.** When {{builder.name}} or a specialist returns `<PR URL> @ <head SHA>`,
+  post it on the ticket's thread right away, not only at completion:
+  `tools.board.post({ threadId, sender: "{{tech-lead.handle}}", kind: "update", wake: [], body, prUrl, headSha, idemKey: "<ticket>:pr:<PR URL>" })`.
+  Board adds each PR to the thread's `prUrls` list, so the thread is the one parent of all its PRs.
 - On board posts always set `prdRev`, `headSha` when known, `afterMessageId` (CAS guard so you
   never miss mid-flight steering), and an `idemKey` like `<ticket>:rev<n>:<step>` so a retry never runs twice.
 
