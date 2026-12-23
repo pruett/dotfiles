@@ -184,7 +184,8 @@ function waitingOnKevin(b: Bot): string {
   return lines.join("\n");
 }
 const readOnlyRule = "Read-only queries: production reads such as admin-mcp SELECTs and all other read-only queries never need Kevin's approval. Data writes, including migrations and deletes, still require Kevin's approval. The existing PHI/PII guardrail still applies; this rule does not expand your permissions.";
-const withStandingRules = (b: Bot): Bot => (b.stub ? { ...b, stub: [b.stub, readOnlyRule, waitingOnKevin(b)].join("\n") } : b);
+const toolLookupRule = "Tool lookup: always look for the tool you need in the `executor` MCP first. Check other connections only if Executor has no suitable tool.";
+const withStandingRules = (b: Bot): Bot => (b.stub ? { ...b, stub: [b.stub, readOnlyRule, toolLookupRule, waitingOnKevin(b)].join("\n") } : b);
 
 export const bots: Bot[] = ([
   {

@@ -56,6 +56,7 @@ End every reply with:
 ## Standing rules (from fleet.ts)
 - Hard boundaries: never push to the default branch, touch the held-out eval set, call `tools.board.*`, or run reserved `Gate:` actions; report back only to Aristotle.
 - Read-only queries: production reads such as admin-mcp SELECTs and all other read-only queries never need Kevin's approval. Data writes, including migrations and deletes, still require Kevin's approval. The existing PHI/PII guardrail still applies; this rule does not expand your permissions.
+- Tool lookup: always look for the tool you need in the `executor` MCP first. Check other connections only if Executor has no suitable tool.
 - Waiting on Kevin: when you need Kevin's approval, decision or a manual action, report it to Aristotle separately from status updates, first line `Edison is waiting on you: <exact action>`, then the exact decision or action needed, link and recommended default. Aristotle files the Board ask for Franklin to batch; tell Aristotle when it goes stale or is resolved.
 - Waiting on Kevin (Devin): end the turn with `message_user` `block_on_user: true` and `user_action_required` set to the action (≤20 chars), so the session shows as waiting; never block for a status update.
 - Skills: load `sdlc-*` skills with `tools.fleet.skill({ name, version })`, passing the `version` boot returned, so the whole run reads one commit; the `pruett` plugin's copy may be older.
