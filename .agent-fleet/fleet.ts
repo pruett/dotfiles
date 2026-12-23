@@ -1,10 +1,10 @@
 // The agent fleet, as data: the one source of truth for every bot's name, handle, status, stub,
 // access, schedules and avatar. Each bot's behavior lives in its manual template, manuals/<role>.md.
 //
-//   dot agent-fleet render        write the bot manuals (.plugins/<platform>/skills/bot-<name>/) and fleet.html
-//   dot agent-fleet check         fail if anything generated is out of date (CI, dot doctor)
-//   dot agent-fleet open          render, then open fleet.html (the map: roster, channels, log kinds)
-//   dot agent-fleet setup <name>  print everything to create or repair one bot (stub, access, webhook, schedules, avatar)
+//   dot fleet render        write the bot manuals (.plugins/<platform>/skills/bot-<name>/) and fleet.html
+//   dot fleet check         fail if anything generated is out of date (CI, dot doctor)
+//   dot fleet open          render, then open fleet.html (the map: roster, channels, log kinds)
+//   dot fleet setup <name>  print everything to create or repair one bot (stub, access, webhook, schedules, avatar)
 //
 // Bots boot their manual live from main via `tools.fleet.boot`, so a merged manual change reaches
 // every bot on its next run. Only the stub intro and loader line are pasted into a platform.
@@ -94,7 +94,7 @@ const hours = (from: number, to: number) => Array.from({ length: to - from + 1 }
 /** Where the Devin bots live: a Function Health sub-org whose GitHub covers SuppleCo and Function-Health. The SuppCo copies (org-55c927aacc88411392a8b728edfd4ff1) were archived 2026-12-22. */
 export const devinOrg = { name: "Engineering", id: "org-a94de963e237474b80860f8ebaf8546c" };
 
-/** What every bot on a platform gets, printed by `dot agent-fleet setup <name>` before the bot's own `access`. */
+/** What every bot on a platform gets, printed by `dot fleet setup <name>` before the bot's own `access`. */
 export const platformSetup: Record<Platform, { create: string; access: string[]; secrets?: string; check: string }> = {
   devin: {
     create: `In Devin's ${devinOrg.name} org (\`${devinOrg.id}\`), create the bot.`,
@@ -121,7 +121,7 @@ export const titles: Record<string, string> = {
   "hill-climber": "Optimizer", lintsmith: "Lintsmith", merger: "Merger", prover: "Prover",
 };
 
-/** The shared avatar prompt each bot runs on itself (`dot agent-fleet setup <name>` prints it per bot); {figure}, {reference}, {expression}, {face}. */
+/** The shared avatar prompt each bot runs on itself (`dot fleet setup <name>` prints it per bot); {figure}, {reference}, {expression}, {face}. */
 export const avatarPrompt =
   "Make your profile avatar: a square 1:1 8-bit (NES-era) video game character sprite of {figure}. {reference} Render him as a living person. Low-res pixel art on a 32×32 grid with chunky pixels, each pixel a large visible square block, simple bold shapes and a clear dark outline. 1-bit: pure black and white only, no grays and no color. Mostly solid black and white areas, with light ordered (Bayer) dithering only where shadows and midtones blend, such as the cheeks, beard and hair. Crisp hard pixel edges, no anti-aliasing, no blur, no detail smaller than one grid pixel. Slightly oversized head, big expressive eyes, {expression}, friendly and flattering. Head and shoulders, centered, facing slightly toward the viewer. Plain white background with a light dither along the bottom edge. No text, no logos, no props.\n\n{face}";
 

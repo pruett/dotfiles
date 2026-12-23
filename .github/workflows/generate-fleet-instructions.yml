@@ -37,7 +37,7 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           node --version
-          ./dot/bin/dot agent-fleet render
+          ./dot/bin/dot fleet render
           ./dot/bin/dot skills sync
 
           git add .agent-fleet .plugins home/.agents/skills
@@ -49,7 +49,7 @@ jobs:
           fi
 
       - name: Check fleet manuals and docs match fleet.ts
-        run: node --version && ./dot/bin/dot agent-fleet check
+        run: node --version && ./dot/bin/dot fleet check
 
       - name: Check rendered skills are in sync
         run: ./dot/bin/dot skills sync --check
