@@ -79,6 +79,10 @@ cask "codex"
 # Coding agent with Devin Cloud integration
 cask "devin-cli"
 cask "font-fira-code-nerd-font"
+# Neo-grotesque sans serif typeface for Latin and Cyrillic
+cask "font-geist"
+# Geist Mono patched with Nerd Fonts developer icons
+cask "font-geist-mono-nerd-font"
 cask "font-meslo-lg-nerd-font"
 # Local voice dictation
 cask "anomalyco/tap/hex", trusted: true
