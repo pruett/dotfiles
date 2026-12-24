@@ -9,7 +9,7 @@ import { v_flex, h_flex, InputState, Input, TextView, ScrollHandle } from "gpui-
 import { exec, hc, theme, props, focused, closeOverlay, checking } from "herdr";
 
 // Reads every SKILL.md once and prints JSON. The stack comes from where the
-// skill lives: a .plugins link, a skills-lock entry (pstack when it is from
+// skill lives: a plugins/ link, a skills-lock entry (pstack when it is from
 // cursor/plugins' pstack folder, else the repo owner), or "mine".
 const INDEX = String.raw`
 import json, os, re
@@ -39,7 +39,7 @@ for d in sorted(os.listdir(root)):
             elif key and line.startswith((" ", "\t")):
                 meta[key] = (meta[key] + " " + line.strip()).strip()
     real = os.path.realpath(os.path.join(root, d))
-    pm = re.search(r"/\.plugins/([^/]+)/", real)
+    pm = re.search(r"/plugins/([^/]+)/skills/", real)
     entry = lock.get(d)
     if pm:
         stack = pm.group(1)

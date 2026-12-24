@@ -43,11 +43,11 @@ dot doctor  → for each component: check    (exit 1 if a required one fails)
 | `packages` | all | macOS: `brew bundle` on packages/bundle; update also runs `brew upgrade` (everything installed) and `brew cleanup`. Linux: `apt-get install` of packages/apt |
 | `github` | macOS | `gh auth login`, SSH to GitHub, origin switched to SSH |
 | `git_identity` | all | name and email in `home/.gitconfig.local`; on a VM first boot writes it (optional) |
-| `links` | all | `dot link`: stow and Claude Code skill links; Linux skips the Mac-only `ignored_paths` |
+| `links` | all | `dot link`: stow, then `agents link`; Linux skips the Mac-only `ignored_paths` |
 | `mise` | all | (on Linux installed from mise.run, with its shims on PATH in `~/.profile`) Node and global npm CLIs (pi, vercel, ...) from `home/.config/mise/config.toml`; update runs `mise upgrade` and `pi update --extensions` (optional) |
 | `ssh` | macOS | adds `Include ~/.ssh/config.d/*` to the top of `~/.ssh/config` (optional) |
 | `macos` | macOS | Dock, trackpad and Wi-Fi DNS settings; Caps Lock as Control via a `hidutil` launch agent (optional) |
-| `skills` | macOS | update runs `dot skills update`; changed skill files are yours to review and commit (optional) |
+| `agents` | all | clone `pruett/agents` to `~/Projects/agents`, pull it, run `agents link` (skills, CLIs); warns without access (optional) |
 | `rex` | macOS | the Rex terminal from its own update feed (signature checked), config check, terminfo, agent skill and hooks (optional) |
 
 On an exe.dev VM, first boot (in the private `iac` repo) runs
@@ -107,7 +107,8 @@ dot/
 ├── lib/
 │   ├── output.sh           # info/warn/fail, heading, mark_ok/warn/fail, check_item, ask, confirm
 │   ├── components.sh       # define_component, component_order, --only/--skip, run_phase
-│   ├── links.sh            # stow, folded directories, skill links (dot link, dot status)
+│   ├── links.sh            # stow, folded directories (dot link, dot status)
+│   ├── agents.sh           # clone, pull and link ~/Projects/agents
 │   ├── brewfile.sh         # read and edit packages/bundle
 │   └── components/<name>.sh
 └── commands/<command>.sh   # cmd_<command>, one file per command

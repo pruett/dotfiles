@@ -22,23 +22,14 @@ Packages (packages/bundle, the Brewfile):
                               from the Mac it only edits the file
 
 Links and sync:
-  link                 Stow every package into ~, link folded directories and
-                       agent skills (~/.claude/skills), remove stale links
+  link                 Stow every package into ~, link folded directories, remove
+                       stale links, then run 'agents link'
   status               Show what 'link' would change (exits 1 if anything is out of date)
-  sync [--boxes]       Pull, push this machine's commits, then link; --boxes then
+  sync [--boxes]       Pull (this repo and agents), push this machine's commits, then link; --boxes then
                        runs 'dot sync' on every exe.dev box (hc machine ls)
 
-Skills:
-  skills [list]           List agent skills with short descriptions
-  skills sync [--check]   Render .skills/ templates to local and Devin plugin targets
-  skills publish [...]    Publish .plugins/devin to SuppleCo/ai-tools (plugins/pruett) via PR
-  skills add <source>     Add skills from a path, URL, or GitHub repository
-  skills update [...]     Update all lockfile-managed skills, or only the named ones
-
-Agent fleet (.agent-fleet/fleet.ts):
-  fleet render            Write bot manuals and fleet doc tables from fleet.ts
-  fleet check             Exit 1 if they are out of date with fleet.ts (CI)
-  fleet open              Render, then open the interactive fleet map (fleet.html)
+Agent skills, the bot fleet and the Devin plugin live in ~/Projects/agents
+(pruett/agents), with their own CLI: agents help. dot clones, pulls and links it.
 
   edit                 Open the dotfiles repo in $EDITOR
   help                 Show this help

@@ -55,8 +55,9 @@ function zvm_after_init() {
   eval "$(fzf --zsh)"
 
   # Enable fzf-tab after vi-mode to prevent Tab key conflicts
-  if [[ -f $XDG_CONFIG_HOME/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh ]]; then
-    source "$XDG_CONFIG_HOME/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh"
+  # Installed by Homebrew (packages/bundle).
+  if [[ -f ${HOMEBREW_PREFIX:-/opt/homebrew}/share/fzf-tab/fzf-tab.zsh ]]; then
+    source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/fzf-tab/fzf-tab.zsh"
   fi
 }
 

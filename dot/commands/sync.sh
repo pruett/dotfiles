@@ -20,9 +20,6 @@ sync_repo() {
     git -C "$repo_root" push --quiet || warn "Push failed; the commits stay here. Is 'gh auth status' logged in?"
   fi
 
-  if [[ -n "$(git -C "$repo_root" status --porcelain -- home/.agents)" ]]; then
-    warn "Uncommitted skill changes in $repo_root/home/.agents; commit them to share them."
-  fi
 }
 
 # The exe.dev boxes this Mac knows, as ssh destinations (<name>.exe.xyz). The
@@ -49,6 +46,9 @@ cmd_sync() {
     *) fail "Usage: dot sync [--boxes]" ;;
   esac
   sync_repo
+  # The agents repo: clone it if this machine can by now, else pull it.
+  agents_clone || true
+  agents_pull
   # Re-exec so a pull that changed this script links with the new version.
   "$script_path" link
   info "$(find "$target/.claude/skills" -maxdepth 1 -type l | wc -l | tr -d ' ') skills linked for Claude Code"

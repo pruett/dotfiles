@@ -1,4 +1,4 @@
-# Links from ~ into home/ (stow) and Claude Code skill links, on macOS and
+# Links from ~ into home/ (stow) and the agents repo links, on macOS and
 # Linux alike (Linux skips the Mac-only files in ignored_paths). The work is
 # in lib/links.sh, which `dot link` also runs.
 define_component links all required "Links into ~"

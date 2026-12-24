@@ -12,9 +12,7 @@ up, updates and checks the machine. `dot help` lists every command.
 | Node, Ruby, or a global npm CLI (pi, vercel, ...) | `home/.config/mise/config.toml` as `"npm:<package>" = "latest"`, never `npm i -g` or `packages/bundle` |
 | Add or remove a Homebrew package | `dot package add <name> [cask]` / `dot package remove <name>`; they edit `packages/bundle` and install in one step |
 | Any config file | `home/<path as under ~>`, e.g. `home/.config/rex/init.lua` |
-| Agent fleet (bot names, handles, status, stubs, manuals) | `.agent-fleet/fleet.ts` and `.agent-fleet/manuals/<role>.md`, then `dot fleet render`; `dot fleet setup <bot>` prints a bot's setup steps. Never edit the generated `bot-*` manuals or `fleet.html` |
-| Agent skill | `home/.agents/skills/<name>/SKILL.md` (`home/.agents/README.md`); third-party ones via `dot skills add`. The `sdlc-*` skills are generated: edit `.skills/<name>/SKILL.md`, then run `dot skills sync` |
-| A CLI that belongs to a skill | `home/.agents/skills/<name>/scripts/<cli>`, with a relative symlink to it in `home/.local/bin/` |
+| Agent skill, bot fleet, Devin plugin, a skill's CLI | Not here: `~/Projects/agents` (`pruett/agents`, private) and its `agents` CLI; see its README. `dot` only clones, pulls and links it (`dot/lib/agents.sh`) |
 | Claude Code settings, hooks, global instructions | `home/.claude/` (`CLAUDE.md` there is the global one, for every project) |
 | Shell | `home/.zshenv`, `home/.zshrc`, `home/.config/zsh/` (`extras/` sourced, `functions/` autoloaded) |
 | Shell setup or secrets for one machine only (API keys, a company's installer lines) | `~/.config/zsh/local/<name>.zsh`, gitignored and sourced last; never `home/.zshrc` |
@@ -31,10 +29,9 @@ up, updates and checks the machine. `dot help` lists every command.
 - Stow links file by file (`.stowrc` sets `--no-folding`), so a **new** file
   under `home/` needs `dot link`: run it after adding, renaming or deleting a
   file, and after a plain `git pull` (`dot update` and `dot sync` relink
-  for you). `~/.agents/skills` and `~/.config/zsh` are single directory
-  links, so files added there show up at once.
-- Top-level `dot/`, `packages/` and dot-directories (`.plugins/`, `.reference/`,
-  `.skills/`) stay in the repo and are never linked into `~`.
+  for you). `~/.config/zsh` is a single directory
+  link, so files added there show up at once.
+- Top-level `dot/` and `packages/` stay in the repo and are never linked into `~`.
 - `dot` runs on the stock macOS `/bin/bash` 3.2: no `mapfile`, no associative
   arrays, and expand arrays that may be empty as `${a[@]+"${a[@]}"}`. Check
   changes with `shellcheck` from `dot/` (it reads `dot/.shellcheckrc`).

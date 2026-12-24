@@ -1,6 +1,5 @@
 .DS_Store
 .netrwhist
-!home/.config/zsh/plugins/*
 packages/bundle.lock.json
 lazy-lock.json
 home/.gitconfig.local
@@ -16,5 +15,3 @@ artifacts/
 # Machine state is never committed.
 home/.local/state/*
 
-# Installed at runtime by skill scripts (e.g. pstack watch-pr bootstrap)
-home/.agents/skills/*/scripts/node_modules/
