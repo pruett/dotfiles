@@ -17,7 +17,6 @@ The clone is over HTTPS (the repo is public, so no auth yet). `dot init` is safe
 - your git identity, written to the gitignored `home/.gitconfig.local`
 - links: every package via [GNU Stow](https://www.gnu.org/software/stow/) backing up any conflicting file to `<file>.pre-dotfiles`
 - macOS settings: Dock, trackpad, Cloudflare DNS on Wi-Fi, and Caps Lock as Control on every keyboard
-- Rex, the terminal, from its own update feed (it isn't in Homebrew)
 
 Then open a new terminal (`dot` is on PATH from now on) and run `dot doctor`. If you sign commits, add your signing key to `home/.gitconfig.local`. For the Cloudflare Tunnel, see [home/.config/cloudflared/README.md](home/.config/cloudflared/README.md).
 
@@ -35,10 +34,10 @@ Everything below is done by `dot init`, but documented here for one-off use.
 
 ```bash
 $ dot init     # install every component (new machine); safe to rerun
-$ dot update   # pull, then update every component (brew update, brew upgrade and cleanup, relink, pull and link ~/Projects/agents, Rex)
+$ dot update   # pull, then update every component (brew update, brew upgrade and cleanup, relink, pull and link ~/Projects/agents)
 $ dot doctor   # check every component; each ✗/⚠ names the command that fixes it
 $ dot components                     # the components, in run order
-$ dot package add <name> [cask]      # install and add to packages/bundle; also remove, list, check
+$ brew bundle add <name>             # add to packages/bundle (--cask for apps); `brew bundle` installs
 $ dot status   # what's out of date: unlinked files, folded dirs, dangling links
 $ dot link     # stow every package, link folded dirs, remove dangling links, run `agents link`
 $ dot sync     # pull, push this machine's commits, link (--boxes: also every exe.dev box)

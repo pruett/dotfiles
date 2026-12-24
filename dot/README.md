@@ -11,7 +11,6 @@ dot doctor                 # check everything; exits 1 if a required component f
 dot components             # what dot manages, in run order
 dot update --only packages # init, update and doctor take --only a,b and --skip a,b
 dot init --dry-run         # print the plan, change nothing (init and update)
-dot package add jq         # install and add to packages/bundle
 ```
 
 ## Components
@@ -48,7 +47,6 @@ dot doctor  → for each component: check    (exit 1 if a required one fails)
 | `ssh` | macOS | adds `Include ~/.ssh/config.d/*` to the top of `~/.ssh/config` (optional) |
 | `macos` | macOS | Dock, trackpad and Wi-Fi DNS settings; Caps Lock as Control via a `hidutil` launch agent (optional) |
 | `agents` | all | clone `pruett/agents` to `~/Projects/agents`, pull it, run `agents link` (skills, CLIs); warns without access (optional) |
-| `rex` | macOS | the Rex terminal from its own update feed (signature checked), config check, terminfo, agent skill and hooks (optional) |
 
 On an exe.dev VM, first boot (in the private `iac` repo) runs
 `dot init --headless`: `--headless` (init and update) never prompts, so `ask`
@@ -85,19 +83,17 @@ failure (`cmd || return 1`). A required component that fails stops `init` and
 
 ## Packages
 
-`dot package` keeps packages/bundle and what's installed in step:
+Homebrew edits `packages/bundle` itself (`HOMEBREW_BUNDLE_FILE` in `home/.zshenv` points at it):
 
 ```bash
-dot package add jq                     # brew install, then add with Homebrew's description as the comment
-dot package add anomalyco/tap/hex cask # a tapped cask: also adds the tap, and trusted: true
-dot package remove jq                  # remove from packages/bundle, then ask before uninstalling
-dot package list                       # every entry, ✓ installed / ✗ missing
-dot package check                      # brew bundle check --verbose
-dot package add btop --linux           # edit packages/apt, the VMs' list; installs nothing on the Mac
+brew bundle add jq           # add with Homebrew's description as the comment (--cask for apps)
+brew bundle remove jq        # remove the entry; `brew uninstall jq` if you want it gone
+brew bundle                  # install what the list has
+brew bundle check --verbose  # what the list has that isn't installed
 ```
 
-New entries go before the first entry of their kind whose name sorts after
-theirs (ignoring the tap prefix).
+A tapped formula also needs its `tap "<owner>/<tap>"` line and `trusted: true`; add those by hand.
+`packages/apt` (the VMs' list) is one name per line, edited by hand.
 
 ## Layout
 
@@ -109,7 +105,6 @@ dot/
 │   ├── components.sh       # define_component, component_order, --only/--skip, run_phase
 │   ├── links.sh            # stow, folded directories (dot link, dot status)
 │   ├── agents.sh           # clone, pull and link ~/Projects/agents
-│   ├── brewfile.sh         # read and edit packages/bundle
 │   └── components/<name>.sh
 └── commands/<command>.sh   # cmd_<command>, one file per command
 ```

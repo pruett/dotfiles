@@ -1,5 +1,5 @@
 # This OS's package list: packages/bundle (Homebrew) on macOS, packages/apt on
-# Linux (exe.dev VMs, Ubuntu). Edit them with `dot package` (--linux for apt).
+# Linux (exe.dev VMs, Ubuntu). Edit packages/bundle with `brew bundle add|remove`, packages/apt by hand.
 # gh and stow are checked separately because the components after this one
 # need them.
 define_component packages all required "Packages (packages/bundle or packages/apt)"
@@ -39,7 +39,7 @@ apt_install() {
 packages_need_tools() {
   local tool rc=0
   for tool in gh stow; do
-    check_item --hint "dot package add $tool$([[ "$dot_os" == linux ]] && echo ' --linux')" "$tool is installed" command -v "$tool" || rc=1
+    check_item --hint "dot init --only packages" "$tool is installed" command -v "$tool" || rc=1
   done
   return "$rc"
 }
@@ -48,7 +48,7 @@ component_packages_install() {
   if [[ "$dot_os" == linux ]]; then
     apt_install || return 1
   elif ! HOMEBREW_NO_ASK=1 brew bundle install --no-upgrade --file="$brewfile"; then
-    mark_warn "Some packages/bundle entries failed (see above). 'dot package check' lists them; 'dot init --only packages' retries"
+    mark_warn "Some packages/bundle entries failed (see above). 'brew bundle check --verbose' lists them; 'dot init --only packages' retries"
   fi
   packages_need_tools
 }
@@ -80,7 +80,7 @@ component_packages_check() {
     check_item --warn --hint "dot init --only packages" "Everything in packages/apt is installed" \
       test -z "$(apt_missing)"
   else
-    check_item --warn --hint "dot package check" "Everything in packages/bundle is installed" \
+    check_item --warn --hint "brew bundle check --verbose" "Everything in packages/bundle is installed" \
       brew bundle check --file="$brewfile"
   fi
   return "$rc"

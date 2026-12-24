@@ -8,7 +8,7 @@
 #
 # `dot init`, `dot update` and `dot doctor` walk component_order, so a tool
 # can't be installed by init and then forgotten by update or doctor.
-component_order=(xcode homebrew packages github git_identity links mise agy ssh macos agents rex)
+component_order=(xcode homebrew packages github git_identity links mise agy ssh macos agents)
 
 component_names=()
 component_platforms=()
@@ -21,7 +21,6 @@ case "$(uname -s)" in
 esac
 
 # Package lists: the Mac's Brewfile, and the apt list for Linux (exe.dev VMs).
-# `dot package --linux` edits the apt list from the Mac.
 brewfile="$repo_root/packages/bundle"
 apt_list="$repo_root/packages/apt"
 

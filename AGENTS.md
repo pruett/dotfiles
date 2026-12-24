@@ -10,7 +10,7 @@ up, updates and checks the machine. `dot help` lists every command.
 |------|----------|
 | Something `dot` installs, updates or checks (tool, app, setting) | New component: `dot/lib/components/<name>.sh`, plus its name in `component_order` in `dot/lib/components.sh` (`dot/README.md#add-a-component`) |
 | Node, Ruby, or a global npm CLI (pi, vercel, ...) | `home/.config/mise/config.toml` as `"npm:<package>" = "latest"`, never `npm i -g` or `packages/bundle` |
-| Add or remove a Homebrew package | `dot package add <name> [cask]` / `dot package remove <name>`; they edit `packages/bundle` and install in one step |
+| Add or remove a Homebrew package | `brew bundle add <name>` (`--cask` for apps) or `brew bundle remove <name>`: they edit `packages/bundle` (`HOMEBREW_BUNDLE_FILE`); then `brew bundle` installs. Not `brew install` alone |
 | Any config file | `home/<path as under ~>`, e.g. `home/.config/rex/init.lua` |
 | Agent skill, bot fleet, Devin plugin, a skill's CLI | Not here: `~/Projects/agents` (`pruett/agents`, private) and its `agents` CLI; see its README. `dot` only clones, pulls and links it (`dot/lib/agents.sh`) |
 | Claude Code settings, hooks, global instructions | `home/.claude/` (`CLAUDE.md` there is the global one, for every project) |
@@ -39,7 +39,7 @@ up, updates and checks the machine. `dot help` lists every command.
   (`infra/exe-dev`); their first boot runs
   `dot init --headless`, and they run `dot sync` every 10 minutes. They are
   for agents working headless, so they get a slim setup: `packages/apt` (edit
-  with `dot package add|remove <name> --linux`), mise from its own installer,
+  by hand), mise from its own installer,
   and every link except the Mac-only paths in `ignored_paths`. They stay on
   bash. A component that only makes sense on the Mac is `darwin`. Commit to
   `main`; VMs pull it from there.

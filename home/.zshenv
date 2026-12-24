@@ -9,7 +9,7 @@
 
 # System
 export DOTFILES="$HOME/.dotfiles"
-# Plain `brew bundle` (any directory) uses the tracked list; `dot package` edits it.
+# Plain `brew bundle` (any directory) uses the tracked list; `brew bundle add|remove` edit it.
 export HOMEBREW_BUNDLE_FILE="$DOTFILES/packages/bundle"
 
 # XDG

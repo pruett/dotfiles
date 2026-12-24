@@ -209,28 +209,6 @@ dangling_links() {
   done
 }
 
-# shellcheck disable=SC2016  # written literally; matched in ~/.bashrc
-old_env_line='[ -r "$HOME/.config/env/load.sh" ] && . "$HOME/.config/env/load.sh"  # machine env (dot)'
-# shellcheck disable=SC2016
-old_board_line='[ -r "$HOME/.config/board.sh" ] && . "$HOME/.config/board.sh"  # board client (dot)'
-
-# Drop a line from a file, if it is there.
-drop_line() {
-  grep -qxF "$1" "$2" 2>/dev/null || return 0
-  grep -vxF "$1" "$2" >"$2.tmp" && mv "$2.tmp" "$2"
-}
-
-# Linux only (exe.dev VMs): remove the skills-sync link from before dot took
-# over, and the lines that once loaded the board client and the machine
-# environment (~/.config/env, gone).
-link_linux_extras() {
-  [[ -L "$target/.local/bin/skills-sync" ]] && rm "$target/.local/bin/skills-sync"
-  drop_line "$old_board_line" "$target/.bashrc"
-  drop_line "$old_board_line" "$target/.profile"
-  drop_line "$old_env_line" "$target/.bashrc"
-  return 0
-}
-
 link_all() {
   local package dir entry rc=0
   # Before stow and the stale-link cleanup, which would drop a machine file's
@@ -257,7 +235,6 @@ link_all() {
     info "Removed link to ignored path $entry"
   done < <(ignored_links)
   agents_link || rc=1
-  [[ "$(uname -s)" == Darwin ]] || link_linux_extras
   return "$rc"
 }
 

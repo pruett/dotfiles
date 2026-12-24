@@ -33,7 +33,7 @@ case "$command" in
   update) cmd_update "$@" ;;
   doctor) cmd_doctor "$@" ;;
   components) cmd_components ;;
-  package|packages) cmd_package "$@" ;;
+  package|packages) fail "Removed: use 'brew bundle add|remove <name>' (it edits packages/bundle), then 'brew bundle'; edit packages/apt by hand." ;;
   link|restow) cmd_link ;;
   status) cmd_status ;;
   sync) cmd_sync "$@" ;;

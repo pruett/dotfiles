@@ -13,13 +13,8 @@ Set up, update and check this machine:
   Options: --only a,b and --skip a,b (names from 'dot components');
   init and update also take --dry-run, and --headless (never prompt).
 
-Packages (packages/bundle, the Brewfile):
-  package add <name> [cask]   Install and add to packages/bundle
-  package remove <name>       Remove from packages/bundle, then ask to uninstall
-  package list                packages/bundle entries, with what's installed
-  package check               What packages/bundle lists but isn't installed
-  package ... --linux         The same for packages/apt (exe.dev VMs, Ubuntu);
-                              from the Mac it only edits the file
+Packages: packages/bundle (Mac) with 'brew bundle add|remove <name>', then
+'brew bundle' to install; packages/apt (VMs) by hand. 'dot update' installs both.
 
 Links and sync:
   link                 Stow every package into ~, link folded directories, remove
